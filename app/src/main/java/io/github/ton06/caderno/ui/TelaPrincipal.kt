@@ -8,6 +8,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -38,6 +40,8 @@ import androidx.compose.ui.unit.dp
 
 enum class Tela { NOTAS, SERVIDOR }
 
+enum class Aba(val rotulo: String, val simbolo: String) { NOTAS("Notas", "✎"), CALENDARIO("Calendário", "▦") }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TelaPrincipal(
@@ -46,6 +50,7 @@ fun TelaPrincipal(
     sincronizacao: Sincronizacao? = null,
     aoAtualizar: () -> Unit = {},
     relogio: () -> Long = System::currentTimeMillis,
+    calendario: EstadoDoCalendario = remember { EstadoDoCalendario(relogio) },
 ) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(vm) { mostrarMensagens(vm, snackbar) }
@@ -54,6 +59,7 @@ fun TelaPrincipal(
     val pendentes by vm.pendentes.collectAsStateWithLifecycle()
     val espaco by (servidor?.espacoAtivo ?: remember { MutableStateFlow(ESPACO_APARELHO) }).collectAsStateWithLifecycle()
     var tela by rememberSaveable { mutableStateOf(Tela.NOTAS) }
+    var aba by rememberSaveable { mutableStateOf(Aba.NOTAS) }
     val agora = relogio()
     val raiz = remember { FocusRequester() }
     val focoDaBusca = remember { FocusRequester() }
@@ -68,8 +74,8 @@ fun TelaPrincipal(
         modifier = Modifier
             .focusRequester(raiz)
             .focusable()
-            .onPreviewKeyEvent { tela == Tela.NOTAS && atalhoGlobal(it) { vm.abrirEditor() } }
-            .onKeyEvent { tela == Tela.NOTAS && atalhoDaBusca(it) { focoDaBusca.requestFocus() } }
+            .onPreviewKeyEvent { tela == Tela.NOTAS && atalhoGlobal(it) { aba = Aba.NOTAS; vm.abrirEditor() } }
+            .onKeyEvent { tela == Tela.NOTAS && aba == Aba.NOTAS && atalhoDaBusca(it) { focoDaBusca.requestFocus() } }
             .testTag("raiz"),
         topBar = {
             TopAppBar(
@@ -108,14 +114,30 @@ fun TelaPrincipal(
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },
+        bottomBar = {
+            if (tela == Tela.NOTAS) {
+                NavigationBar {
+                    Aba.entries.forEach { a ->
+                        NavigationBarItem(
+                            selected = aba == a, onClick = { aba = a },
+                            icon = { Text(a.simbolo) }, label = { Text(a.rotulo) },
+                        )
+                    }
+                }
+            }
+        },
     ) { padding ->
-        when (tela) {
-            Tela.NOTAS -> TelaNotas(
+        when {
+            tela == Tela.NOTAS && aba == Aba.CALENDARIO -> TelaCalendario(vm, calendario, agora, padding) { nota ->
+                vm.abrirEditor(nota)
+                aba = Aba.NOTAS
+            }
+            tela == Tela.NOTAS -> TelaNotas(
                 vm, agora, Modifier.imePadding(), padding, focoDaBusca,
                 atualizando = sincronizando,
                 aoAtualizar = aoAtualizar.takeIf { espaco != ESPACO_APARELHO },
             )
-            Tela.SERVIDOR -> servidor?.let { TelaServidor(it, padding) }
+            else -> servidor?.let { TelaServidor(it, padding) }
         }
     }
 }
