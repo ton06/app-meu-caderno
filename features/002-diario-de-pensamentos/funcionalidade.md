@@ -75,7 +75,7 @@ O cartão do topo e os filtros vieram da [funcionalidade 001](../001-app-android
 | 01-notas-do-dia (H1, H2, H3) | app | pronta | | |
 | 02-temas (H4) | app | pronta | | |
 | 03-foto-de-perfil (H5) | app | pronta | | |
-| 04-nome-e-logo (H6) | app | pendente | 01 | |
+| 04-nome-e-logo (H6) | app | pronta | 01 | |
 
 O que cada spec entrega:
 

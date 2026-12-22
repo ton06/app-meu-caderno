@@ -35,12 +35,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.ton06.caderno.AppInfo
 import io.github.ton06.caderno.dominio.Armazem
 import io.github.ton06.caderno.dominio.Datas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.sinc.Sincronizacao
 import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
@@ -119,7 +121,7 @@ fun TelaPrincipal(
                     } else {
                         Column {
                             Text(Datas.hojePorExtenso(agora), style = MaterialTheme.typography.labelSmall)
-                            Text("Caderno")
+                            Text(AppInfo.NOME, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 },

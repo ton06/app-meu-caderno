@@ -73,8 +73,8 @@ object Gamificacao {
         Conquista("writing-7", "🗓️", "Semana de escrita", "Escreva 7 dias seguidos.", Metrica.MELHOR_ESCRITA, 7),
         Conquista("writing-15", "🏅", "Quinze dias de escrita", "Escreva 15 dias seguidos.", Metrica.MELHOR_ESCRITA, 15),
         Conquista("writing-30", "🏆", "Um mês de escrita", "Escreva 30 dias seguidos.", Metrica.MELHOR_ESCRITA, 30),
-        Conquista("visit-7", "🌟", "Uma semana de presença", "Abra o Caderno 7 dias seguidos.", Metrica.MELHOR_PRESENCA, 7),
-        Conquista("visit-30", "💫", "Presença de ouro", "Abra o Caderno 30 dias seguidos.", Metrica.MELHOR_PRESENCA, 30),
+        Conquista("visit-7", "🌟", "Uma semana de presença", "Abra o diário 7 dias seguidos.", Metrica.MELHOR_PRESENCA, 7),
+        Conquista("visit-30", "💫", "Presença de ouro", "Abra o diário 30 dias seguidos.", Metrica.MELHOR_PRESENCA, 30),
     )
 
     /** Uma estrela por conquista; o nível sobe pelas estrelas acumuladas. */

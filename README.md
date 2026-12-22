@@ -1,11 +1,12 @@
-# Caderno para Android
+# Meu diário de pensamentos
 
-App Android nativo do Caderno, cliente de notas para o [Memos](https://github.com/usememos/memos). Funciona sem conexão e sincroniza quando a rede volta.
+App Android nativo para escrever um diário. É a versão para celular do Caderno, cliente de notas para o [Memos](https://github.com/usememos/memos). Funciona sem conexão e sincroniza quando a rede volta.
 
 O desenvolvimento segue o fluxo orientado a especificação do pacote [apm-base](https://github.com/ton06/apm-base):
 
 - [constituição](docs/constituicao.md)
 - [funcionalidade 001](features/001-app-android/funcionalidade.md) e as specs dela
+- [funcionalidade 002](features/002-diario-de-pensamentos/funcionalidade.md) e as specs dela
 
 ## Compilar
 

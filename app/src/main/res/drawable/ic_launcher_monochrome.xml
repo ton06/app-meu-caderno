@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A logo para os ícones temáticos: o Android pinta tudo de uma cor, então a
+     lombada, o balão e o contorno da fita são vazados na capa. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M38,30h32a6,6 0,0 1,6 6v36a6,6 0,0 1,-6 6H38a6,6 0,0 1,-6 -6V36a6,6 0,0 1,6 -6zM40,30v48h2V30zM49,58a6,6 0,0 1,-1 -11.9A7.5,7.5 0,0 1,61 42.5a6.3,6.3 0,0 1,8.5 5.5a5.8,5.8 0,0 1,-2 10zM47.8,63a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0zM45,67.5a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0zM45.5,72v6h9v-6z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M47,72h6v14l-3,-2.8l-3,2.8z" />
+</vector>
