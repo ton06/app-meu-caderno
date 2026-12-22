@@ -5,7 +5,8 @@
 # galeria de fundos existe. Só faz requisições GET a endpoints públicos.
 #
 # Variáveis:
-#   CADERNO_URL      endereço base do Caderno (obrigatória; vem de vars no CI)
+#   CADERNO_URL      endereço base do Caderno (obrigatória; vem de segredo no CI)
+#   CADERNO_IP       IP do servidor na tailnet; dispensa o DNS (opcional)
 #   CADERNO_CA_FILE  arquivo PEM da CA que assina o servidor (opcional)
 #   VERSAO_ESPERADA  prefixo da versão do Memos (padrão: 26.11.)
 set -euo pipefail
@@ -18,6 +19,14 @@ url=${url%/}
 
 opcoes=(-sS -G --max-time 15 -w '\n%{http_code}')
 [ -n "${CADERNO_CA_FILE:-}" ] && opcoes+=(--cacert "$CADERNO_CA_FILE")
+if [ -n "${CADERNO_IP:-}" ]; then
+  # Um nome da rede de casa resolve para o IP da LAN, fora do alcance do runner.
+  # O nome continua na URL, então o certificado é conferido normalmente.
+  servidor=${url#https://}
+  servidor=${servidor%%/*}
+  case "$servidor" in *:*) ;; *) servidor="$servidor:443" ;; esac
+  opcoes+=(--resolve "$servidor:$CADERNO_IP")
+fi
 
 # Imprime o corpo e devolve o código HTTP na última linha.
 obter() { "$curl_bin" "${opcoes[@]}" "$url$1"; }

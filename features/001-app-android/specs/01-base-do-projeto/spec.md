@@ -21,7 +21,7 @@ Qualquer pessoa (ou agente) consegue compilar, testar e verificar o app com um �
 - **R6**: o CI deve rodar testes de unidade, lint e `assembleDebug` dentro da mesma imagem, em push para branches de spec e em PR para a `main`, e guardar o APK como artefato.
 - **R7**: o CI deve publicar a imagem no GitHub Container Registry quando ela mudar na `main`, e reutilizá-la quando já existir.
 - **R8**: um job de fumaça deve, só em execução manual ou push para a `main`, entrar na tailnet e conferir, sem escrever nada, que o servidor do Caderno responde com a versão esperada da API do Memos e que a rota `/backgrounds` existe. Sem a configuração da tailnet no repositório, o job é pulado com um aviso, sem falhar.
-- **R9**: nenhum endereço, tag ou identificador da tailnet pode estar no git; tudo vem de variáveis e segredos do repositório.
+- **R9**: nenhum endereço, tag ou identificador da tailnet pode estar no git; tudo vem de segredos do repositório. Variáveis não servem: aparecem nos logs públicos do Actions.
 - **R10**: um assistente interativo deve conduzir o dono pela criação da identidade do CI no console do Tailscale e pela gravação das variáveis e segredos do repositório.
 
 ## Cenários de aceite
