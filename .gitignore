@@ -1,0 +1,24 @@
+# APM dependencies
+apm_modules/
+
+# Arquivos implantados pelo APM (apm install / apm compile) a partir do apm-base.
+# Não versionar: são regenerados com `apm install && apm compile && apm install`.
+# Versionados: apm.yml, apm.lock.yaml e .apm/ (primitivas próprias deste repositório).
+/.agents/
+/.claude/agents/
+/.claude/skills/
+/.claude/commands/
+/.claude/rules/
+/.github/agents/
+/.github/instructions/
+/.github/prompts/
+/AGENTS.md
+/CLAUDE.md
+/.gitattributes
+
+# Build do Android e do Gradle
+.gradle/
+.kotlin/
+build/
+/local.properties
+*.apk

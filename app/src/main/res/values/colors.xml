@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cores da PWA do Caderno (icon.svg e manifest.webmanifest). -->
+    <color name="icone_fundo">#2F725C</color>
+    <color name="papel">#F5F4EF</color>
+</resources>

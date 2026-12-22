@@ -1,0 +1,2224 @@
+lockfile_version: '4'
+apm_version: 1.0.0
+manifest_targets:
+- claude
+- copilot
+dependencies:
+- repo_url: ton06/apm-base
+  name: apm-base
+  host: github.com
+  resolved_commit: e1dd1d5088bac20b18ac2d347b4fda949fbe3520
+  resolved_ref: v0.1.2
+  version: 0.1.2
+  package_type: apm_package
+  deployed_files:
+  - .agents/skills/analisar-consistencia
+  - .agents/skills/analisar-consistencia/LICENSE
+  - .agents/skills/analisar-consistencia/SKILL.md
+  - .agents/skills/configurar-repositorio
+  - .agents/skills/configurar-repositorio/LICENSE
+  - .agents/skills/configurar-repositorio/SKILL.md
+  - .agents/skills/criar-assistente-manual
+  - .agents/skills/criar-assistente-manual/LICENSE
+  - .agents/skills/criar-assistente-manual/SKILL.md
+  - .agents/skills/definir-constituicao
+  - .agents/skills/definir-constituicao/LICENSE
+  - .agents/skills/definir-constituicao/SKILL.md
+  - .agents/skills/definir-constituicao/modelos/constituicao.md
+  - .agents/skills/definir-funcionalidade
+  - .agents/skills/definir-funcionalidade/LICENSE
+  - .agents/skills/definir-funcionalidade/SKILL.md
+  - .agents/skills/definir-funcionalidade/modelos/funcionalidade.md
+  - .agents/skills/descrever-pr
+  - .agents/skills/descrever-pr/LICENSE
+  - .agents/skills/descrever-pr/SKILL.md
+  - .agents/skills/desenvolver-com-tdd
+  - .agents/skills/desenvolver-com-tdd/LICENSE
+  - .agents/skills/desenvolver-com-tdd/SKILL.md
+  - .agents/skills/diagnosticar-bug
+  - .agents/skills/diagnosticar-bug/LICENSE
+  - .agents/skills/diagnosticar-bug/SKILL.md
+  - .agents/skills/dividir-em-specs
+  - .agents/skills/dividir-em-specs/LICENSE
+  - .agents/skills/dividir-em-specs/SKILL.md
+  - .agents/skills/escrever-para-agentes
+  - .agents/skills/escrever-para-agentes/LICENSE
+  - .agents/skills/escrever-para-agentes/SKILL.md
+  - .agents/skills/escrever-spec
+  - .agents/skills/escrever-spec/LICENSE
+  - .agents/skills/escrever-spec/SKILL.md
+  - .agents/skills/escrever-spec/modelos/spec.md
+  - .agents/skills/implementar-spec
+  - .agents/skills/implementar-spec/LICENSE
+  - .agents/skills/implementar-spec/SKILL.md
+  - .agents/skills/melhorar-arquitetura
+  - .agents/skills/melhorar-arquitetura/LICENSE
+  - .agents/skills/melhorar-arquitetura/SKILL.md
+  - .agents/skills/modelar-dominio
+  - .agents/skills/modelar-dominio/LICENSE
+  - .agents/skills/modelar-dominio/SKILL.md
+  - .agents/skills/modelar-dominio/modelos/adr.md
+  - .agents/skills/modelar-dominio/modelos/glossario.md
+  - .agents/skills/modo-ultraenxuto
+  - .agents/skills/modo-ultraenxuto/LICENSE
+  - .agents/skills/modo-ultraenxuto/SKILL.md
+  - .agents/skills/passar-bastao
+  - .agents/skills/passar-bastao/LICENSE
+  - .agents/skills/passar-bastao/SKILL.md
+  - .agents/skills/pesquisar
+  - .agents/skills/pesquisar/LICENSE
+  - .agents/skills/pesquisar/SKILL.md
+  - .agents/skills/planejar-spec
+  - .agents/skills/planejar-spec/LICENSE
+  - .agents/skills/planejar-spec/SKILL.md
+  - .agents/skills/planejar-spec/modelos/plan.md
+  - .agents/skills/planejar-spec/modelos/tarefas.md
+  - .agents/skills/projetar-modulos
+  - .agents/skills/projetar-modulos/LICENSE
+  - .agents/skills/projetar-modulos/SKILL.md
+  - .agents/skills/proteger-git
+  - .agents/skills/proteger-git/LICENSE
+  - .agents/skills/proteger-git/SKILL.md
+  - .agents/skills/proteger-git/scripts/bloquear-git-destrutivo.sh
+  - .agents/skills/prototipar
+  - .agents/skills/prototipar/LICENSE
+  - .agents/skills/prototipar/SKILL.md
+  - .agents/skills/revisar-implementacao
+  - .agents/skills/revisar-implementacao/LICENSE
+  - .agents/skills/revisar-implementacao/SKILL.md
+  - .agents/skills/sabatinar
+  - .agents/skills/sabatinar/LICENSE
+  - .agents/skills/sabatinar/SKILL.md
+  - .agents/skills/triar-issues
+  - .agents/skills/triar-issues/LICENSE
+  - .agents/skills/triar-issues/SKILL.md
+  - .agents/skills/verificar-requisitos
+  - .agents/skills/verificar-requisitos/LICENSE
+  - .agents/skills/verificar-requisitos/SKILL.md
+  - .claude/agents/analisar-consistencia.md
+  - .claude/agents/conduzir-funcionalidade.md
+  - .claude/agents/definir-constituicao.md
+  - .claude/agents/definir-funcionalidade.md
+  - .claude/agents/diagnosticar-bug.md
+  - .claude/agents/dividir-em-specs.md
+  - .claude/agents/escrever-spec.md
+  - .claude/agents/implementar-spec.md
+  - .claude/agents/melhorar-arquitetura.md
+  - .claude/agents/planejar-spec.md
+  - .claude/agents/revisar-implementacao.md
+  - .claude/agents/triar-issues.md
+  - .claude/agents/verificar-requisitos.md
+  - .claude/commands/notas-de-release.md
+  - .claude/skills/analisar-consistencia
+  - .claude/skills/analisar-consistencia/LICENSE
+  - .claude/skills/analisar-consistencia/SKILL.md
+  - .claude/skills/configurar-repositorio
+  - .claude/skills/configurar-repositorio/LICENSE
+  - .claude/skills/configurar-repositorio/SKILL.md
+  - .claude/skills/criar-assistente-manual
+  - .claude/skills/criar-assistente-manual/LICENSE
+  - .claude/skills/criar-assistente-manual/SKILL.md
+  - .claude/skills/definir-constituicao
+  - .claude/skills/definir-constituicao/LICENSE
+  - .claude/skills/definir-constituicao/SKILL.md
+  - .claude/skills/definir-constituicao/modelos/constituicao.md
+  - .claude/skills/definir-funcionalidade
+  - .claude/skills/definir-funcionalidade/LICENSE
+  - .claude/skills/definir-funcionalidade/SKILL.md
+  - .claude/skills/definir-funcionalidade/modelos/funcionalidade.md
+  - .claude/skills/descrever-pr
+  - .claude/skills/descrever-pr/LICENSE
+  - .claude/skills/descrever-pr/SKILL.md
+  - .claude/skills/desenvolver-com-tdd
+  - .claude/skills/desenvolver-com-tdd/LICENSE
+  - .claude/skills/desenvolver-com-tdd/SKILL.md
+  - .claude/skills/diagnosticar-bug
+  - .claude/skills/diagnosticar-bug/LICENSE
+  - .claude/skills/diagnosticar-bug/SKILL.md
+  - .claude/skills/dividir-em-specs
+  - .claude/skills/dividir-em-specs/LICENSE
+  - .claude/skills/dividir-em-specs/SKILL.md
+  - .claude/skills/escrever-para-agentes
+  - .claude/skills/escrever-para-agentes/LICENSE
+  - .claude/skills/escrever-para-agentes/SKILL.md
+  - .claude/skills/escrever-spec
+  - .claude/skills/escrever-spec/LICENSE
+  - .claude/skills/escrever-spec/SKILL.md
+  - .claude/skills/escrever-spec/modelos/spec.md
+  - .claude/skills/implementar-spec
+  - .claude/skills/implementar-spec/LICENSE
+  - .claude/skills/implementar-spec/SKILL.md
+  - .claude/skills/melhorar-arquitetura
+  - .claude/skills/melhorar-arquitetura/LICENSE
+  - .claude/skills/melhorar-arquitetura/SKILL.md
+  - .claude/skills/modelar-dominio
+  - .claude/skills/modelar-dominio/LICENSE
+  - .claude/skills/modelar-dominio/SKILL.md
+  - .claude/skills/modelar-dominio/modelos/adr.md
+  - .claude/skills/modelar-dominio/modelos/glossario.md
+  - .claude/skills/modo-ultraenxuto
+  - .claude/skills/modo-ultraenxuto/LICENSE
+  - .claude/skills/modo-ultraenxuto/SKILL.md
+  - .claude/skills/passar-bastao
+  - .claude/skills/passar-bastao/LICENSE
+  - .claude/skills/passar-bastao/SKILL.md
+  - .claude/skills/pesquisar
+  - .claude/skills/pesquisar/LICENSE
+  - .claude/skills/pesquisar/SKILL.md
+  - .claude/skills/planejar-spec
+  - .claude/skills/planejar-spec/LICENSE
+  - .claude/skills/planejar-spec/SKILL.md
+  - .claude/skills/planejar-spec/modelos/plan.md
+  - .claude/skills/planejar-spec/modelos/tarefas.md
+  - .claude/skills/projetar-modulos
+  - .claude/skills/projetar-modulos/LICENSE
+  - .claude/skills/projetar-modulos/SKILL.md
+  - .claude/skills/proteger-git
+  - .claude/skills/proteger-git/LICENSE
+  - .claude/skills/proteger-git/SKILL.md
+  - .claude/skills/proteger-git/scripts/bloquear-git-destrutivo.sh
+  - .claude/skills/prototipar
+  - .claude/skills/prototipar/LICENSE
+  - .claude/skills/prototipar/SKILL.md
+  - .claude/skills/revisar-implementacao
+  - .claude/skills/revisar-implementacao/LICENSE
+  - .claude/skills/revisar-implementacao/SKILL.md
+  - .claude/skills/sabatinar
+  - .claude/skills/sabatinar/LICENSE
+  - .claude/skills/sabatinar/SKILL.md
+  - .claude/skills/triar-issues
+  - .claude/skills/triar-issues/LICENSE
+  - .claude/skills/triar-issues/SKILL.md
+  - .claude/skills/verificar-requisitos
+  - .claude/skills/verificar-requisitos/LICENSE
+  - .claude/skills/verificar-requisitos/SKILL.md
+  - .github/agents/analisar-consistencia.agent.md
+  - .github/agents/conduzir-funcionalidade.agent.md
+  - .github/agents/definir-constituicao.agent.md
+  - .github/agents/definir-funcionalidade.agent.md
+  - .github/agents/diagnosticar-bug.agent.md
+  - .github/agents/dividir-em-specs.agent.md
+  - .github/agents/escrever-spec.agent.md
+  - .github/agents/implementar-spec.agent.md
+  - .github/agents/melhorar-arquitetura.agent.md
+  - .github/agents/planejar-spec.agent.md
+  - .github/agents/revisar-implementacao.agent.md
+  - .github/agents/triar-issues.agent.md
+  - .github/agents/verificar-requisitos.agent.md
+  - .github/instructions/mudanca-minima.instructions.md
+  - .github/instructions/padroes-de-codigo.instructions.md
+  - .github/instructions/respostas-enxutas.instructions.md
+  - .github/prompts/notas-de-release.prompt.md
+  deployed_file_hashes:
+    .agents/skills/analisar-consistencia/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/analisar-consistencia/SKILL.md: sha256:95bdb26ca6d085cc00bdaa62b0629eae8a53f0cf15f02ceb1593e4814565dab7
+    .agents/skills/configurar-repositorio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/configurar-repositorio/SKILL.md: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
+    .agents/skills/criar-assistente-manual/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/criar-assistente-manual/SKILL.md: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
+    .agents/skills/definir-constituicao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/definir-constituicao/SKILL.md: sha256:d5e3ebd8919524025c67226a05e51e8c47a983b2fbf13455f460788e87e3c753
+    .agents/skills/definir-constituicao/modelos/constituicao.md: sha256:27865d63aebf351cc70b2dea13df0fd240f6b2a14e1bef01818aaa44fd98d706
+    .agents/skills/definir-funcionalidade/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/definir-funcionalidade/SKILL.md: sha256:f19aa18a589892d3d5389cc141311d9ff30fe5c34ad6786b7fea14dbaa81e86a
+    .agents/skills/definir-funcionalidade/modelos/funcionalidade.md: sha256:becbdc5d44dae9f3b1a81b255f3402aea234b886a7839874ded2fa7fa83451b7
+    .agents/skills/descrever-pr/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/descrever-pr/SKILL.md: sha256:f2e380b0748fb7474382823046eb85ceb9405827c35b3eaac269d3e013a613c7
+    .agents/skills/desenvolver-com-tdd/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/desenvolver-com-tdd/SKILL.md: sha256:bb8780ad84e7a4c3e06349a56dc9d185e105b158037e90a70fc01b97c43ece74
+    .agents/skills/diagnosticar-bug/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/diagnosticar-bug/SKILL.md: sha256:274b9a3cfe62e6d2ac0f2e1bbb65c5be0a0a733301c6044cbeeadc7c7dd78046
+    .agents/skills/dividir-em-specs/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/dividir-em-specs/SKILL.md: sha256:07563e908997e004abfedf8b30bfe5a227f0c94da1c70a581164c44165199f0d
+    .agents/skills/escrever-para-agentes/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/escrever-para-agentes/SKILL.md: sha256:538fd25acb92b7713908bb7fd0c4bebfd940054a12b47bf1299ec17fed2b9046
+    .agents/skills/escrever-spec/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/escrever-spec/SKILL.md: sha256:0785087c6fe41d9a0ce3ac3770e45b3eef156d067c669e9df8fa8cd82e8cdcaf
+    .agents/skills/escrever-spec/modelos/spec.md: sha256:eb16430be74d6e6c03250d037eede680d9f952739edcb337ece92ed95b131b80
+    .agents/skills/implementar-spec/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/implementar-spec/SKILL.md: sha256:30186a6ffb85006456417035526f8c3de07234989678cfdea56c6bd3928c1811
+    .agents/skills/melhorar-arquitetura/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/melhorar-arquitetura/SKILL.md: sha256:f4cadfa0b3369fc2167961eb84fa9d926dbc53390e5118fc7da80cbdf58810fe
+    .agents/skills/modelar-dominio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/modelar-dominio/SKILL.md: sha256:a1d603ae698ab0f8aea824677abf2018281d52e53a7dcded50a25d3a47e97db8
+    .agents/skills/modelar-dominio/modelos/adr.md: sha256:eae3549d5dae50dbeb1c99bd2bfacbc91633e64cd9c35fcf7cbb688160a97068
+    .agents/skills/modelar-dominio/modelos/glossario.md: sha256:cb10e10225ed3aa826b936cfc6a366a9b721fa0905bc832cad60ec1d9ed95272
+    .agents/skills/modo-ultraenxuto/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/modo-ultraenxuto/SKILL.md: sha256:75bce97fa279aaf9bf310a1f22e75724144d4808bd6487c6ab256f124c3f71aa
+    .agents/skills/passar-bastao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/passar-bastao/SKILL.md: sha256:f4494fc75ecd797a117127da0edc09a433d7894d28722da1874a11a92fa98244
+    .agents/skills/pesquisar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/pesquisar/SKILL.md: sha256:d675ba4b23580170bdd504d86f940c3f63575042d4718cc8a73ac4d49cc25984
+    .agents/skills/planejar-spec/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/planejar-spec/SKILL.md: sha256:2e177b5067cd91227aa8e649028a2ae41fba28e0e0620dd7518c184d9716ea14
+    .agents/skills/planejar-spec/modelos/plan.md: sha256:52e3c712be570d75edd1823bb8c596d08a7222be379193f7a28ab8c3972b14ce
+    .agents/skills/planejar-spec/modelos/tarefas.md: sha256:7c99dca3dfe3260d9c6d6ad2b7320df0929f92c23f0f12f7e28b745fb0e2ff93
+    .agents/skills/projetar-modulos/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/projetar-modulos/SKILL.md: sha256:dfaa60532d96995bcdcfaa56d75a6712ee36eb0ec9fb031f7d9de0be679d5ef7
+    .agents/skills/proteger-git/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/proteger-git/SKILL.md: sha256:e7f29a6d4698d759072e3df6115fa8783a054f5fa45d0f48049fc336b377c1a5
+    .agents/skills/proteger-git/scripts/bloquear-git-destrutivo.sh: sha256:e091b4178e214922f59ac33be1af48ba2a814439b4696d0677352e23c22e2d09
+    .agents/skills/prototipar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/prototipar/SKILL.md: sha256:d7dcfaebd25b030e24a998d9e0c5a42d96f9e87a888b76440def84a409744c8a
+    .agents/skills/revisar-implementacao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/revisar-implementacao/SKILL.md: sha256:44276041311491fdbac772773abd51498e35b307c5638f51b2419ed142fd3428
+    .agents/skills/sabatinar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/sabatinar/SKILL.md: sha256:39de499f017a0314e7eb4120dacfec6f27b8bb8df460ab8c171099bf69eb45a9
+    .agents/skills/triar-issues/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/triar-issues/SKILL.md: sha256:3f6145717736d395d005f58badb9c2a958200e2ec4ac69504e819db643cadd01
+    .agents/skills/verificar-requisitos/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .agents/skills/verificar-requisitos/SKILL.md: sha256:cc261e84dd39e0a5151517d3a2003356d2593166a6db3037db02c410470e1bad
+    .claude/agents/analisar-consistencia.md: sha256:c61d03aa9bf28fbb4e965b7dc5910ba1a2a0f04cf77959df04ce007706b66843
+    .claude/agents/conduzir-funcionalidade.md: sha256:c5dc06ec952617e9d915a963ddc95d23adb4a61750de45d07ce6789aad40dbca
+    .claude/agents/definir-constituicao.md: sha256:2a2beaf903cf4b103f466e6a4cb26b8d8b792d9dea8abcb893ab7470b23c35fd
+    .claude/agents/definir-funcionalidade.md: sha256:8429658ea7947304adddd9361f152da6091e165fabd5a6b2ab362f60c49d7eb5
+    .claude/agents/diagnosticar-bug.md: sha256:98e682a7426a18f1aac62bb3af5bdbfe15b1fb02cbfba7769878b454775c5a6f
+    .claude/agents/dividir-em-specs.md: sha256:9ebefe67d0f079d35b08a6fe11a5de333ec736128814af726368bd6040103c39
+    .claude/agents/escrever-spec.md: sha256:703d2d4cf70f7c03519b5d5b0c526e26a5420f927fd0dfd1780351ec5d2197d6
+    .claude/agents/implementar-spec.md: sha256:738aadc00e1feef2c3ebe949ed831bf3d271640c64faf88b4d1b32f38e1b37fb
+    .claude/agents/melhorar-arquitetura.md: sha256:b6183ab4930abbba75418fd63656c65567d56ae91f708b5c73d063337a484169
+    .claude/agents/planejar-spec.md: sha256:32bc577ca1972f005f63fd4a89fccc56f1403fcd1be4ee8c743954467934abdd
+    .claude/agents/revisar-implementacao.md: sha256:60f8095a44eed56f679de27303ad4726dead324b297136652c9f6d71482ad643
+    .claude/agents/triar-issues.md: sha256:f08b16fe1be9c1260ce3559df751c2155a394f8a94ddcf1284669b6218a5bc22
+    .claude/agents/verificar-requisitos.md: sha256:7d10036ca30e2bc64486e0f2bdb93a37f86d444de8f2045b2442d68ce31b6f14
+    .claude/commands/notas-de-release.md: sha256:1b70474ab2fdc5d3be228d766459467c4f2b3625f0702bb68450191b6918108b
+    .claude/skills/analisar-consistencia/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/analisar-consistencia/SKILL.md: sha256:95bdb26ca6d085cc00bdaa62b0629eae8a53f0cf15f02ceb1593e4814565dab7
+    .claude/skills/configurar-repositorio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/configurar-repositorio/SKILL.md: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
+    .claude/skills/criar-assistente-manual/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/criar-assistente-manual/SKILL.md: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
+    .claude/skills/definir-constituicao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/definir-constituicao/SKILL.md: sha256:d5e3ebd8919524025c67226a05e51e8c47a983b2fbf13455f460788e87e3c753
+    .claude/skills/definir-constituicao/modelos/constituicao.md: sha256:27865d63aebf351cc70b2dea13df0fd240f6b2a14e1bef01818aaa44fd98d706
+    .claude/skills/definir-funcionalidade/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/definir-funcionalidade/SKILL.md: sha256:f19aa18a589892d3d5389cc141311d9ff30fe5c34ad6786b7fea14dbaa81e86a
+    .claude/skills/definir-funcionalidade/modelos/funcionalidade.md: sha256:becbdc5d44dae9f3b1a81b255f3402aea234b886a7839874ded2fa7fa83451b7
+    .claude/skills/descrever-pr/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/descrever-pr/SKILL.md: sha256:f2e380b0748fb7474382823046eb85ceb9405827c35b3eaac269d3e013a613c7
+    .claude/skills/desenvolver-com-tdd/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/desenvolver-com-tdd/SKILL.md: sha256:bb8780ad84e7a4c3e06349a56dc9d185e105b158037e90a70fc01b97c43ece74
+    .claude/skills/diagnosticar-bug/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/diagnosticar-bug/SKILL.md: sha256:274b9a3cfe62e6d2ac0f2e1bbb65c5be0a0a733301c6044cbeeadc7c7dd78046
+    .claude/skills/dividir-em-specs/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/dividir-em-specs/SKILL.md: sha256:07563e908997e004abfedf8b30bfe5a227f0c94da1c70a581164c44165199f0d
+    .claude/skills/escrever-para-agentes/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/escrever-para-agentes/SKILL.md: sha256:538fd25acb92b7713908bb7fd0c4bebfd940054a12b47bf1299ec17fed2b9046
+    .claude/skills/escrever-spec/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/escrever-spec/SKILL.md: sha256:0785087c6fe41d9a0ce3ac3770e45b3eef156d067c669e9df8fa8cd82e8cdcaf
+    .claude/skills/escrever-spec/modelos/spec.md: sha256:eb16430be74d6e6c03250d037eede680d9f952739edcb337ece92ed95b131b80
+    .claude/skills/implementar-spec/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/implementar-spec/SKILL.md: sha256:30186a6ffb85006456417035526f8c3de07234989678cfdea56c6bd3928c1811
+    .claude/skills/melhorar-arquitetura/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/melhorar-arquitetura/SKILL.md: sha256:f4cadfa0b3369fc2167961eb84fa9d926dbc53390e5118fc7da80cbdf58810fe
+    .claude/skills/modelar-dominio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/modelar-dominio/SKILL.md: sha256:a1d603ae698ab0f8aea824677abf2018281d52e53a7dcded50a25d3a47e97db8
+    .claude/skills/modelar-dominio/modelos/adr.md: sha256:eae3549d5dae50dbeb1c99bd2bfacbc91633e64cd9c35fcf7cbb688160a97068
+    .claude/skills/modelar-dominio/modelos/glossario.md: sha256:cb10e10225ed3aa826b936cfc6a366a9b721fa0905bc832cad60ec1d9ed95272
+    .claude/skills/modo-ultraenxuto/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/modo-ultraenxuto/SKILL.md: sha256:75bce97fa279aaf9bf310a1f22e75724144d4808bd6487c6ab256f124c3f71aa
+    .claude/skills/passar-bastao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/passar-bastao/SKILL.md: sha256:f4494fc75ecd797a117127da0edc09a433d7894d28722da1874a11a92fa98244
+    .claude/skills/pesquisar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/pesquisar/SKILL.md: sha256:d675ba4b23580170bdd504d86f940c3f63575042d4718cc8a73ac4d49cc25984
+    .claude/skills/planejar-spec/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/planejar-spec/SKILL.md: sha256:2e177b5067cd91227aa8e649028a2ae41fba28e0e0620dd7518c184d9716ea14
+    .claude/skills/planejar-spec/modelos/plan.md: sha256:52e3c712be570d75edd1823bb8c596d08a7222be379193f7a28ab8c3972b14ce
+    .claude/skills/planejar-spec/modelos/tarefas.md: sha256:7c99dca3dfe3260d9c6d6ad2b7320df0929f92c23f0f12f7e28b745fb0e2ff93
+    .claude/skills/projetar-modulos/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/projetar-modulos/SKILL.md: sha256:dfaa60532d96995bcdcfaa56d75a6712ee36eb0ec9fb031f7d9de0be679d5ef7
+    .claude/skills/proteger-git/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/proteger-git/SKILL.md: sha256:e7f29a6d4698d759072e3df6115fa8783a054f5fa45d0f48049fc336b377c1a5
+    .claude/skills/proteger-git/scripts/bloquear-git-destrutivo.sh: sha256:e091b4178e214922f59ac33be1af48ba2a814439b4696d0677352e23c22e2d09
+    .claude/skills/prototipar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/prototipar/SKILL.md: sha256:d7dcfaebd25b030e24a998d9e0c5a42d96f9e87a888b76440def84a409744c8a
+    .claude/skills/revisar-implementacao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/revisar-implementacao/SKILL.md: sha256:44276041311491fdbac772773abd51498e35b307c5638f51b2419ed142fd3428
+    .claude/skills/sabatinar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/sabatinar/SKILL.md: sha256:39de499f017a0314e7eb4120dacfec6f27b8bb8df460ab8c171099bf69eb45a9
+    .claude/skills/triar-issues/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/triar-issues/SKILL.md: sha256:3f6145717736d395d005f58badb9c2a958200e2ec4ac69504e819db643cadd01
+    .claude/skills/verificar-requisitos/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+    .claude/skills/verificar-requisitos/SKILL.md: sha256:cc261e84dd39e0a5151517d3a2003356d2593166a6db3037db02c410470e1bad
+    .github/agents/analisar-consistencia.agent.md: sha256:38aecbef9c984bef327486ace102d331a10810e26ff03c15dc6116a11a83482a
+    .github/agents/conduzir-funcionalidade.agent.md: sha256:ea8c01060c67025093f6e14403df058e2232a27c3d18ba2b338cdefe1c02fe56
+    .github/agents/definir-constituicao.agent.md: sha256:dbaaa342ea237ddb6370ccd9f5cf7e41591c505a430d2f3396badd12eef83884
+    .github/agents/definir-funcionalidade.agent.md: sha256:fb490c6c64df9f86d9d905cd4c71ccef5c0f9ff7c69449918f6fdb9577390ec3
+    .github/agents/diagnosticar-bug.agent.md: sha256:f7428e9f72a441f24c36048882f8ceead1086a70f2c11cc0c8b671de205b9b58
+    .github/agents/dividir-em-specs.agent.md: sha256:52a9ffa92c04edee985ec8b5f3d999ed58cda66488099f864e61185a300a45f9
+    .github/agents/escrever-spec.agent.md: sha256:bc5c88467296b59da841bae428964a71d44ed38fa0a164dc9981233db80cf4ea
+    .github/agents/implementar-spec.agent.md: sha256:50473171627dcad2014e2adbf1c6b29f512156469786df52efdf4079dc1fcdda
+    .github/agents/melhorar-arquitetura.agent.md: sha256:c9069fe871ae3aec2b1ce9e1a8d9bed8e09096cf2edb529072f474b4f626ce52
+    .github/agents/planejar-spec.agent.md: sha256:0f2d7bb992669ffd6e0e87f824609ee8b62001dfc281efd644d772143c8e517d
+    .github/agents/revisar-implementacao.agent.md: sha256:215d623c334aeb0870360ca645717906de75a858ca3735be91b4ffcbdb218ff1
+    .github/agents/triar-issues.agent.md: sha256:57e3a8f4fef29e0972c58e2da1033ba2aca684355980fd9e668e10dcf710082a
+    .github/agents/verificar-requisitos.agent.md: sha256:1a087054ef988c3e76ec9880a7ac8701f6e5ff5f120ffe0418eb654e33d2d5e8
+    .github/instructions/mudanca-minima.instructions.md: sha256:6178d5d09e19a7945f3c2f8b5810f3856e020f786b724703fc3ad505008f0da9
+    .github/instructions/padroes-de-codigo.instructions.md: sha256:3040f095155c46d8137bc14076130bd0ad775b2f1da7be04d46a8c880a43c79c
+    .github/instructions/respostas-enxutas.instructions.md: sha256:531c1553bcf56f8b55473b0656c900ae1840a710bcd27610c610d13d1f937414
+    .github/prompts/notas-de-release.prompt.md: sha256:f4d9ae94d1f8d3dea8294eb01711aa15083a7be5ea18c69ab5509c371719a57f
+  content_hash: sha256:896dcabbc04b4559642fd86fd44801a1424dfc0759025e0d3f2c566671731cc4
+  declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/analisar-consistencia/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/configurar-repositorio/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/criar-assistente-manual/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/definir-constituicao/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/definir-funcionalidade/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/descrever-pr/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/desenvolver-com-tdd/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/diagnosticar-bug/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/dividir-em-specs/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/escrever-para-agentes/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/escrever-spec/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/implementar-spec/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/melhorar-arquitetura/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/modelar-dominio/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/modo-ultraenxuto/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/passar-bastao/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/pesquisar/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/planejar-spec/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/projetar-modulos/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/proteger-git/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/prototipar/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/revisar-implementacao/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/sabatinar/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/triar-issues/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+  - path: .apm/skills/verificar-requisitos/LICENSE
+    source: LICENSE
+    hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/agents/analisar-consistencia.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:c61d03aa9bf28fbb4e965b7dc5910ba1a2a0f04cf77959df04ce007706b66843
+- kind: project-relative
+  target: claude
+  value: .claude/agents/conduzir-funcionalidade.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:c5dc06ec952617e9d915a963ddc95d23adb4a61750de45d07ce6789aad40dbca
+- kind: project-relative
+  target: claude
+  value: .claude/agents/definir-constituicao.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:2a2beaf903cf4b103f466e6a4cb26b8d8b792d9dea8abcb893ab7470b23c35fd
+- kind: project-relative
+  target: claude
+  value: .claude/agents/definir-funcionalidade.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:8429658ea7947304adddd9361f152da6091e165fabd5a6b2ab362f60c49d7eb5
+- kind: project-relative
+  target: claude
+  value: .claude/agents/diagnosticar-bug.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:98e682a7426a18f1aac62bb3af5bdbfe15b1fb02cbfba7769878b454775c5a6f
+- kind: project-relative
+  target: claude
+  value: .claude/agents/dividir-em-specs.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:9ebefe67d0f079d35b08a6fe11a5de333ec736128814af726368bd6040103c39
+- kind: project-relative
+  target: claude
+  value: .claude/agents/escrever-spec.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:703d2d4cf70f7c03519b5d5b0c526e26a5420f927fd0dfd1780351ec5d2197d6
+- kind: project-relative
+  target: claude
+  value: .claude/agents/implementar-spec.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:738aadc00e1feef2c3ebe949ed831bf3d271640c64faf88b4d1b32f38e1b37fb
+- kind: project-relative
+  target: claude
+  value: .claude/agents/melhorar-arquitetura.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:b6183ab4930abbba75418fd63656c65567d56ae91f708b5c73d063337a484169
+- kind: project-relative
+  target: claude
+  value: .claude/agents/planejar-spec.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:32bc577ca1972f005f63fd4a89fccc56f1403fcd1be4ee8c743954467934abdd
+- kind: project-relative
+  target: claude
+  value: .claude/agents/revisar-implementacao.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:60f8095a44eed56f679de27303ad4726dead324b297136652c9f6d71482ad643
+- kind: project-relative
+  target: claude
+  value: .claude/agents/triar-issues.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f08b16fe1be9c1260ce3559df751c2155a394f8a94ddcf1284669b6218a5bc22
+- kind: project-relative
+  target: claude
+  value: .claude/agents/verificar-requisitos.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:7d10036ca30e2bc64486e0f2bdb93a37f86d444de8f2045b2442d68ce31b6f14
+- kind: project-relative
+  target: claude
+  value: .claude/commands/notas-de-release.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1b70474ab2fdc5d3be228d766459467c4f2b3625f0702bb68450191b6918108b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/analisar-consistencia
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/analisar-consistencia/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/analisar-consistencia/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:95bdb26ca6d085cc00bdaa62b0629eae8a53f0cf15f02ceb1593e4814565dab7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/configurar-repositorio
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/configurar-repositorio/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/configurar-repositorio/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
+- kind: project-relative
+  target: claude
+  value: .claude/skills/criar-assistente-manual
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/criar-assistente-manual/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/criar-assistente-manual/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
+- kind: project-relative
+  target: claude
+  value: .claude/skills/definir-constituicao
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/definir-constituicao/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/definir-constituicao/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:d5e3ebd8919524025c67226a05e51e8c47a983b2fbf13455f460788e87e3c753
+- kind: project-relative
+  target: claude
+  value: .claude/skills/definir-constituicao/modelos/constituicao.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:27865d63aebf351cc70b2dea13df0fd240f6b2a14e1bef01818aaa44fd98d706
+- kind: project-relative
+  target: claude
+  value: .claude/skills/definir-funcionalidade
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/definir-funcionalidade/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/definir-funcionalidade/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f19aa18a589892d3d5389cc141311d9ff30fe5c34ad6786b7fea14dbaa81e86a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/definir-funcionalidade/modelos/funcionalidade.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:becbdc5d44dae9f3b1a81b255f3402aea234b886a7839874ded2fa7fa83451b7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/descrever-pr
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/descrever-pr/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/descrever-pr/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f2e380b0748fb7474382823046eb85ceb9405827c35b3eaac269d3e013a613c7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desenvolver-com-tdd
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desenvolver-com-tdd/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/desenvolver-com-tdd/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:bb8780ad84e7a4c3e06349a56dc9d185e105b158037e90a70fc01b97c43ece74
+- kind: project-relative
+  target: claude
+  value: .claude/skills/diagnosticar-bug
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/diagnosticar-bug/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/diagnosticar-bug/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:274b9a3cfe62e6d2ac0f2e1bbb65c5be0a0a733301c6044cbeeadc7c7dd78046
+- kind: project-relative
+  target: claude
+  value: .claude/skills/dividir-em-specs
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/dividir-em-specs/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/dividir-em-specs/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:07563e908997e004abfedf8b30bfe5a227f0c94da1c70a581164c44165199f0d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/escrever-para-agentes
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/escrever-para-agentes/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/escrever-para-agentes/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:538fd25acb92b7713908bb7fd0c4bebfd940054a12b47bf1299ec17fed2b9046
+- kind: project-relative
+  target: claude
+  value: .claude/skills/escrever-spec
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/escrever-spec/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/escrever-spec/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:0785087c6fe41d9a0ce3ac3770e45b3eef156d067c669e9df8fa8cd82e8cdcaf
+- kind: project-relative
+  target: claude
+  value: .claude/skills/escrever-spec/modelos/spec.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:eb16430be74d6e6c03250d037eede680d9f952739edcb337ece92ed95b131b80
+- kind: project-relative
+  target: claude
+  value: .claude/skills/implementar-spec
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/implementar-spec/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/implementar-spec/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:30186a6ffb85006456417035526f8c3de07234989678cfdea56c6bd3928c1811
+- kind: project-relative
+  target: claude
+  value: .claude/skills/melhorar-arquitetura
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/melhorar-arquitetura/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/melhorar-arquitetura/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f4cadfa0b3369fc2167961eb84fa9d926dbc53390e5118fc7da80cbdf58810fe
+- kind: project-relative
+  target: claude
+  value: .claude/skills/modelar-dominio
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/modelar-dominio/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/modelar-dominio/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:a1d603ae698ab0f8aea824677abf2018281d52e53a7dcded50a25d3a47e97db8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/modelar-dominio/modelos/adr.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:eae3549d5dae50dbeb1c99bd2bfacbc91633e64cd9c35fcf7cbb688160a97068
+- kind: project-relative
+  target: claude
+  value: .claude/skills/modelar-dominio/modelos/glossario.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:cb10e10225ed3aa826b936cfc6a366a9b721fa0905bc832cad60ec1d9ed95272
+- kind: project-relative
+  target: claude
+  value: .claude/skills/modo-ultraenxuto
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/modo-ultraenxuto/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/modo-ultraenxuto/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:75bce97fa279aaf9bf310a1f22e75724144d4808bd6487c6ab256f124c3f71aa
+- kind: project-relative
+  target: claude
+  value: .claude/skills/passar-bastao
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/passar-bastao/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/passar-bastao/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f4494fc75ecd797a117127da0edc09a433d7894d28722da1874a11a92fa98244
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pesquisar
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pesquisar/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pesquisar/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:d675ba4b23580170bdd504d86f940c3f63575042d4718cc8a73ac4d49cc25984
+- kind: project-relative
+  target: claude
+  value: .claude/skills/planejar-spec
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/planejar-spec/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/planejar-spec/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:2e177b5067cd91227aa8e649028a2ae41fba28e0e0620dd7518c184d9716ea14
+- kind: project-relative
+  target: claude
+  value: .claude/skills/planejar-spec/modelos/plan.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:52e3c712be570d75edd1823bb8c596d08a7222be379193f7a28ab8c3972b14ce
+- kind: project-relative
+  target: claude
+  value: .claude/skills/planejar-spec/modelos/tarefas.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:7c99dca3dfe3260d9c6d6ad2b7320df0929f92c23f0f12f7e28b745fb0e2ff93
+- kind: project-relative
+  target: claude
+  value: .claude/skills/projetar-modulos
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/projetar-modulos/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/projetar-modulos/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:dfaa60532d96995bcdcfaa56d75a6712ee36eb0ec9fb031f7d9de0be679d5ef7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/proteger-git
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/proteger-git/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/proteger-git/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:e7f29a6d4698d759072e3df6115fa8783a054f5fa45d0f48049fc336b377c1a5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/proteger-git/scripts/bloquear-git-destrutivo.sh
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:e091b4178e214922f59ac33be1af48ba2a814439b4696d0677352e23c22e2d09
+- kind: project-relative
+  target: claude
+  value: .claude/skills/prototipar
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/prototipar/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/prototipar/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:d7dcfaebd25b030e24a998d9e0c5a42d96f9e87a888b76440def84a409744c8a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revisar-implementacao
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revisar-implementacao/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/revisar-implementacao/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:44276041311491fdbac772773abd51498e35b307c5638f51b2419ed142fd3428
+- kind: project-relative
+  target: claude
+  value: .claude/skills/sabatinar
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/sabatinar/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/sabatinar/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:39de499f017a0314e7eb4120dacfec6f27b8bb8df460ab8c171099bf69eb45a9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/triar-issues
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/triar-issues/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/triar-issues/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:3f6145717736d395d005f58badb9c2a958200e2ec4ac69504e819db643cadd01
+- kind: project-relative
+  target: claude
+  value: .claude/skills/verificar-requisitos
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/verificar-requisitos/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: claude
+  value: .claude/skills/verificar-requisitos/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:cc261e84dd39e0a5151517d3a2003356d2593166a6db3037db02c410470e1bad
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/analisar-consistencia
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/analisar-consistencia/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/analisar-consistencia/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:95bdb26ca6d085cc00bdaa62b0629eae8a53f0cf15f02ceb1593e4814565dab7
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/configurar-repositorio
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/configurar-repositorio/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/configurar-repositorio/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/criar-assistente-manual
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/criar-assistente-manual/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/criar-assistente-manual/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/definir-constituicao
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/definir-constituicao/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/definir-constituicao/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:d5e3ebd8919524025c67226a05e51e8c47a983b2fbf13455f460788e87e3c753
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/definir-constituicao/modelos/constituicao.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:27865d63aebf351cc70b2dea13df0fd240f6b2a14e1bef01818aaa44fd98d706
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/definir-funcionalidade
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/definir-funcionalidade/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/definir-funcionalidade/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f19aa18a589892d3d5389cc141311d9ff30fe5c34ad6786b7fea14dbaa81e86a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/definir-funcionalidade/modelos/funcionalidade.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:becbdc5d44dae9f3b1a81b255f3402aea234b886a7839874ded2fa7fa83451b7
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/descrever-pr
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/descrever-pr/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/descrever-pr/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f2e380b0748fb7474382823046eb85ceb9405827c35b3eaac269d3e013a613c7
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/desenvolver-com-tdd
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/desenvolver-com-tdd/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/desenvolver-com-tdd/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:bb8780ad84e7a4c3e06349a56dc9d185e105b158037e90a70fc01b97c43ece74
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/diagnosticar-bug
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/diagnosticar-bug/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/diagnosticar-bug/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:274b9a3cfe62e6d2ac0f2e1bbb65c5be0a0a733301c6044cbeeadc7c7dd78046
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/dividir-em-specs
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/dividir-em-specs/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/dividir-em-specs/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:07563e908997e004abfedf8b30bfe5a227f0c94da1c70a581164c44165199f0d
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/escrever-para-agentes
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/escrever-para-agentes/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/escrever-para-agentes/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:538fd25acb92b7713908bb7fd0c4bebfd940054a12b47bf1299ec17fed2b9046
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/escrever-spec
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/escrever-spec/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/escrever-spec/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:0785087c6fe41d9a0ce3ac3770e45b3eef156d067c669e9df8fa8cd82e8cdcaf
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/escrever-spec/modelos/spec.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:eb16430be74d6e6c03250d037eede680d9f952739edcb337ece92ed95b131b80
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/implementar-spec
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/implementar-spec/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/implementar-spec/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:30186a6ffb85006456417035526f8c3de07234989678cfdea56c6bd3928c1811
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/melhorar-arquitetura
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/melhorar-arquitetura/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/melhorar-arquitetura/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f4cadfa0b3369fc2167961eb84fa9d926dbc53390e5118fc7da80cbdf58810fe
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/modelar-dominio
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/modelar-dominio/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/modelar-dominio/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:a1d603ae698ab0f8aea824677abf2018281d52e53a7dcded50a25d3a47e97db8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/modelar-dominio/modelos/adr.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:eae3549d5dae50dbeb1c99bd2bfacbc91633e64cd9c35fcf7cbb688160a97068
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/modelar-dominio/modelos/glossario.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:cb10e10225ed3aa826b936cfc6a366a9b721fa0905bc832cad60ec1d9ed95272
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/modo-ultraenxuto
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/modo-ultraenxuto/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/modo-ultraenxuto/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:75bce97fa279aaf9bf310a1f22e75724144d4808bd6487c6ab256f124c3f71aa
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/passar-bastao
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/passar-bastao/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/passar-bastao/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f4494fc75ecd797a117127da0edc09a433d7894d28722da1874a11a92fa98244
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/pesquisar
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/pesquisar/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/pesquisar/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:d675ba4b23580170bdd504d86f940c3f63575042d4718cc8a73ac4d49cc25984
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/planejar-spec
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/planejar-spec/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/planejar-spec/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:2e177b5067cd91227aa8e649028a2ae41fba28e0e0620dd7518c184d9716ea14
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/planejar-spec/modelos/plan.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:52e3c712be570d75edd1823bb8c596d08a7222be379193f7a28ab8c3972b14ce
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/planejar-spec/modelos/tarefas.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:7c99dca3dfe3260d9c6d6ad2b7320df0929f92c23f0f12f7e28b745fb0e2ff93
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/projetar-modulos
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/projetar-modulos/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/projetar-modulos/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:dfaa60532d96995bcdcfaa56d75a6712ee36eb0ec9fb031f7d9de0be679d5ef7
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/proteger-git
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/proteger-git/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/proteger-git/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:e7f29a6d4698d759072e3df6115fa8783a054f5fa45d0f48049fc336b377c1a5
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/proteger-git/scripts/bloquear-git-destrutivo.sh
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:e091b4178e214922f59ac33be1af48ba2a814439b4696d0677352e23c22e2d09
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/prototipar
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/prototipar/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/prototipar/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:d7dcfaebd25b030e24a998d9e0c5a42d96f9e87a888b76440def84a409744c8a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/revisar-implementacao
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/revisar-implementacao/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/revisar-implementacao/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:44276041311491fdbac772773abd51498e35b307c5638f51b2419ed142fd3428
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/sabatinar
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/sabatinar/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/sabatinar/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:39de499f017a0314e7eb4120dacfec6f27b8bb8df460ab8c171099bf69eb45a9
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/triar-issues
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/triar-issues/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/triar-issues/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:3f6145717736d395d005f58badb9c2a958200e2ec4ac69504e819db643cadd01
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/verificar-requisitos
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/verificar-requisitos/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/verificar-requisitos/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:cc261e84dd39e0a5151517d3a2003356d2593166a6db3037db02c410470e1bad
+- kind: project-relative
+  target: copilot
+  value: .github/agents/analisar-consistencia.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:38aecbef9c984bef327486ace102d331a10810e26ff03c15dc6116a11a83482a
+- kind: project-relative
+  target: copilot
+  value: .github/agents/conduzir-funcionalidade.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:ea8c01060c67025093f6e14403df058e2232a27c3d18ba2b338cdefe1c02fe56
+- kind: project-relative
+  target: copilot
+  value: .github/agents/definir-constituicao.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:dbaaa342ea237ddb6370ccd9f5cf7e41591c505a430d2f3396badd12eef83884
+- kind: project-relative
+  target: copilot
+  value: .github/agents/definir-funcionalidade.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:fb490c6c64df9f86d9d905cd4c71ccef5c0f9ff7c69449918f6fdb9577390ec3
+- kind: project-relative
+  target: copilot
+  value: .github/agents/diagnosticar-bug.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f7428e9f72a441f24c36048882f8ceead1086a70f2c11cc0c8b671de205b9b58
+- kind: project-relative
+  target: copilot
+  value: .github/agents/dividir-em-specs.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:52a9ffa92c04edee985ec8b5f3d999ed58cda66488099f864e61185a300a45f9
+- kind: project-relative
+  target: copilot
+  value: .github/agents/escrever-spec.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:bc5c88467296b59da841bae428964a71d44ed38fa0a164dc9981233db80cf4ea
+- kind: project-relative
+  target: copilot
+  value: .github/agents/implementar-spec.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:50473171627dcad2014e2adbf1c6b29f512156469786df52efdf4079dc1fcdda
+- kind: project-relative
+  target: copilot
+  value: .github/agents/melhorar-arquitetura.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:c9069fe871ae3aec2b1ce9e1a8d9bed8e09096cf2edb529072f474b4f626ce52
+- kind: project-relative
+  target: copilot
+  value: .github/agents/planejar-spec.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:0f2d7bb992669ffd6e0e87f824609ee8b62001dfc281efd644d772143c8e517d
+- kind: project-relative
+  target: copilot
+  value: .github/agents/revisar-implementacao.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:215d623c334aeb0870360ca645717906de75a858ca3735be91b4ffcbdb218ff1
+- kind: project-relative
+  target: copilot
+  value: .github/agents/triar-issues.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:57e3a8f4fef29e0972c58e2da1033ba2aca684355980fd9e668e10dcf710082a
+- kind: project-relative
+  target: copilot
+  value: .github/agents/verificar-requisitos.agent.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:1a087054ef988c3e76ec9880a7ac8701f6e5ff5f120ffe0418eb654e33d2d5e8
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/configuracao-das-skills.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:bbc7e6bc916cb74be341996e7d142a2bea20da49c9f7f0f1285acf7dc1fb896e
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/mudanca-minima.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:6178d5d09e19a7945f3c2f8b5810f3856e020f786b724703fc3ad505008f0da9
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/padroes-de-codigo.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:3040f095155c46d8137bc14076130bd0ad775b2f1da7be04d46a8c880a43c79c
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/respostas-enxutas.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:531c1553bcf56f8b55473b0656c900ae1840a710bcd27610c610d13d1f937414
+- kind: project-relative
+  target: copilot
+  value: .github/prompts/notas-de-release.prompt.md
+  runtime: null
+  scope: project
+  owners:
+  - ton06/apm-base
+  active_owner: ton06/apm-base
+  content_hash: sha256:f4d9ae94d1f8d3dea8294eb01711aa15083a7be5ea18c69ab5509c371719a57f
+local_deployed_files:
+- .github/instructions/configuracao-das-skills.instructions.md
+local_deployed_file_hashes:
+  .github/instructions/configuracao-das-skills.instructions.md: sha256:bbc7e6bc916cb74be341996e7d142a2bea20da49c9f7f0f1285acf7dc1fb896e

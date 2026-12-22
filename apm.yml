@@ -1,0 +1,17 @@
+name: app-meu-caderno
+version: 0.1.0
+description: App Android nativo do Caderno (cliente Memos) com servidor local e sincronização offline
+author: Wellington Oliveira Agostinho
+# Which agent platforms to deploy to.
+# Resolution order: --target flag > this field > 'apm config set target'
+# > auto-detect from filesystem.
+# Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf
+targets:
+  - claude
+  - copilot
+dependencies:
+  apm:
+    - ton06/apm-base#v0.1.2
+  mcp: []
+includes: auto
+scripts: {}
