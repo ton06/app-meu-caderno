@@ -12,7 +12,15 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.focusable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.platform.testTag
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ton06.caderno.dominio.Datas
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -21,7 +29,18 @@ fun TelaPrincipal(vm: NotasViewModel, relogio: () -> Long = System::currentTimeM
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(vm) { mostrarMensagens(vm, snackbar) }
     val agora = relogio()
+    val raiz = remember { FocusRequester() }
+    val focoDaBusca = remember { FocusRequester() }
+    val editor by vm.editor.collectAsStateWithLifecycle()
+    // Sem nada focado o Android não entrega teclas ao Compose; a raiz recebe o foco.
+    LaunchedEffect(editor.aberto) { if (!editor.aberto) runCatching { raiz.requestFocus() } }
     Scaffold(
+        modifier = Modifier
+            .focusRequester(raiz)
+            .focusable()
+            .onPreviewKeyEvent { atalhoGlobal(it) { vm.abrirEditor() } }
+            .onKeyEvent { atalhoDaBusca(it) { focoDaBusca.requestFocus() } }
+            .testTag("raiz"),
         topBar = {
             TopAppBar(title = {
                 Column {
@@ -32,6 +51,6 @@ fun TelaPrincipal(vm: NotasViewModel, relogio: () -> Long = System::currentTimeM
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        TelaNotas(vm, agora, Modifier.imePadding(), padding)
+        TelaNotas(vm, agora, Modifier.imePadding(), padding, focoDaBusca)
     }
 }

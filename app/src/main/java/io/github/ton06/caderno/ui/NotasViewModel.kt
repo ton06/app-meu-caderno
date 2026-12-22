@@ -1,10 +1,14 @@
 package io.github.ton06.caderno.ui
 
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.Filtro
+import io.github.ton06.caderno.dominio.Formatacao
+import io.github.ton06.caderno.dominio.Formato
+import io.github.ton06.caderno.dominio.LIMITE_DA_NOTA
 import io.github.ton06.caderno.dominio.Lista
 import io.github.ton06.caderno.dominio.Nota
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,6 +27,7 @@ data class EstadoEditor(
     val aberto: Boolean = false,
     val editando: Nota? = null,
     val texto: TextFieldValue = TextFieldValue(""),
+    val barraAberta: Boolean = false,
 )
 
 data class EstadoNotas(
@@ -61,7 +66,23 @@ class NotasViewModel(
         editor.value = EstadoEditor(true, nota, TextFieldValue(texto))
     }
 
-    fun digitar(valor: TextFieldValue) = editor.update { it.copy(texto = valor) }
+    /** Como o `maxlength` da web: a mudança que passa do limite é recusada. */
+    fun digitar(valor: TextFieldValue) {
+        if (valor.text.length > LIMITE_DA_NOTA && valor.text.length > editor.value.texto.text.length) return
+        editor.update { it.copy(texto = valor) }
+    }
+
+    fun alternarBarra() = editor.update { it.copy(barraAberta = !it.barraAberta) }
+
+    fun formatar(formato: Formato) {
+        val atual = editor.value.texto
+        val edicao = Formatacao.aplicar(formato, atual.text, atual.selection.min, atual.selection.max)
+        if (edicao == null) {
+            avisar("A nota atingiu o limite de caracteres.")
+            return
+        }
+        editor.update { it.copy(texto = TextFieldValue(edicao.texto, TextRange(edicao.inicio, edicao.fim))) }
+    }
 
     fun fecharEditor() { editor.value = EstadoEditor() }
 

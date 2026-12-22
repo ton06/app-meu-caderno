@@ -22,6 +22,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -35,8 +37,7 @@ fun TelaNotas(
     agora: Long,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp),
-    barraDoEditor: @Composable () -> Unit = {},
-    extrasDoEditor: @Composable () -> Unit = {},
+    focoDaBusca: FocusRequester = remember { FocusRequester() },
 ) {
     val estado by vm.estado.collectAsStateWithLifecycle()
     val editor by vm.editor.collectAsStateWithLifecycle()
@@ -58,8 +59,8 @@ fun TelaNotas(
                 aoDigitar = vm::digitar,
                 aoGuardar = vm::guardar,
                 aoCancelar = vm::fecharEditor,
-                extrasDoCabecalho = extrasDoEditor,
-                barra = barraDoEditor,
+                aoAlternarBarra = vm::alternarBarra,
+                aoFormatar = vm::formatar,
             )
         }
         item(key = "busca") {
@@ -68,7 +69,7 @@ fun TelaNotas(
                 onValueChange = vm::buscar,
                 placeholder = { Text("Buscar nas notas") },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusRequester(focoDaBusca),
             )
         }
         item(key = "filtros") {

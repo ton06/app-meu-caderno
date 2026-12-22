@@ -23,7 +23,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.github.ton06.caderno.dominio.Formato
 
 const val FRASE_DO_EDITOR = "No que você está pensando?"
 
@@ -38,9 +42,9 @@ fun Editor(
     aoDigitar: (TextFieldValue) -> Unit,
     aoGuardar: () -> Unit,
     aoCancelar: () -> Unit,
+    aoAlternarBarra: () -> Unit,
+    aoFormatar: (Formato) -> Unit,
     modifier: Modifier = Modifier,
-    extrasDoCabecalho: @Composable () -> Unit = {},
-    barra: @Composable () -> Unit = {},
 ) {
     if (!estado.aberto) {
         OutlinedCard(onClick = aoAbrir, modifier = modifier.fillMaxWidth()) {
@@ -61,18 +65,24 @@ fun Editor(
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )
-                extrasDoCabecalho()
+                TextButton(
+                    onClick = aoAlternarBarra,
+                    modifier = Modifier.semantics {
+                        contentDescription = if (estado.barraAberta) "Ocultar formatação" else "Mostrar formatação"
+                    },
+                ) { Text(if (estado.barraAberta) "Aa ▴" else "Aa ▾") }
                 TextButton(onClick = aoCancelar) { Text("Cancelar") }
                 Button(onClick = aoGuardar, enabled = estado.texto.text.isNotBlank()) {
                     Text(if (estado.editando != null) "Salvar alterações" else "Guardar")
                 }
             }
-            barra()
+            if (estado.barraAberta) BarraDeFormatacao(aoFormatar)
             TextField(
                 value = estado.texto,
                 onValueChange = aoDigitar,
                 placeholder = { Text(FRASE_DO_EDITOR) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp).focusRequester(foco).testTag("editor"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 180.dp).focusRequester(foco).testTag("editor")
+                    .onPreviewKeyEvent { evento -> atalhoDoEditor(evento, aoFormatar, aoGuardar) },
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
