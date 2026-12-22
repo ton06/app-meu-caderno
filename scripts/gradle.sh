@@ -33,7 +33,10 @@ else
   # Criar antes: se o Docker criar a pasta do volume, ela fica com dono root.
   cache=${GRADLE_CACHE:-$HOME/.gradle-container}
   mkdir -p "$cache"
-  opcoes+=(-v "$raiz:/workspace" -u "$(id -u):$(id -g)" -v "$cache:/gradle")
+  # O uid do runner não existe na imagem, então não há HOME; o AGP precisa de
+  # um ~/.android gravável.
+  opcoes+=(-v "$raiz:/workspace" -u "$(id -u):$(id -g)" -v "$cache:/gradle"
+           -e HOME=/tmp -e ANDROID_USER_HOME=/gradle/android)
 fi
 [ -t 0 ] && [ -t 1 ] && opcoes+=(-it)
 
