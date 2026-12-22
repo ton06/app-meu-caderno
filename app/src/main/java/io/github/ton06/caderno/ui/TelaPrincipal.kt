@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.ton06.caderno.dominio.Armazem
 import io.github.ton06.caderno.dominio.Datas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.sinc.Sincronizacao
@@ -40,7 +41,7 @@ import androidx.compose.ui.unit.dp
 
 enum class Tela { NOTAS, SERVIDOR }
 
-enum class Aba(val rotulo: String, val simbolo: String) { NOTAS("Notas", "✎"), CALENDARIO("Calendário", "▦") }
+enum class Aba(val rotulo: String, val simbolo: String) { NOTAS("Notas", "✎"), CALENDARIO("Calendário", "▦"), PERFIL("Perfil", "★") }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -51,6 +52,7 @@ fun TelaPrincipal(
     aoAtualizar: () -> Unit = {},
     relogio: () -> Long = System::currentTimeMillis,
     calendario: EstadoDoCalendario = remember { EstadoDoCalendario(relogio) },
+    presenca: Armazem? = null,
 ) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(vm) { mostrarMensagens(vm, snackbar) }
@@ -117,7 +119,7 @@ fun TelaPrincipal(
         bottomBar = {
             if (tela == Tela.NOTAS) {
                 NavigationBar {
-                    Aba.entries.forEach { a ->
+                    Aba.entries.filter { it != Aba.PERFIL || presenca != null }.forEach { a ->
                         NavigationBarItem(
                             selected = aba == a, onClick = { aba = a },
                             icon = { Text(a.simbolo) }, label = { Text(a.rotulo) },
@@ -128,6 +130,11 @@ fun TelaPrincipal(
         },
     ) { padding ->
         when {
+            tela == Tela.NOTAS && aba == Aba.PERFIL && presenca != null -> {
+                val lista by (servidor?.servidores ?: remember { MutableStateFlow(emptyList()) }).collectAsStateWithLifecycle()
+                val nome = lista.firstOrNull { it.espaco == espaco }?.usuario ?: "Só no aparelho"
+                TelaPerfil(vm, nome, presenca, relogio, padding)
+            }
             tela == Tela.NOTAS && aba == Aba.CALENDARIO -> TelaCalendario(vm, calendario, agora, padding) { nota ->
                 vm.abrirEditor(nota)
                 aba = Aba.NOTAS

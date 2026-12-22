@@ -5,6 +5,7 @@ import android.content.Context
 import io.github.ton06.caderno.dados.BancoCaderno
 import io.github.ton06.caderno.dados.CofreKeystore
 import io.github.ton06.caderno.dados.Configuracao
+import io.github.ton06.caderno.dados.PresencaNoAparelho
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.rede.AbrirConexao
 import io.github.ton06.caderno.rede.ClienteMemos
@@ -30,6 +31,8 @@ class CadernoApp : Application() {
     val configuracao: Configuracao by lazy {
         Configuracao(getSharedPreferences("servidores", Context.MODE_PRIVATE), CofreKeystore())
     }
+
+    val presenca: PresencaNoAparelho by lazy { PresencaNoAparelho(getSharedPreferences("presenca", Context.MODE_PRIVATE)) }
 
     fun cliente(url: String, ca: ByteArray?, token: String? = null): ClienteMemos =
         ClienteMemos(url, AbrirConexao.https(Confianca.fabrica(ca)), token)

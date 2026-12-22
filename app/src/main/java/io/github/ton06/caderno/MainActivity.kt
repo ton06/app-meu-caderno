@@ -9,6 +9,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.lifecycleScope
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.dominio.Gamificacao
+import java.time.LocalDate
 import io.github.ton06.caderno.ui.NotasViewModel
 import io.github.ton06.caderno.ui.ServidorViewModel
 import io.github.ton06.caderno.ui.TelaPrincipal
@@ -45,6 +47,7 @@ class MainActivity : ComponentActivity() {
                 TelaPrincipal(
                     notas, servidor, app.sincronizacao,
                     aoAtualizar = { lifecycleScope.launch { app.sincronizacao.executar(avisarErro = true) } },
+                    presenca = app.presenca,
                 )
             }
         }
@@ -52,6 +55,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        // Presença do dia (spec 07): conta quando o app aparece, como na web.
+        Gamificacao.registrarPresenca(app.presenca, LocalDate.now())
         app.agendador.agora()
     }
 }
