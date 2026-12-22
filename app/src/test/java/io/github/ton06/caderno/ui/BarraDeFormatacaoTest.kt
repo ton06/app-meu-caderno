@@ -55,7 +55,7 @@ class BarraDeFormatacaoTest {
 
     @Test
     fun barraRecolhidaAbreEFormata() {
-        regra.onNodeWithText(FRASE_DO_EDITOR).performClick()
+        regra.onNodeWithContentDescription("Nova nota").performClick()
         regra.onNodeWithContentDescription("Negrito").assertDoesNotExist()
         regra.onNodeWithContentDescription("Mostrar formatação").performClick()
         regra.runOnIdle { vm.digitar(TextFieldValue("abc", TextRange(1, 2))) }
@@ -81,7 +81,7 @@ class BarraDeFormatacaoTest {
 
     @Test
     fun ctrlBNoEditor() {
-        regra.onNodeWithText(FRASE_DO_EDITOR).performClick()
+        regra.onNodeWithContentDescription("Nova nota").performClick()
         regra.runOnIdle { vm.digitar(TextFieldValue("x", TextRange(0, 1))) }
         regra.onNodeWithTag("editor").performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.B) } }
         regra.runOnIdle { assertEquals("**x**", vm.editor.value.texto.text) }
@@ -95,7 +95,7 @@ class BarraDeFormatacaoTest {
 
     @Test
     fun digitarAlemDoLimiteERecusado() {
-        regra.onNodeWithText(FRASE_DO_EDITOR).performClick()
+        regra.onNodeWithContentDescription("Nova nota").performClick()
         regra.runOnIdle {
             vm.digitar(TextFieldValue("a".repeat(20_000)))
             vm.digitar(TextFieldValue("a".repeat(20_001)))

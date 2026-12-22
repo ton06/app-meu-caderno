@@ -24,11 +24,12 @@ import io.github.ton06.caderno.dominio.Datas
 import io.github.ton06.caderno.dominio.Nota
 import io.github.ton06.caderno.dominio.Tags
 
+const val ALFINETE = "📌"
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CartaoNota(
     nota: Nota,
-    agora: Long,
     aoFixar: () -> Unit,
     aoEditar: () -> Unit,
     aoExcluir: () -> Unit,
@@ -45,7 +46,7 @@ fun CartaoNota(
         Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    Datas.formatar(nota.atualizadaEm, agora),
+                    Datas.formatar(nota.criadaEm),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
@@ -55,7 +56,7 @@ fun CartaoNota(
                     modifier = Modifier.semantics {
                         contentDescription = if (nota.fixada) "Desafixar nota" else "Fixar nota"
                     },
-                ) { Text(if (nota.fixada) "✳ Fixada" else "＋ Fixar") }
+                ) { Text(if (nota.fixada) "$ALFINETE Fixada" else "＋ Fixar") }
             }
             Folha(Modifier.padding(end = 8.dp)) { TextoMarkdown(nota.conteudo) }
             val tags = Tags.de(nota.conteudo)

@@ -72,7 +72,7 @@ O cartão do topo e os filtros vieram da [funcionalidade 001](../001-app-android
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-notas-do-dia (H1, H2, H3) | app | pendente | | |
+| 01-notas-do-dia (H1, H2, H3) | app | pronta | | |
 | 02-temas (H4) | app | pendente | | |
 | 03-foto-de-perfil (H5) | app | pendente | | |
 | 04-nome-e-logo (H6) | app | pendente | 01 | |
