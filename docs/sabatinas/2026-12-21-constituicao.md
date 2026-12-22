@@ -6,7 +6,7 @@
 Fatos levantados antes das perguntas:
 
 - O repositório está vazio: só tem `LICENSE`, o `apm.yml` e o pacote `apm-base` instalado.
-- O Caderno web atual fica em `home-lab/memos-web/`. É uma PWA em JavaScript puro que conversa com o Memos 26.11.3 pela API `/api/v1` e com a API de fundos do homelab em `/backgrounds`.
+- O Caderno web atual fica em `home-lab/memos-web/`. É uma PWA em JavaScript puro que conversa com o Memos 26.11.3 pela API REST em `/api` (a API v1 foi removida nesta versão; conferido em 2026-12-21 com o container oficial) e com a API de fundos do homelab em `/backgrounds`.
 - Esta máquina (Bazzite) não tem JDK, Android SDK, Gradle nem `adb`. O `podman` está disponível.
 
 ## Decisões

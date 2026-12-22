@@ -1,0 +1,112 @@
+name: ci
+
+# Build e testes em branches de spec e PRs; fumaça na tailnet só manual ou na main.
+# Nenhum endereço, tag ou identificador da tailnet fica neste arquivo: tudo vem de
+# variáveis e segredos do repositório (veja scripts/assistente-tailscale.sh).
+on:
+  push:
+    branches: ['main', '[0-9][0-9][0-9]-*/**']
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: imagem de build
+        id: imagem
+        env:
+          PUBLICAR: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          imagem=$(CONTAINER=docker scripts/gradle.sh --imagem)
+          echo "nome=$imagem" >> "$GITHUB_OUTPUT"
+          if docker pull "$imagem"; then
+            echo "imagem reutilizada: $imagem"
+          else
+            docker build -t "$imagem" -f Containerfile .
+            if [ "$PUBLICAR" = "true" ]; then
+              echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+              docker push "$imagem"
+            fi
+          fi
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/.gradle-container
+          key: gradle-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts') }}
+          restore-keys: gradle-
+
+      - name: testes dos scripts
+        run: |
+          bash -n scripts/*.sh
+          shellcheck scripts/*.sh
+          scripts/test-fumaca.sh
+
+      - name: testes, lint e APK
+        env:
+          CONTAINER: docker
+          IMAGEM: ${{ steps.imagem.outputs.nome }}
+        run: scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: relatorios
+          path: app/build/reports/
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk-debug
+          path: app/build/outputs/apk/debug/*.apk
+
+  fumaca:
+    # Somente leitura contra o servidor do Caderno, pela tailnet. Nunca em PR.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CONFIGURADO: ${{ vars.TS_OAUTH_CLIENT_ID != '' && vars.CADERNO_URL != '' }}
+    steps:
+      - name: configuração ausente
+        if: env.CONFIGURADO != 'true'
+        run: echo "::warning::Fumaça pulada; rode scripts/assistente-tailscale.sh para configurar a tailnet e o servidor."
+
+      - uses: actions/checkout@v7
+        if: env.CONFIGURADO == 'true'
+
+      - uses: tailscale/github-action@v4
+        if: env.CONFIGURADO == 'true'
+        with:
+          oauth-client-id: ${{ vars.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ vars.TS_AUDIENCE }}
+          tags: ${{ vars.TS_TAGS }}
+
+      - name: conferir o servidor
+        if: env.CONFIGURADO == 'true'
+        env:
+          CADERNO_URL: ${{ vars.CADERNO_URL }}
+          CADERNO_CA_PEM: ${{ secrets.CADERNO_CA_PEM }}
+        run: |
+          if [ -n "$CADERNO_CA_PEM" ]; then
+            printf '%s\n' "$CADERNO_CA_PEM" > "$RUNNER_TEMP/ca.pem"
+            export CADERNO_CA_FILE="$RUNNER_TEMP/ca.pem"
+          fi
+          scripts/fumaca.sh

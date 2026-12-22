@@ -1,13 +1,16 @@
 # Sabatina: spec 01, base do projeto
 
 - Data de início: 2026-12-21
-- Status: em andamento
+- Status: concluída
 
 A funcionalidade e a constituição 1.1.0 já decidem a stack, o CI e o Tailscale. Ficam abertas só as decisões desta fatia.
 
 ## Decisões
 
-_Nenhuma ainda._
+- P1: `applicationId` `io.github.ton06.caderno`, nome visível "Caderno".
+- P2: ícone adaptativo a partir do `icon.svg` da PWA.
+- P3: build e testes em push para branches de spec (`NNN-*/**`) e em PR para a `main`; fumaça na tailnet só em `workflow_dispatch` e push para a `main`.
+- P4: imagem de build por `Containerfile` versionado (JDK 21, versões do SDK fixadas), publicada no GitHub Container Registry.
 
 ## Rodada 1
 
@@ -15,7 +18,7 @@ _Nenhuma ainda._
 
 ➡ Recomendação: sim. O prefixo `io.github.<usuário>` é o padrão para projetos sem domínio próprio e casa com o repositório.
 
-**Resposta:**
+**Resposta:** Siga a recomendação
 
 ---
 
@@ -23,7 +26,7 @@ _Nenhuma ainda._
 
 ➡ Recomendação: sim. A identidade fica igual à da web, e um ícone novo pode vir numa spec de aparência.
 
-**Resposta:**
+**Resposta:** Siga a recomendação
 
 ---
 
@@ -31,7 +34,7 @@ _Nenhuma ainda._
 
 ➡ Recomendação: sim. É o mesmo desenho do `validar.yml` do homelab, com o acesso à tailnet restrito ao que a constituição permite.
 
-**Resposta:**
+**Resposta:** Siga a recomendação
 
 ---
 
@@ -39,4 +42,4 @@ _Nenhuma ainda._
 
 ➡ Recomendação: sim. A imagem fica reproduzível, o CI fica rápido e você pode usar a mesma imagem no Bazzite.
 
-**Resposta:**
+**Resposta:** Siga a recomendação

@@ -15,3 +15,10 @@ apm_modules/
 /AGENTS.md
 /CLAUDE.md
 /.gitattributes
+
+# Build do Android e do Gradle
+.gradle/
+.kotlin/
+build/
+/local.properties
+*.apk
