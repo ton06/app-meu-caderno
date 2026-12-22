@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -32,13 +31,12 @@ import io.github.ton06.caderno.dominio.Formato
 const val FRASE_DO_EDITOR = "No que você está pensando?"
 
 /**
- * Editor no topo da lista (pedido de "deixar tudo juntinho"): recolhido numa
- * linha; aberto, com o cabeçalho numa linha só para sobrar folha.
+ * Editor no topo da lista (pedido de "deixar tudo juntinho"), com o cabeçalho
+ * numa linha só para sobrar folha.
  */
 @Composable
 fun Editor(
     estado: EstadoEditor,
-    aoAbrir: () -> Unit,
     aoDigitar: (TextFieldValue) -> Unit,
     aoGuardar: () -> Unit,
     aoCancelar: () -> Unit,
@@ -46,16 +44,6 @@ fun Editor(
     aoFormatar: (Formato) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (!estado.aberto) {
-        OutlinedCard(onClick = aoAbrir, modifier = modifier.fillMaxWidth()) {
-            Text(
-                FRASE_DO_EDITOR,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(16.dp),
-            )
-        }
-        return
-    }
     val foco = remember { FocusRequester() }
     Card(modifier.fillMaxWidth()) {
         Column {

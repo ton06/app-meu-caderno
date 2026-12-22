@@ -5,7 +5,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.ton06.caderno.dados.RepositorioDeNotas
-import io.github.ton06.caderno.dominio.Filtro
 import io.github.ton06.caderno.dominio.Formatacao
 import io.github.ton06.caderno.dominio.Formato
 import io.github.ton06.caderno.dominio.LIMITE_DA_NOTA
@@ -32,7 +31,6 @@ data class EstadoEditor(
 
 data class EstadoNotas(
     val notas: List<Nota> = emptyList(),
-    val filtro: Filtro = Filtro.TODAS,
     val busca: String = "",
     val carregado: Boolean = false,
 )
@@ -43,7 +41,6 @@ class NotasViewModel(
     espaco: StateFlow<String>,
 ) : ViewModel() {
     private val espacoAtivo = espaco
-    private val filtro = MutableStateFlow(Filtro.TODAS)
     private val busca = MutableStateFlow("")
     private val avisos = Channel<String>(Channel.BUFFERED)
     val mensagens = avisos.receiveAsFlow()
@@ -51,8 +48,8 @@ class NotasViewModel(
     val editor = MutableStateFlow(EstadoEditor())
 
     val estado: StateFlow<EstadoNotas> = combine(
-        espacoAtivo.flatMapLatest { repo.notas(it) }, filtro, busca,
-    ) { notas, f, b -> EstadoNotas(Lista.filtrar(notas, f, b), f, b, carregado = true) }
+        espacoAtivo.flatMapLatest { repo.notas(it) }, busca,
+    ) { notas, b -> EstadoNotas(Lista.filtrar(notas, b), b, carregado = true) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EstadoNotas())
 
     /** Todas as notas visíveis do espaço, para o calendário e o perfil; `null` até o banco responder. */
@@ -62,7 +59,6 @@ class NotasViewModel(
     val pendentes: StateFlow<Int> = espacoAtivo.flatMapLatest { repo.pendentes(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
-    fun filtrar(novo: Filtro) { filtro.value = novo }
     fun buscar(texto: String) { busca.value = texto }
 
     fun abrirEditor(nota: Nota? = null) {

@@ -13,16 +13,10 @@ class DatasTest {
     private val agora = ms(2026, 12, 22, 18, 30)
 
     @Test
-    fun semData() = assertEquals("Agora mesmo", Datas.formatar(null, agora, zona))
-
-    @Test
-    fun mesmoDiaMostraHora() = assertEquals("09:05", Datas.formatar(ms(2026, 12, 22, 9, 5), agora, zona))
-
-    @Test
-    fun mesmoAnoMostraDiaEMes() = assertEquals("5 de dez.", Datas.formatar(ms(2026, 12, 5), agora, zona))
-
-    @Test
-    fun outroAnoMostraAno() = assertEquals("5 de dez. de 2025", Datas.formatar(ms(2025, 12, 5), agora, zona))
+    fun dataEHoraSempreCompletas() {
+        assertEquals("22 de dez. de 2026 às 14:35", Datas.formatar(ms(2026, 12, 22, 14, 35), zona))
+        assertEquals("5 de dez. de 2025 às 09:05", Datas.formatar(ms(2025, 12, 5, 9, 5), zona))
+    }
 
     @Test
     fun hojePorExtenso() = assertEquals("TERÇA-FEIRA, 22 DE DEZEMBRO", Datas.hojePorExtenso(agora, zona))

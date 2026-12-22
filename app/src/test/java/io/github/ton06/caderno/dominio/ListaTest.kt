@@ -16,17 +16,11 @@ class ListaTest {
 
     @Test
     fun fixadasPrimeiroDepoisMaisNovas() {
-        assertEquals(listOf("fixa", "nova", "velha", "acento"), Lista.filtrar(notas, Filtro.TODAS, "").map { it.id })
-    }
-
-    @Test
-    fun soFixadas() {
-        assertEquals(listOf("fixa"), Lista.filtrar(notas, Filtro.FIXADAS, "").map { it.id })
+        assertEquals(listOf("fixa", "nova", "velha", "acento"), Lista.filtrar(notas, "").map { it.id })
     }
 
     @Test
     fun buscaIgnoraMaiusculasEAcentos() {
-        assertEquals(listOf("acento"), Lista.filtrar(notas, Filtro.TODAS, "  ACAO ").map { it.id })
-        assertEquals(emptyList<String>(), Lista.filtrar(notas, Filtro.FIXADAS, "acao").map { it.id })
+        assertEquals(listOf("acento"), Lista.filtrar(notas, "  ACAO ").map { it.id })
     }
 }

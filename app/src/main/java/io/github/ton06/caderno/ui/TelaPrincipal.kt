@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -18,6 +19,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -43,7 +45,7 @@ import androidx.compose.ui.unit.dp
 
 enum class Tela { NOTAS, SERVIDOR, APARENCIA }
 
-enum class Aba(val rotulo: String, val simbolo: String) { NOTAS("Notas", "✎"), CALENDARIO("Calendário", "▦"), PERFIL("Perfil", "★") }
+enum class Aba(val rotulo: String, val simbolo: String) { NOTAS("Notas", "✎"), FIXADAS("Fixadas", ALFINETE), CALENDARIO("Calendário", "▦"), PERFIL("Perfil", "★") }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,7 +93,7 @@ fun TelaPrincipal(
             .focusRequester(raiz)
             .focusable()
             .onPreviewKeyEvent { tela == Tela.NOTAS && atalhoGlobal(it) { aba = Aba.NOTAS; vm.abrirEditor() } }
-            .onKeyEvent { tela == Tela.NOTAS && aba == Aba.NOTAS && atalhoDaBusca(it) { focoDaBusca.requestFocus() } }
+            .onKeyEvent { tela == Tela.NOTAS && (aba == Aba.NOTAS || aba == Aba.FIXADAS) && atalhoDaBusca(it) { focoDaBusca.requestFocus() } }
             .testTag("raiz"),
         topBar = {
             TopAppBar(
@@ -132,6 +134,17 @@ fun TelaPrincipal(
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },
+        floatingActionButton = {
+            if (tela == Tela.NOTAS && aba == Aba.NOTAS && !editor.aberto) {
+                FloatingActionButton(onClick = { vm.abrirEditor() }) {
+                    Text(
+                        "+",
+                        style = MaterialTheme.typography.headlineMedium,
+                        modifier = Modifier.semantics { contentDescription = "Nova nota" },
+                    )
+                }
+            }
+        },
         bottomBar = {
             if (tela == Tela.NOTAS) {
                 NavigationBar {
@@ -151,15 +164,21 @@ fun TelaPrincipal(
                 val nome = lista.firstOrNull { it.espaco == espaco }?.usuario ?: "Só no aparelho"
                 TelaPerfil(vm, nome, presenca, relogio, padding, aoAbrirAparencia = aparencia?.let { { tela = Tela.APARENCIA } })
             }
-            tela == Tela.NOTAS && aba == Aba.CALENDARIO -> TelaCalendario(vm, calendario, agora, padding) { nota ->
+            tela == Tela.NOTAS && aba == Aba.CALENDARIO -> TelaCalendario(vm, calendario, padding) { nota ->
                 vm.abrirEditor(nota)
                 aba = Aba.NOTAS
             }
-            tela == Tela.NOTAS -> TelaNotas(
-                vm, agora, Modifier.imePadding(), padding, focoDaBusca,
-                atualizando = sincronizando,
-                aoAtualizar = aoAtualizar.takeIf { espaco != ESPACO_APARELHO },
-            )
+            tela == Tela.NOTAS -> key(aba) { // cada aba com a sua rolagem
+                TelaNotas(
+                    vm, Modifier.imePadding(), padding, focoDaBusca,
+                    atualizando = sincronizando,
+                    aoAtualizar = aoAtualizar.takeIf { espaco != ESPACO_APARELHO },
+                    aoEditarFixada = if (aba != Aba.FIXADAS) null else { nota ->
+                        vm.abrirEditor(nota)
+                        aba = Aba.NOTAS
+                    },
+                )
+            }
             tela == Tela.APARENCIA -> aparencia?.let { TelaAparencia(it, padding) }
             else -> servidor?.let { TelaServidor(it, padding) }
         }
