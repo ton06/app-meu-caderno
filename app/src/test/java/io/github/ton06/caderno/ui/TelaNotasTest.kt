@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -74,7 +75,7 @@ class TelaNotasTest {
         regra.onNodeWithText(FRASE_DO_EDITOR).performClick()
         regra.onNodeWithTag("editor").performTextInput("uma vez")
         regra.runOnIdle { vm.guardar(); vm.guardar() }
-        regra.waitUntil(5_000) { !vm.editor.value.aberto }
+        regra.waitUntil(5_000) { regra.onAllNodesWithTag("editor").fetchSemanticsNodes().isEmpty() }
         esperarTexto("uma vez")
         regra.waitForIdle()
         regra.onAllNodes(hasText("uma vez")).assertCountEquals(1)

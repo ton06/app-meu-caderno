@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -74,7 +75,7 @@ class BarraDeFormatacaoTest {
         regra.onNodeWithTag("editor").performTextInput("pelo teclado")
         regra.onNodeWithTag("editor").performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Enter) } }
         // O texto também está no editor; esperar o editor fechar evita passar antes de guardar.
-        regra.waitUntil(5_000) { !vm.editor.value.aberto }
+        regra.waitUntil(5_000) { regra.onAllNodesWithTag("editor").fetchSemanticsNodes().isEmpty() }
         regra.waitUntil(5_000) { regra.onAllNodes(hasText("pelo teclado")).fetchSemanticsNodes().isNotEmpty() }
     }
 
