@@ -25,11 +25,12 @@ if ! "$motor" image inspect "$imagem" >/dev/null 2>&1; then
   "$motor" build -t "$imagem" -f "$raiz/Containerfile" "$raiz" >&2
 fi
 
-opcoes=(--rm -v "$raiz:/workspace" -w /workspace)
+opcoes=(--rm -w /workspace)
 if [ "$motor" = "podman" ]; then
-  opcoes+=(--userns=keep-id -v app-meu-caderno-gradle:/gradle:U)
+  # :z aplica o rótulo SELinux compartilhado (Fedora/Bazzite em modo Enforcing).
+  opcoes+=(-v "$raiz:/workspace:z" --userns=keep-id -v app-meu-caderno-gradle:/gradle:U)
 else
-  opcoes+=(-u "$(id -u):$(id -g)" -v "${GRADLE_CACHE:-$HOME/.gradle-container}:/gradle")
+  opcoes+=(-v "$raiz:/workspace" -u "$(id -u):$(id -g)" -v "${GRADLE_CACHE:-$HOME/.gradle-container}:/gradle")
 fi
 [ -t 0 ] && [ -t 1 ] && opcoes+=(-it)
 

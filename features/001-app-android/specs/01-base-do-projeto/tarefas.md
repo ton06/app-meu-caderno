@@ -31,4 +31,13 @@ Formato: `- [ ] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
 ## Fechamento
 
 - [x] T12 README com como compilar e como configurar a fumaça — `README.md`
-- [ ] T13 Rodar a suíte completa, `bash -n` e `shellcheck` nos scripts, e os portões da constituição
+- [x] T13 Rodar a suíte completa, `bash -n` e `shellcheck` nos scripts, e os portões da constituição
+
+## Revisão 2026-12-22
+
+Veredito: precisa de ajustes (três apontamentos do eixo de padrões). No eixo da spec, R6, R7, R8 (no CI) e R10 só podem ser comprovados depois do primeiro push e da execução do assistente.
+
+- [x] T14 (constituição, princípio 5; lint `DataExtractionRules`) Regras de extração de dados que excluem tudo do backup e da transferência entre aparelhos — `app/src/main/res/xml/data_extraction_rules.xml`, `AndroidManifest.xml`
+- [x] T15 (lint `NotShrinkingResources`) `isShrinkResources = true` no build de release — `app/build.gradle.kts`
+- [x] T16 (padrões) Passar o `GITHUB_TOKEN` ao `docker login` por variável de ambiente, não interpolado no script — `.github/workflows/ci.yml`
+- [ ] T17 (R6, R7, A3, A4) Conferir o primeiro run do CI na branch da spec

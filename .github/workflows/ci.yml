@@ -31,6 +31,7 @@ jobs:
         id: imagem
         env:
           PUBLICAR: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           imagem=$(CONTAINER=docker scripts/gradle.sh --imagem)
           echo "nome=$imagem" >> "$GITHUB_OUTPUT"
@@ -39,7 +40,7 @@ jobs:
           else
             docker build -t "$imagem" -f Containerfile .
             if [ "$PUBLICAR" = "true" ]; then
-              echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+              printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
               docker push "$imagem"
             fi
           fi
