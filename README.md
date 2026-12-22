@@ -30,7 +30,7 @@ Para configurar a fumaça, rode uma vez o assistente:
 scripts/assistente-tailscale.sh
 ```
 
-Ele grava as variáveis e o segredo do repositório. Nenhum endereço ou identificador da tailnet fica no git. Sem essa configuração, o job é pulado com um aviso.
+Ele grava tudo como segredo do repositório. Nenhum endereço ou identificador da tailnet fica no git nem nos logs do Actions, que são públicos. Sem essa configuração, o job é pulado com um aviso.
 
 ## Instalar e atualizar
 

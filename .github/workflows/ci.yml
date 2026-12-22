@@ -2,7 +2,8 @@ name: ci
 
 # Build e testes em branches de spec e PRs; fumaça na tailnet só manual ou na main.
 # Nenhum endereço, tag ou identificador da tailnet fica neste arquivo: tudo vem de
-# variáveis e segredos do repositório (veja scripts/assistente-tailscale.sh).
+# segredos do repositório (veja scripts/assistente-tailscale.sh). Segredos, e não
+# variáveis: os logs deste repositório são públicos e só segredos são mascarados.
 on:
   push:
     branches: ['main', '[0-9][0-9][0-9]-*/**']
@@ -93,7 +94,7 @@ jobs:
       contents: read
       id-token: write
     env:
-      CONFIGURADO: ${{ vars.TS_OAUTH_CLIENT_ID != '' && vars.CADERNO_URL != '' }}
+      CONFIGURADO: ${{ secrets.TS_OAUTH_CLIENT_ID != '' && secrets.CADERNO_URL != '' && secrets.CADERNO_IP != '' }}
     steps:
       - name: configuração ausente
         if: env.CONFIGURADO != 'true'
@@ -105,14 +106,15 @@ jobs:
       - uses: tailscale/github-action@v4
         if: env.CONFIGURADO == 'true'
         with:
-          oauth-client-id: ${{ vars.TS_OAUTH_CLIENT_ID }}
-          audience: ${{ vars.TS_AUDIENCE }}
-          tags: ${{ vars.TS_TAGS }}
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: ${{ secrets.TS_TAGS }}
 
       - name: conferir o servidor
         if: env.CONFIGURADO == 'true'
         env:
-          CADERNO_URL: ${{ vars.CADERNO_URL }}
+          CADERNO_URL: ${{ secrets.CADERNO_URL }}
+          CADERNO_IP: ${{ secrets.CADERNO_IP }}
           CADERNO_CA_PEM: ${{ secrets.CADERNO_CA_PEM }}
         run: |
           if [ -n "$CADERNO_CA_PEM" ]; then

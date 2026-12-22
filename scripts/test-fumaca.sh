@@ -44,6 +44,20 @@ rodar "rota de fundos ausente" "26.11.3" 404 1
 rodar "rota de fundos com erro" "26.11.3" 502 1
 FAKE_FUNDOS_HTML=1 rodar "rota de fundos devolve a página do app (só o Memos, sem a API de fundos)" "26.11.3" 200 1
 
+# Com CADERNO_IP, o nome vai direto para esse IP, sem DNS (e a CA continua valendo).
+resolve() { # nome, URL, IP, argumento esperado no curl ("" = nenhum --resolve)
+  local nome=$1
+  : > "$tmp/log"
+  FAKE_LOG="$tmp/log" FAKE_VERSAO=26.11.3 FAKE_FUNDOS=200 CURL="$tmp/curl" \
+    CADERNO_URL="$2" CADERNO_IP="$3" "$raiz/scripts/fumaca.sh" >"$tmp/saida" 2>&1 || true
+  if [ -z "$4" ] && [ -s "$tmp/log" ] && ! grep -q -- '--resolve' "$tmp/log"; then echo "ok: $nome"
+  elif [ -n "$4" ] && [ "$(grep -cF -- "--resolve $4 " "$tmp/log")" = 2 ]; then echo "ok: $nome"
+  else echo "FALHOU: $nome"; cat "$tmp/log" "$tmp/saida"; falhas=$((falhas + 1)); fi
+}
+resolve "sem CADERNO_IP usa o DNS" "https://caderno.exemplo" "" ""
+resolve "CADERNO_IP na porta padrão" "https://caderno.exemplo/" "192.0.2.7" "caderno.exemplo:443:192.0.2.7"
+resolve "CADERNO_IP com porta na URL" "https://caderno.exemplo:8443" "192.0.2.7" "caderno.exemplo:8443:192.0.2.7"
+
 if CADERNO_URL="" "$raiz/scripts/fumaca.sh" >/dev/null 2>&1; then
   echo "FALHOU: sem CADERNO_URL deveria falhar"; falhas=$((falhas + 1))
 else
