@@ -8,16 +8,29 @@ import io.github.ton06.caderno.dados.Configuracao
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.rede.AbrirConexao
 import io.github.ton06.caderno.rede.ClienteMemos
+import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.rede.Confianca
+import io.github.ton06.caderno.sinc.Agendador
+import io.github.ton06.caderno.sinc.Sincronizacao
 
 /** Monta as dependências do app uma vez só, sem framework de injeção. */
 class CadernoApp : Application() {
     val banco: BancoCaderno by lazy { BancoCaderno.abrir(this) }
-    val notas: RepositorioDeNotas by lazy { RepositorioDeNotas(banco.notas()) }
+    val agendador: Agendador by lazy { Agendador(this) }
+    val notas: RepositorioDeNotas by lazy {
+        RepositorioDeNotas(banco.notas(), aoMudar = { espaco -> if (espaco != ESPACO_APARELHO) agendador.agora() })
+    }
+    val sincronizacao: Sincronizacao by lazy {
+        Sincronizacao(configuracao, banco.notas()) { espaco ->
+            val servidor = configuracao.servidores.value.firstOrNull { it.espaco == espaco }
+            val token = configuracao.token(espaco)
+            if (servidor == null || token == null) null else cliente(servidor.url, configuracao.ca(espaco), token)
+        }
+    }
     val configuracao: Configuracao by lazy {
         Configuracao(getSharedPreferences("servidores", Context.MODE_PRIVATE), CofreKeystore())
     }
 
     fun cliente(url: String, ca: ByteArray?, token: String? = null): ClienteMemos =
-        ClienteMemos(url, AbrirConexao.https(ca?.let { Confianca.fabrica(it) }), token)
+        ClienteMemos(url, AbrirConexao.https(Confianca.fabrica(ca)), token)
 }

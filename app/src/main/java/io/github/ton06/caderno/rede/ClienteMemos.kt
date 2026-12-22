@@ -1,25 +1,36 @@
 package io.github.ton06.caderno.rede
 
+import io.github.ton06.caderno.sinc.ApiDeNotas
+import io.github.ton06.caderno.sinc.NotaRemota
 import org.json.JSONException
 import org.json.JSONObject
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.net.URLEncoder
+import java.util.concurrent.TimeUnit
 import java.security.cert.CertificateException
-import javax.net.ssl.HttpsURLConnection
+import java.time.Instant
 import javax.net.ssl.SSLException
-import javax.net.ssl.SSLSocketFactory
 
-fun interface AbrirConexao {
-    fun abrir(url: URL): HttpURLConnection
-
+/**
+ * Transporte HTTP. O OkHttp entra porque o `HttpURLConnection` do JDK, onde os
+ * testes rodam, recusa `PATCH`, e o Memos não aceita outro jeito de editar.
+ */
+class AbrirConexao(internal val http: OkHttpClient) {
     companion object {
-        /** Conexão real; com `fabrica`, só esse servidor confia na CA importada. */
-        fun https(fabrica: SSLSocketFactory?) = AbrirConexao { url ->
-            (url.openConnection() as HttpURLConnection).also { c ->
-                if (c is HttpsURLConnection && fabrica != null) c.sslSocketFactory = fabrica
-            }
+        /** Com `tls`, só esse servidor confia na CA importada. */
+        fun https(tls: Confianca.Tls?): AbrirConexao {
+            val b = OkHttpClient.Builder()
+                .connectTimeout(15, TimeUnit.SECONDS)
+                .readTimeout(15, TimeUnit.SECONDS)
+                .writeTimeout(15, TimeUnit.SECONDS)
+                .followRedirects(false)
+                .followSslRedirects(false)
+            if (tls != null) b.sslSocketFactory(tls.fabrica, tls.gerente)
+            return AbrirConexao(b.build())
         }
     }
 }
@@ -34,7 +45,7 @@ class ClienteMemos(
     private val base: String,
     private val conexao: AbrirConexao,
     private val token: String? = null,
-) {
+) : ApiDeNotas {
     internal data class Resposta(val status: Int, val corpo: String)
 
     fun versao(): String = json(chamar("GET", "/api/instance/profile")).optString("version")
@@ -70,44 +81,91 @@ class ClienteMemos(
         return conta.optString("username").ifEmpty { throw ErroDoServidor.NaoEhMemos }
     }
 
-    internal fun chamar(metodo: String, caminho: String, corpo: JSONObject? = null, token: String? = this.token): Resposta {
-        val c = try {
-            conexao.abrir(URL(base + caminho))
-        } catch (_: IOException) {
-            throw ErroDoServidor.Inacessivel
-        }
+    override fun listar(): List<NotaRemota> {
+        val notas = mutableListOf<NotaRemota>()
+        var pagina = ""
+        do {
+            val consulta = "pageSize=1000&filter=" + codificar("parent == null") +
+                (if (pagina.isNotEmpty()) "&pageToken=" + codificar(pagina) else "")
+            val resposta = json(chamar("GET", "/api/memos?$consulta"))
+            val lista = resposta.optJSONArray("memos")
+            for (i in 0 until (lista?.length() ?: 0)) notas += nota(lista!!.getJSONObject(i))
+            pagina = resposta.optString("nextPageToken")
+        } while (pagina.isNotEmpty())
+        return notas
+    }
+
+    override fun obter(id: String): NotaRemota? = try {
+        nota(json(chamar("GET", "/api/memos/${codificar(id)}")))
+    } catch (_: ErroDoServidor.NaoEncontrada) {
+        null
+    }
+
+    /** O Memos ignora `pinned` na criação; a fixação vai num PATCH logo depois. */
+    override fun criar(id: String, conteudo: String, fixada: Boolean, criadaEm: Long): NotaRemota {
+        val corpo = JSONObject()
+            .put("content", conteudo)
+            .put("visibility", "PRIVATE")
+            .put("state", "NORMAL")
+            .put("createTime", Instant.ofEpochMilli(criadaEm).toString())
+        val criada = nota(json(chamar("POST", "/api/memos?memoId=${codificar(id)}", corpo)))
+        return if (fixada) atualizar(id, conteudo, true) else criada
+    }
+
+    override fun atualizar(id: String, conteudo: String, fixada: Boolean): NotaRemota {
+        val corpo = JSONObject().put("name", "memos/$id").put("content", conteudo).put("pinned", fixada)
+        return nota(json(chamar("PATCH", "/api/memos/${codificar(id)}?updateMask=content,pinned", corpo)))
+    }
+
+    override fun excluir(id: String) {
         try {
-            c.requestMethod = metodo
-            c.connectTimeout = TEMPO_LIMITE_MS
-            c.readTimeout = TEMPO_LIMITE_MS
-            c.instanceFollowRedirects = false
-            c.useCaches = false
-            c.setRequestProperty("Accept", "application/json")
-            token?.let { c.setRequestProperty("Authorization", "Bearer $it") }
-            if (corpo != null) {
-                c.doOutput = true
-                c.setRequestProperty("Content-Type", "application/json")
-                c.outputStream.use { it.write(corpo.toString().toByteArray()) }
-            }
-            val status = c.responseCode
-            val fluxo = if (status in 200..299) c.inputStream else c.errorStream
-            val texto = fluxo?.use { it.readBytes().decodeToString() }.orEmpty()
-            when (status) {
-                in 200..299 -> return Resposta(status, texto)
-                401 -> throw ErroDoServidor.TokenInvalido
-                403 -> throw ErroDoServidor.SemPermissao
-                404 -> throw ErroDoServidor.NaoEncontrada
-                409 -> throw ErroDoServidor.JaExiste
-                else -> throw ErroDoServidor.Http(status)
-            }
-        } catch (e: ErroDoServidor) {
-            throw e
+            chamar("DELETE", "/api/memos/${codificar(id)}")
+        } catch (_: ErroDoServidor.NaoEncontrada) {
+            // já não existe: é o resultado que se queria
+        }
+    }
+
+    private fun nota(o: JSONObject): NotaRemota {
+        val nome = o.optString("name").ifEmpty { throw ErroDoServidor.NaoEhMemos }
+        val criada = data(o.optString("createTime"))
+        return NotaRemota(
+            id = nome.substringAfterLast('/'),
+            conteudo = o.optString("content"),
+            fixada = o.optBoolean("pinned"),
+            criadaEm = criada,
+            atualizadaEm = data(o.optString("updateTime")).takeIf { it > 0 } ?: criada,
+            arquivada = o.optString("state") == "ARCHIVED",
+        )
+    }
+
+    private fun data(texto: String): Long = runCatching { Instant.parse(texto).toEpochMilli() }.getOrDefault(0L)
+
+    internal fun chamar(metodo: String, caminho: String, corpo: JSONObject? = null, token: String? = this.token): Resposta {
+        val tipo = "application/json".toMediaType()
+        val envio = corpo?.toString()?.toRequestBody(tipo)
+            ?: if (metodo == "POST" || metodo == "PATCH") "".toRequestBody(tipo) else null
+        val pedido = Request.Builder()
+            .url(base + caminho)
+            .method(metodo, envio)
+            .header("Accept", "application/json")
+            .apply { token?.let { header("Authorization", "Bearer $it") } }
+            .build()
+        val (status, texto) = try {
+            conexao.http.newCall(pedido).execute().use { it.code to it.body.string() }
         } catch (e: SSLException) {
             throw if (e.isCertificado()) ErroDoServidor.CertificadoNaoConfiavel else ErroDoServidor.Inacessivel
         } catch (_: IOException) {
             throw ErroDoServidor.Inacessivel
-        } finally {
-            c.disconnect()
+        } catch (_: IllegalArgumentException) {
+            throw ErroDoServidor.Inacessivel // endereço que o OkHttp não aceita
+        }
+        when (status) {
+            in 200..299 -> return Resposta(status, texto)
+            401 -> throw ErroDoServidor.TokenInvalido
+            403 -> throw ErroDoServidor.SemPermissao
+            404 -> throw ErroDoServidor.NaoEncontrada
+            409 -> throw ErroDoServidor.JaExiste
+            else -> throw ErroDoServidor.Http(status)
         }
     }
 
@@ -125,6 +183,8 @@ class ClienteMemos(
     companion object {
         const val DESCRICAO_DO_TOKEN = "Caderno Android"
         private const val TEMPO_LIMITE_MS = 15_000
+
+        private fun codificar(texto: String) = URLEncoder.encode(texto, "UTF-8").replace("+", "%20")
 
         internal fun caminho(nome: String) = nome.split('/').joinToString("/") { URLEncoder.encode(it, "UTF-8").replace("+", "%20") }
     }

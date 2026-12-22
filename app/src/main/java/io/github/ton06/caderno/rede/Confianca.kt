@@ -25,15 +25,21 @@ object Confianca {
         return certificados
     }
 
-    fun fabrica(ca: ByteArray?): SSLSocketFactory {
-        if (ca == null) return SSLContext.getDefault().socketFactory
-        val loja = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
-            load(null, null)
-            ler(ca).forEachIndexed { i, c -> setCertificateEntry("ca$i", c) }
+    /** Fábrica de sockets e o gerente de confiança que ela usa (o OkHttp pede os dois). */
+    class Tls(val fabrica: SSLSocketFactory, val gerente: X509TrustManager)
+
+    fun fabrica(ca: ByteArray?): Tls {
+        val sistema = gerente(null)
+        val gerente = if (ca == null) sistema else {
+            val loja = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
+                load(null, null)
+                ler(ca).forEachIndexed { i, c -> setCertificateEntry("ca$i", c) }
+            }
+            Composta(sistema, gerente(loja))
         }
         val contexto = SSLContext.getInstance("TLS")
-        contexto.init(null, arrayOf(Composta(gerente(null), gerente(loja))), null)
-        return contexto.socketFactory
+        contexto.init(null, arrayOf(gerente), null)
+        return Tls(contexto.socketFactory, gerente)
     }
 
     private fun gerente(loja: KeyStore?): X509TrustManager {
