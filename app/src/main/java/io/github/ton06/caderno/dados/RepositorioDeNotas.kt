@@ -15,6 +15,7 @@ class RepositorioDeNotas(
     private val dao: NotaDao,
     private val relogio: () -> Long = System::currentTimeMillis,
     private val novoId: () -> String = { UUID.randomUUID().toString() },
+    private val aoMudar: (espaco: String) -> Unit = {},
 ) {
     fun notas(espaco: String): Flow<List<Nota>> = dao.visiveis(espaco).map { lista -> lista.map { it.paraNota() } }
 
@@ -30,6 +31,7 @@ class RepositorioDeNotas(
             pendente = espaco != ESPACO_APARELHO, excluida = false, versaoRemota = null,
         )
         dao.gravar(nota)
+        aoMudar(espaco)
         return nota.paraNota()
     }
 
@@ -48,11 +50,18 @@ class RepositorioDeNotas(
         } else {
             dao.gravar(atual.copy(excluida = true, pendente = true, atualizadaEm = relogio()))
         }
+        aoMudar(espaco)
     }
+
+    suspend fun contar(espaco: String): Int = dao.contar(espaco)
+
+    /** Move as notas do aparelho para o espaço de um servidor (P7 da spec 05). */
+    suspend fun moverDoAparelho(destino: String): Int = dao.mover(ESPACO_APARELHO, destino).also { if (it > 0) aoMudar(destino) }
 
     private suspend fun alterar(espaco: String, id: String, mudanca: (NotaEntidade) -> NotaEntidade): Boolean {
         val atual = dao.buscar(espaco, id)?.takeUnless { it.excluida } ?: return false
         dao.gravar(mudanca(atual).copy(atualizadaEm = relogio(), pendente = espaco != ESPACO_APARELHO))
+        aoMudar(espaco)
         return true
     }
 }

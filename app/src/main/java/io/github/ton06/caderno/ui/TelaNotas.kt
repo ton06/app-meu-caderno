@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -30,7 +32,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ton06.caderno.dominio.Filtro
 import io.github.ton06.caderno.dominio.Nota
 
-/** Lista, busca, filtros e editor juntos numa tela só. */
+/** Lista, busca, filtros e editor juntos numa tela só; puxar atualiza quando há servidor. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TelaNotas(
     vm: NotasViewModel,
@@ -38,6 +41,25 @@ fun TelaNotas(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     focoDaBusca: FocusRequester = remember { FocusRequester() },
+    atualizando: Boolean = false,
+    aoAtualizar: (() -> Unit)? = null,
+) {
+    if (aoAtualizar == null) {
+        ListaDeNotas(vm, agora, modifier, contentPadding, focoDaBusca)
+    } else {
+        PullToRefreshBox(isRefreshing = atualizando, onRefresh = aoAtualizar, modifier = modifier.padding(top = contentPadding.calculateTopPadding())) {
+            ListaDeNotas(vm, agora, Modifier, PaddingValues(bottom = contentPadding.calculateBottomPadding()), focoDaBusca)
+        }
+    }
+}
+
+@Composable
+private fun ListaDeNotas(
+    vm: NotasViewModel,
+    agora: Long,
+    modifier: Modifier,
+    contentPadding: PaddingValues,
+    focoDaBusca: FocusRequester,
 ) {
     val estado by vm.estado.collectAsStateWithLifecycle()
     val editor by vm.editor.collectAsStateWithLifecycle()

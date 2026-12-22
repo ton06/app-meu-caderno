@@ -31,12 +31,17 @@ data class FormularioDoServidor(
     val erro: String? = null,
     val aviso: String? = null,
     val conectado: Boolean = false,
+    /** Quantas notas do aparelho oferecer para envio; `null` sem pergunta pendente. */
+    val perguntaEnvio: Int? = null,
+    val espacoConectado: String? = null,
 )
 
 class ServidorViewModel(
     private val configuracao: Configuracao,
     private val cliente: (url: String, ca: ByteArray?) -> ClienteMemos,
     private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val notasDoAparelho: suspend () -> Int = { 0 },
+    private val moverParaServidor: suspend (espaco: String) -> Unit = {},
 ) : ViewModel() {
     val formulario = MutableStateFlow(FormularioDoServidor())
     val servidores = configuracao.servidores
@@ -77,15 +82,27 @@ class ServidorViewModel(
                     }
                     entrada to versao
                 }
-                configuracao.conectar(Servidor(url, entrada.usuario, f.ca != null), entrada.token, f.ca)
+                val servidor = Servidor(url, entrada.usuario, f.ca != null)
+                configuracao.conectar(servidor, entrada.token, f.ca)
+                val pergunta = if (configuracao.perguntouEnvio(servidor.espaco)) 0 else notasDoAparelho()
+                if (pergunta == 0) configuracao.marcarPerguntado(servidor.espaco)
                 formulario.value = FormularioDoServidor(
                     conectado = true,
                     aviso = avisoDeVersao(versao),
+                    perguntaEnvio = pergunta.takeIf { it > 0 },
+                    espacoConectado = servidor.espaco,
                 )
             } catch (e: ErroDoServidor) {
                 formulario.update { it.copy(conectando = false, senha = "", erro = e.message) }
             }
         }
+    }
+
+    fun responderEnvio(enviar: Boolean) {
+        val espaco = formulario.value.espacoConectado ?: return
+        configuracao.marcarPerguntado(espaco)
+        formulario.update { it.copy(perguntaEnvio = null) }
+        if (enviar) viewModelScope.launch { moverParaServidor(espaco) }
     }
 
     fun recomecar() { formulario.value = FormularioDoServidor() }

@@ -7,10 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.lifecycle.lifecycleScope
+import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.ui.NotasViewModel
 import io.github.ton06.caderno.ui.ServidorViewModel
 import io.github.ton06.caderno.ui.TelaPrincipal
 import io.github.ton06.caderno.ui.TemaCaderno
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val notas: NotasViewModel by viewModels {
@@ -20,7 +23,13 @@ class MainActivity : ComponentActivity() {
     }
     private val servidor: ServidorViewModel by viewModels {
         viewModelFactory {
-            initializer { ServidorViewModel(app.configuracao, { url, ca -> app.cliente(url, ca) }) }
+            initializer {
+                ServidorViewModel(
+                    app.configuracao, { url, ca -> app.cliente(url, ca) },
+                    notasDoAparelho = { app.notas.contar(ESPACO_APARELHO) },
+                    moverParaServidor = { espaco -> app.notas.moverDoAparelho(espaco) },
+                )
+            }
         }
     }
     private val app get() = application as CadernoApp
@@ -28,10 +37,21 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        app.agendador.periodico()
+        // Trocar de espaço (conectar, escolher outro servidor) sincroniza na hora.
+        lifecycleScope.launch { app.configuracao.espacoAtivo.collect { app.agendador.agora() } }
         setContent {
             TemaCaderno {
-                TelaPrincipal(notas, servidor)
+                TelaPrincipal(
+                    notas, servidor, app.sincronizacao,
+                    aoAtualizar = { lifecycleScope.launch { app.sincronizacao.executar(avisarErro = true) } },
+                )
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        app.agendador.agora()
     }
 }

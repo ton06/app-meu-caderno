@@ -32,6 +32,8 @@ class ServidorViewModelTest {
     private lateinit var config: Configuracao
     private lateinit var vm: ServidorViewModel
     private var versao = "26.11.3"
+    private var notasNoAparelho = 0
+    private val movidasPara = mutableListOf<String>()
     private val servidor = ServidorFalso(https = true) { p ->
         when (p.caminho) {
             "/api/instance/profile" -> 200 to """{"version":"$versao"}"""
@@ -51,7 +53,11 @@ class ServidorViewModelTest {
         val d = UnconfinedTestDispatcher()
         Dispatchers.setMain(d)
         config = Configuracao(prefs, CofreDeTeste())
-        vm = ServidorViewModel(config, { url, ca -> ClienteMemos(url, AbrirConexao.https(Confianca.fabrica(ca))) }, d)
+        vm = ServidorViewModel(
+            config, { url, ca -> ClienteMemos(url, AbrirConexao.https(Confianca.fabrica(ca))) }, d,
+            notasDoAparelho = { notasNoAparelho },
+            moverParaServidor = { movidasPara += it },
+        )
     }
 
     @After
@@ -129,6 +135,31 @@ class ServidorViewModelTest {
         vm.conectar()
         assertTrue(vm.formulario.value.conectado)
         assertTrue(vm.formulario.value.aviso!!.contains("26.10.0"))
+    }
+
+    @Test
+    fun perguntaUmaVezSeEnviaAsNotasDoAparelho() {
+        notasNoAparelho = 3
+        preencher()
+        vm.conectar()
+        assertEquals(3, vm.formulario.value.perguntaEnvio)
+        vm.responderEnvio(true)
+        assertNull(vm.formulario.value.perguntaEnvio)
+        assertEquals(listOf(config.servidorAtivo()!!.espaco), movidasPara)
+        vm.recomecar()
+        preencher()
+        vm.conectar()
+        assertNull(vm.formulario.value.perguntaEnvio)
+    }
+
+    @Test
+    fun recusarMantemNoAparelho() {
+        notasNoAparelho = 2
+        preencher()
+        vm.conectar()
+        vm.responderEnvio(false)
+        assertTrue(movidasPara.isEmpty())
+        assertTrue(config.perguntouEnvio(config.servidorAtivo()!!.espaco))
     }
 
     @Test

@@ -31,6 +31,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ton06.caderno.dominio.Datas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.sinc.Sincronizacao
+import kotlinx.coroutines.flow.MutableStateFlow
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 
 enum class Tela { NOTAS, SERVIDOR }
 
@@ -39,10 +43,16 @@ enum class Tela { NOTAS, SERVIDOR }
 fun TelaPrincipal(
     vm: NotasViewModel,
     servidor: ServidorViewModel? = null,
+    sincronizacao: Sincronizacao? = null,
+    aoAtualizar: () -> Unit = {},
     relogio: () -> Long = System::currentTimeMillis,
 ) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(vm) { mostrarMensagens(vm, snackbar) }
+    LaunchedEffect(sincronizacao) { sincronizacao?.mensagens?.collect { snackbar.showSnackbar(it) } }
+    val sincronizando by (sincronizacao?.sincronizando ?: remember { MutableStateFlow(false) }).collectAsStateWithLifecycle()
+    val pendentes by vm.pendentes.collectAsStateWithLifecycle()
+    val espaco by (servidor?.espacoAtivo ?: remember { MutableStateFlow(ESPACO_APARELHO) }).collectAsStateWithLifecycle()
     var tela by rememberSaveable { mutableStateOf(Tela.NOTAS) }
     val agora = relogio()
     val raiz = remember { FocusRequester() }
@@ -81,6 +91,18 @@ fun TelaPrincipal(
                     }
                 },
                 actions = {
+                    if (tela == Tela.NOTAS && espaco != ESPACO_APARELHO) {
+                        Text(
+                            when {
+                                sincronizando -> "Sincronizando…"
+                                pendentes == 1 -> "1 pendente"
+                                pendentes > 1 -> "$pendentes pendentes"
+                                else -> ""
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                    }
                     if (servidor != null && tela == Tela.NOTAS) BotaoDaConta(servidor) { tela = Tela.SERVIDOR }
                 },
             )
@@ -88,7 +110,11 @@ fun TelaPrincipal(
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         when (tela) {
-            Tela.NOTAS -> TelaNotas(vm, agora, Modifier.imePadding(), padding, focoDaBusca)
+            Tela.NOTAS -> TelaNotas(
+                vm, agora, Modifier.imePadding(), padding, focoDaBusca,
+                atualizando = sincronizando,
+                aoAtualizar = aoAtualizar.takeIf { espaco != ESPACO_APARELHO },
+            )
             Tela.SERVIDOR -> servidor?.let { TelaServidor(it, padding) }
         }
     }

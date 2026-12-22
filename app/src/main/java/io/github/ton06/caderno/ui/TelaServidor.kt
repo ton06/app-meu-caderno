@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -123,6 +124,14 @@ fun TelaServidor(vm: ServidorViewModel, padding: PaddingValues) {
         Button(onClick = vm::conectar, enabled = !f.conectando, modifier = Modifier.fillMaxWidth()) {
             Text(if (f.conectando) "Conectando..." else "Conectar")
         }
+    }
+    f.perguntaEnvio?.let { n ->
+        AlertDialog(
+            onDismissRequest = {},
+            text = { Text("Enviar as $n notas deste aparelho para o servidor? Se não, elas continuam em \"Só no aparelho\".") },
+            confirmButton = { TextButton(onClick = { vm.responderEnvio(true) }) { Text("Enviar") } },
+            dismissButton = { TextButton(onClick = { vm.responderEnvio(false) }) { Text("Manter no aparelho") } },
+        )
     }
 }
 

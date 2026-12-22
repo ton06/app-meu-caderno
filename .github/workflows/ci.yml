@@ -24,6 +24,11 @@ jobs:
     permissions:
       contents: read
       packages: write
+    services:
+      # Memos de verdade para o teste de sincronização (spec 05); descartável.
+      memos:
+        image: neosmemo/memos:26.11.3
+        ports: ['5230:5230']
     steps:
       - uses: actions/checkout@v7
 
@@ -61,7 +66,10 @@ jobs:
         env:
           CONTAINER: docker
           IMAGEM: ${{ steps.imagem.outputs.nome }}
-        run: scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug
+          MEMOS_URL: http://127.0.0.1:5230
+        run: |
+          for _ in $(seq 30); do curl -sf "$MEMOS_URL/api/instance/profile" >/dev/null && break; sleep 2; done
+          scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug
 
       - uses: actions/upload-artifact@v7
         if: always()

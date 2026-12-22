@@ -59,6 +59,11 @@ class Configuracao(private val prefs: SharedPreferences, private val cofre: Cofr
         if (_espacoAtivo.value == espaco) _espacoAtivo.value = ESPACO_APARELHO
     }
 
+    /** A pergunta "enviar as notas do aparelho?" é feita uma vez por servidor. */
+    fun perguntouEnvio(espaco: String): Boolean = prefs.getBoolean(chavePergunta(espaco), false)
+
+    fun marcarPerguntado(espaco: String) = prefs.edit { putBoolean(chavePergunta(espaco), true) }
+
     fun token(espaco: String): String? = ler(chaveToken(espaco))?.decodeToString()
 
     fun ca(espaco: String): ByteArray? = ler(chaveCa(espaco))
@@ -86,5 +91,6 @@ class Configuracao(private val prefs: SharedPreferences, private val cofre: Cofr
         const val CHAVE_ATIVO = "espacoAtivo"
         fun chaveToken(espaco: String) = "token:$espaco"
         fun chaveCa(espaco: String) = "ca:$espaco"
+        fun chavePergunta(espaco: String) = "perguntouEnvio:$espaco"
     }
 }

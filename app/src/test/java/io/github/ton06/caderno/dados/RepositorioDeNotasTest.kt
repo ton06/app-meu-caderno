@@ -112,3 +112,21 @@ class RepositorioDeNotasTest {
         assertTrue(banco.notas().buscar("servidor", nota.id)!!.pendente)
     }
 }
+
+@RunWith(RobolectricTestRunner::class)
+class MoverNotasTest {
+    @Test
+    fun moverDoAparelhoLevaTudoComoPendente() = runTest {
+        val banco = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), BancoCaderno::class.java)
+            .allowMainThreadQueries().build()
+        val mudancas = mutableListOf<String>()
+        val repo = RepositorioDeNotas(banco.notas(), aoMudar = { mudancas += it })
+        repeat(3) { repo.criar(ESPACO_APARELHO, "nota $it") }
+        assertEquals(3, repo.moverDoAparelho("servidor:x"))
+        assertTrue(repo.notas(ESPACO_APARELHO).first().isEmpty())
+        assertEquals(3, repo.notas("servidor:x").first().size)
+        assertEquals(3, banco.notas().pendentes("servidor:x").first())
+        assertEquals("servidor:x", mudancas.last())
+        banco.close()
+    }
+}

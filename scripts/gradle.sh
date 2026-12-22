@@ -38,6 +38,8 @@ else
   opcoes+=(-v "$raiz:/workspace" -u "$(id -u):$(id -g)" -v "$cache:/gradle"
            -e HOME=/tmp -e ANDROID_USER_HOME=/gradle/android)
 fi
+# Teste com Memos real (spec 05): repassa o endereço e usa a rede do host.
+if [ -n "${MEMOS_URL:-}" ]; then opcoes+=(-e MEMOS_URL --network host); fi
 [ -t 0 ] && [ -t 1 ] && opcoes+=(-it)
 
 exec "$motor" run "${opcoes[@]}" "$imagem" ./gradlew --no-daemon "$@"
