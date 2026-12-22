@@ -1,7 +1,7 @@
 # Funcionalidade 002: Meu diário de pensamentos
 
 - Repositório canônico: app
-- Status: em definição
+- Status: em andamento
 - Criada em: 2026-12-22
 
 Decisões de origem: [sabatina](sabatina.md). Constituição: [docs/constituicao.md](../../docs/constituicao.md).
@@ -72,5 +72,14 @@ O cartão do topo e os filtros vieram da [funcionalidade 001](../001-app-android
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
+| 01-notas-do-dia (H1, H2, H3) | app | pendente | | |
+| 02-temas (H4) | app | pendente | | |
+| 03-foto-de-perfil (H5) | app | pendente | | |
+| 04-nome-e-logo (H6) | app | pendente | 01 | |
 
-_A preencher com `dividir-em-specs`._
+O que cada spec entrega:
+
+- **01**: botão flutuante de +, data e hora de criação no cartão e a aba Fixadas no menu da base.
+- **02**: os dez temas novos, a escolha por amostras e a regra do papel de carta nos temas de papel.
+- **03**: escolher, trocar e remover a foto de perfil, guardada só no aparelho.
+- **04**: nome novo no app, no ícone e nas versões publicadas, e a logo do diário. Depende da 01 porque as duas mexem no topo do app e na lista vazia.
