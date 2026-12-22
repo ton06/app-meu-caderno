@@ -66,7 +66,7 @@ Hoje o Caderno existe só como página web (`home-lab/memos-web/`, servida pelo 
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-base-do-projeto (H7) | app | pendente | | |
+| 01-base-do-projeto (H7) | app | em andamento | | |
 | 02-notas-no-aparelho (H1, H2, H6) | app | pendente | 01 | |
 | 03-barra-de-formatacao (H4) | app | pendente | 02 | |
 | 04-servidor-e-entrada (H3, H5) | app | pendente | 02 | |

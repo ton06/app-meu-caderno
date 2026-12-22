@@ -40,4 +40,4 @@ Veredito: precisa de ajustes (três apontamentos do eixo de padrões). No eixo d
 - [x] T14 (constituição, princípio 5; lint `DataExtractionRules`) Regras de extração de dados que excluem tudo do backup e da transferência entre aparelhos — `app/src/main/res/xml/data_extraction_rules.xml`, `AndroidManifest.xml`
 - [x] T15 (lint `NotShrinkingResources`) `isShrinkResources = true` no build de release — `app/build.gradle.kts`
 - [x] T16 (padrões) Passar o `GITHUB_TOKEN` ao `docker login` por variável de ambiente, não interpolado no script — `.github/workflows/ci.yml`
-- [ ] T17 (R6, R7, A3, A4) Conferir o primeiro run do CI na branch da spec
+- [x] T17 (R6, R7, A3, A4) Conferir o primeiro run do CI na branch da spec: build verde com os artefatos `apk-debug` e `relatorios`, depois de duas correções no modo docker do `scripts/gradle.sh` (pasta de cache e HOME). A4 (publicar a imagem) e A6 (fumaça) só podem ser conferidos depois do merge na `main` e da execução do assistente.
