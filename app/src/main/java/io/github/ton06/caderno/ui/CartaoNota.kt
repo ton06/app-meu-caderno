@@ -58,7 +58,7 @@ fun CartaoNota(
                     },
                 ) { Text(if (nota.fixada) "$ALFINETE Fixada" else "＋ Fixar") }
             }
-            Folha(Modifier.padding(end = 8.dp)) { TextoMarkdown(nota.conteudo) }
+            Folha(Modifier.fillMaxWidth().padding(end = 8.dp)) { TextoMarkdown(nota.conteudo) }
             val tags = Tags.de(nota.conteudo)
             if (tags.isNotEmpty()) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {

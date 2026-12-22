@@ -12,6 +12,7 @@ import io.github.ton06.caderno.dados.BancoCaderno
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.Armazem
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.dominio.Tema
 import io.github.ton06.caderno.dominio.Gamificacao
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
@@ -45,7 +46,7 @@ class TelaPerfilTest {
         repo = RepositorioDeNotas(banco.notas())
         runBlocking { repeat(9) { repo.criar(ESPACO_APARELHO, "nota $it") } }
         val vm = NotasViewModel(repo, MutableStateFlow(ESPACO_APARELHO))
-        regra.setContent { TemaCaderno(escuro = false) { TelaPrincipal(vm, presenca = armazem) } }
+        regra.setContent { TemaCaderno(Tema.CLARO) { TelaPrincipal(vm, presenca = armazem) } }
         regra.onNodeWithText("Perfil").performClick()
     }
 

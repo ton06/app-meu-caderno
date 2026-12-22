@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import io.github.ton06.caderno.dominio.Tema
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
@@ -29,6 +30,7 @@ import kotlin.math.roundToInt
 data class Visual(
     val escuro: Boolean = false,
     val papelDeCarta: Boolean = false,
+    val carta: Carta = CartaClara,
     val fundoPagina: ImageBitmap? = null,
     val fundoEditor: ImageBitmap? = null,
 )
@@ -36,9 +38,18 @@ data class Visual(
 val LocalVisual = compositionLocalOf { Visual() }
 
 // `--stationery-*` da web.
-private class Carta(val papel: Color, val pauta: Color, val margem: Color)
+class Carta(val papel: Color, val pauta: Color, val margem: Color)
 private val CartaClara = Carta(Color(0xFFFFFDF6), Color(109, 156, 194, 64), Color(202, 105, 105, 97))
 private val CartaEscura = Carta(Color(0xFF1D2B40), Color(138, 180, 248, 56), Color(241, 155, 148, 87))
+
+/** Claro e Escuro usam o papel da web; os outros, a cor dos próprios cartões. */
+internal fun carta(tema: Tema): Carta = when (tema) {
+    Tema.CLARO -> CartaClara
+    Tema.ESCURO -> CartaEscura
+    else -> cores(tema).let {
+        Carta(it.surfaceContainerLow, it.primary.copy(alpha = 0.25f), (if (tema.escuro) CartaEscura else CartaClara).margem)
+    }
+}
 
 /**
  * Folha atrás de um texto: a pauta e a margem do papel de carta, e uma imagem
@@ -47,7 +58,7 @@ private val CartaEscura = Carta(Color(0xFF1D2B40), Color(138, 180, 248, 56), Col
 @Composable
 fun Folha(modifier: Modifier = Modifier, imagem: ImageBitmap? = null, conteudo: @Composable () -> Unit) {
     val visual = LocalVisual.current
-    val carta = if (visual.escuro) CartaEscura else CartaClara
+    val carta = visual.carta
     val cartao = MaterialTheme.colorScheme.surfaceContainerLow
     val linha = with(LocalDensity.current) { MaterialTheme.typography.bodyLarge.lineHeight.toPx() }
     val margem = with(LocalDensity.current) { 23.5.dp.toPx() }

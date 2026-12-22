@@ -2,6 +2,12 @@ package io.github.ton06.caderno.ui
 
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -48,7 +54,7 @@ class TelaAparenciaTest {
 
     private fun abrir(): AparenciaViewModel {
         val vm = AparenciaViewModel(prefs, CacheDeFundos(pasta.root), MutableStateFlow("servidor:a"), { semGaleria }, Dispatchers.Unconfined)
-        regra.setContent { TemaCaderno(escuro = false) { TelaAparencia(vm, PaddingValues()) } }
+        regra.setContent { TemaCaderno(Tema.CLARO) { TelaAparencia(vm, PaddingValues()) } }
         return vm
     }
 
@@ -69,5 +75,33 @@ class TelaAparenciaTest {
             regra.onAllNodes(androidx.compose.ui.test.hasText("Este servidor não oferece planos de fundo.")).fetchSemanticsNodes().isNotEmpty()
         }
         regra.onNodeWithText("Este servidor não oferece planos de fundo.").assertIsDisplayed()
+    }
+
+    @Test
+    fun amostraEscolhidaFicaMarcadaEGravada() {
+        prefs.tema = Tema.CLARO
+        abrir()
+        regra.onNodeWithText("Claro").assertIsSelected()
+        regra.onNodeWithText("Rosa").performClick()
+        regra.onNodeWithText("Rosa").assertIsSelected()
+        regra.onNodeWithText("Claro").assertIsNotSelected()
+        assertEquals(Tema.ROSA, prefs.tema)
+        Tema.entries.forEach { regra.onNodeWithText(it.rotulo).assertExists() }
+    }
+
+    @Test
+    fun temasDePapelMandamNaPautaSemMudarAEscolha() {
+        prefs.papelDeCarta = false
+        abrir()
+        val opcao = regra.onNodeWithContentDescription("Papel de carta")
+        regra.onNodeWithText("Diário de papel").performClick()
+        opcao.assertIsOn().assertIsNotEnabled()
+        regra.onNodeWithText("O Diário de papel é sempre pautado.").assertIsDisplayed()
+        regra.onNodeWithText("Claro").performClick()
+        opcao.assertIsOff().assertIsEnabled().performClick()
+        regra.onNodeWithText("Papel antigo").performClick()
+        opcao.assertIsOff().assertIsNotEnabled()
+        regra.onNodeWithText("O Papel antigo não tem pauta.").assertIsDisplayed()
+        assertTrue(prefs.papelDeCarta)
     }
 }

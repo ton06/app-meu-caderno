@@ -4,7 +4,9 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,16 +18,18 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -37,10 +41,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ton06.caderno.dominio.Alvo
@@ -78,23 +88,30 @@ fun TelaAparencia(vm: AparenciaViewModel, contentPadding: PaddingValues) {
     ) {
         item { Text("Tema", style = MaterialTheme.typography.titleMedium) }
         item {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                Tema.entries.forEachIndexed { i, t ->
-                    SegmentedButton(
-                        selected = e.tema == t, onClick = { vm.tema(t) },
-                        shape = SegmentedButtonDefaults.itemShape(i, Tema.entries.size),
-                    ) { Text(t.rotulo) }
-                }
+            FlowRow(
+                Modifier.fillMaxWidth().selectableGroup(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                maxItemsInEachRow = 4,
+            ) {
+                Tema.entries.forEach { t -> Amostra(t, escolhida = e.tema == t) { vm.tema(t) } }
             }
         }
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("Papel de carta", style = MaterialTheme.typography.titleMedium)
-                    Text("Pauta e margem atrás do texto das notas.", style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        when (e.tema.pauta) {
+                            true -> "O ${e.tema.rotulo} é sempre pautado."
+                            false -> "O ${e.tema.rotulo} não tem pauta."
+                            null -> "Pauta e margem atrás do texto das notas."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                    )
                 }
                 Switch(
-                    checked = e.papelDeCarta, onCheckedChange = vm::papelDeCarta,
+                    checked = e.tema.pauta ?: e.papelDeCarta, onCheckedChange = vm::papelDeCarta, enabled = e.tema.pauta == null,
                     modifier = Modifier.semantics { contentDescription = "Papel de carta" },
                 )
             }
@@ -167,6 +184,37 @@ fun TelaAparencia(vm: AparenciaViewModel, contentPadding: PaddingValues) {
                 }
             },
             dismissButton = { TextButton(onClick = { paraExcluir = null }) { Text("Cancelar") } },
+        )
+    }
+}
+
+/** Fundo, menu e destaque do tema num círculo; Sistema mostra o Claro e o Escuro. */
+@Composable
+private fun Amostra(tema: Tema, escolhida: Boolean, aoEscolher: () -> Unit) {
+    val borda = if (escolhida) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    Column(
+        Modifier.width(84.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .selectable(escolhida, role = Role.RadioButton, onClick = aoEscolher)
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Canvas(Modifier.size(48.dp).border(if (escolhida) 3.dp else 1.dp, borda, CircleShape).padding(5.dp).clip(CircleShape)) {
+            val esquerda = cores(tema.efetivo(sistemaEscuro = false))
+            val direita = cores(tema.efetivo(sistemaEscuro = true))
+            val metade = Size(size.width / 2, size.height)
+            drawRect(esquerda.surface, size = metade)
+            drawRect(direita.surface, topLeft = Offset(metade.width, 0f), size = metade)
+            drawRect(esquerda.primaryContainer, topLeft = Offset(0f, size.height * 0.62f), size = metade)
+            drawRect(direita.primaryContainer, topLeft = Offset(metade.width, size.height * 0.62f), size = metade)
+            drawCircle(esquerda.primary, radius = size.minDimension * 0.16f, center = Offset(size.width / 2, size.height * 0.4f))
+        }
+        Text(
+            tema.rotulo,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (escolhida) FontWeight.Bold else null,
+            textAlign = TextAlign.Center,
         )
     }
 }
