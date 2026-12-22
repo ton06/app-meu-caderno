@@ -63,7 +63,8 @@ class TelaNotasTest {
 
     @Test
     fun escreverGuardarEExcluir() {
-        regra.onNodeWithText("Seu caderno começa aqui.").assertIsDisplayed()
+        regra.onNodeWithText("Meu diário de pensamentos").assertIsDisplayed()
+        regra.onNodeWithText("Seu diário começa aqui.").assertIsDisplayed()
         regra.onNodeWithContentDescription("Nova nota").performClick()
         regra.onNodeWithTag("editor").performTextInput("oi #ideia")
         regra.onNodeWithText("Guardar").performClick()
@@ -78,7 +79,7 @@ class TelaNotasTest {
         regra.onNodeWithText("Excluir esta nota? Esta ação não pode ser desfeita.").assertIsDisplayed()
         regra.onAllNodes(hasText("Excluir"))[1].performClick()
         esperarSumir("oi #ideia")
-        esperarTexto("Seu caderno começa aqui.")
+        esperarTexto("Seu diário começa aqui.")
     }
 
     @Test
@@ -97,7 +98,7 @@ class TelaNotasTest {
         regra.onNodeWithContentDescription("Nova nota").performClick()
         regra.onNodeWithTag("editor").performTextInput("   ")
         regra.onNodeWithText("Guardar").assertIsNotEnabled()
-        regra.onNodeWithText("Seu caderno começa aqui.").assertExists()
+        regra.onNodeWithText("Seu diário começa aqui.").assertExists()
     }
 
     private fun criar(texto: String, fixada: Boolean = false) = runBlocking {

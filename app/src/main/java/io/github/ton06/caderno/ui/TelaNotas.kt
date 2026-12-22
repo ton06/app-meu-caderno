@@ -155,7 +155,7 @@ private fun EstadoVazio(busca: String, soFixadas: Boolean, aoCriar: () -> Unit) 
     val (titulo, texto, criar) = when {
         busca.isNotBlank() -> Triple("Nenhuma nota encontrada.", "Tente outra palavra ou confira a escrita.", false)
         soFixadas -> Triple("Ainda não há notas fixadas.", "Fixe uma nota para encontrá-la mais rápido por aqui.", false)
-        else -> Triple("Seu caderno começa aqui.", "Guarde uma ideia, uma lembrança ou algo para fazer depois.", true)
+        else -> Triple("Seu diário começa aqui.", "Guarde uma ideia, uma lembrança ou algo para fazer depois.", true)
     }
     Column(Modifier.fillMaxWidth().padding(vertical = 32.dp)) {
         Text(titulo, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())

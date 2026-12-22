@@ -12,6 +12,7 @@
         android:theme="@style/Theme.Caderno">
         <activity
             android:name=".MainActivity"
+            android:label="@string/nome_curto"
             android:windowSoftInputMode="adjustResize"
             android:exported="true">
             <intent-filter>
