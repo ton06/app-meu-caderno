@@ -23,6 +23,8 @@ confirmar() {
   done
 }
 concluir() { echo "$1" > "$estado_arquivo"; }
+# O Tailscale exige o prefixo: "ci-algo" vira "tag:ci-algo".
+com_prefixo() { case "$1" in tag:*) printf '%s' "$1" ;; *) printf 'tag:%s' "$1" ;; esac; }
 perguntar() { local r; read -rp "$1: " r; [ -n "$r" ] || { echo "   valor obrigatório" >&2; perguntar "$1"; return; }; printf '%s' "$r"; }
 
 command -v gh >/dev/null || { echo "erro: instale o gh (GitHub CLI)"; exit 1; }
@@ -40,7 +42,8 @@ echo " - o endereço HTTPS do Caderno no homelab e o arquivo PEM da CA do Caddy.
 if [ "$etapa_feita" -lt 1 ]; then
   titulo 1 "tag do CI"
   echo "   Escolha um nome de tag só para o CI deste app (ex.: tag:ci-algo). Não reutilize a tag de deploy do homelab."
-  tag=$(perguntar "   Tag")
+  tag=$(com_prefixo "$(perguntar "   Tag")")
+  echo "   Usando a tag $tag."
   echo "   No console, em Access controls, acrescente em tagOwners:"
   printf '\n     "%s": ["autogroup:admin"],\n\n' "$tag"
   abrir "https://login.tailscale.com/admin/acls"
@@ -49,13 +52,22 @@ if [ "$etapa_feita" -lt 1 ]; then
   concluir 1
 fi
 tag=$(gh variable get TS_TAGS -R "$repo")
+# Corrige configurações antigas, gravadas sem o prefixo.
+if [ "$tag" != "$(com_prefixo "$tag")" ]; then
+  tag=$(com_prefixo "$tag")
+  gh variable set TS_TAGS -R "$repo" --body "$tag"
+fi
 
 if [ "$etapa_feita" -lt 2 ]; then
   titulo 2 "ACL mínima"
   host=$(perguntar "   Nome ou IP do servidor do Caderno na tailnet (sem https://)")
-  echo "   Acrescente uma regra que permita a tag alcançar só a porta 443 desse servidor:"
-  printf '\n     {"action": "accept", "src": ["%s"], "dst": ["%s:443"]},\n\n' "$tag" "$host"
-  echo "   (Em políticas com \"grants\", use o equivalente: src [\"$tag\"], dst [\"$host\"], ip [\"tcp:443\"].)"
+  echo "   Use o IP do Tailscale (100.x.y.z) ou uma tag do servidor; um nome só vale se estiver em \"hosts\"."
+  echo "   Acrescente uma regra que permita a tag alcançar só o DNS (53) e o HTTPS (443) desse servidor:"
+  printf '\n     {"action": "accept", "src": ["%s"], "dst": ["%s:53,443"]},\n\n' "$tag" "$host"
+  echo "   (Em políticas com \"grants\", use o equivalente: src [\"$tag\"], dst [\"$host\"], ip [\"tcp:443\", \"udp:53\", \"tcp:53\"].)"
+  echo "   Se o endereço do Caderno usa um nome da rede de casa (como *.lan), confira em DNS → Nameservers"
+  echo "   que há um Split DNS desse domínio apontando para o DNS do servidor na tailnet."
+  abrir "https://login.tailscale.com/admin/dns"
   abrir "https://login.tailscale.com/admin/acls"
   confirmar "   Salvou a regra?"
   concluir 2
@@ -63,9 +75,20 @@ fi
 
 if [ "$etapa_feita" -lt 3 ]; then
   titulo 3 "trust credential OIDC do GitHub"
+  # O subject depende da configuração OIDC do repositório: com o "subject imutável",
+  # o GitHub inclui os ids numéricos da conta e do repositório.
+  prefixo=$(gh api "repos/$repo/actions/oidc/customization/sub" --jq '
+    if .use_default == false then "PERSONALIZADO"
+    elif (.use_immutable_subject == true and (.sub_claim_prefix // "") != "") then .sub_claim_prefix
+    else "" end' 2>/dev/null || true)
+  if [ "$prefixo" = "PERSONALIZADO" ]; then
+    echo "   erro: o repositório usa um modelo de subject OIDC personalizado; ajuste o subject à mão." >&2
+    exit 1
+  fi
+  [ -n "$prefixo" ] || prefixo="repo:$repo"
   echo "   Em Settings, crie uma trust credential (workload identity federation) para o GitHub Actions:"
   echo "     - issuer: https://token.actions.githubusercontent.com"
-  echo "     - subject: repo:$repo:ref:refs/heads/main"
+  echo "     - subject: $prefixo:ref:refs/heads/main"
   echo "     - escopo: auth_keys (escrita), tags: $tag"
   abrir "https://login.tailscale.com/admin/settings"
   confirmar "   Criou a credencial e está vendo o client ID e o audience?"
