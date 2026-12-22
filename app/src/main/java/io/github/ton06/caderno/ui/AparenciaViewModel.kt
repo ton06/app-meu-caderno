@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.ton06.caderno.dados.CacheDeFundos
 import io.github.ton06.caderno.dados.PreferenciasDeAparencia
+import io.github.ton06.caderno.dados.lerAte
 import io.github.ton06.caderno.dominio.Alvo
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.dominio.Tema
@@ -169,7 +170,7 @@ class AparenciaViewModel(
     /** Lê no máximo 10 MB + 1 byte: acima do limite nada é enviado (A3). Como na web, a enviada vira o fundo da página. */
     fun enviar(nome: String, abrir: () -> InputStream?) = acao { api ->
         val bytes = withContext(io) {
-            abrir()?.use { lerAte(it, ClienteFundos.LIMITE_DA_IMAGEM + 1) } ?: throw ErroDoServidor.ImagemInvalida
+            abrir()?.use { it.lerAte(ClienteFundos.LIMITE_DA_IMAGEM + 1) } ?: throw ErroDoServidor.ImagemInvalida
         }
         if (bytes.size > ClienteFundos.LIMITE_DA_IMAGEM) throw ErroDoServidor.ImagemGrandeDemais
         val novo = withContext(io) { api.enviar(nome, bytes) }
@@ -184,18 +185,6 @@ class AparenciaViewModel(
         _estado.value.escolhidos.filterValues { it == fundo.id }.keys.forEach { remover(it) }
         val lista = withContext(io) { api.listar() }
         _estado.update { it.copy(fundos = lista, miniaturas = it.miniaturas - fundo.id, aviso = "${fundo.nome} excluído da galeria.") }
-    }
-
-    /** `readNBytes` só existe a partir do Android 13. */
-    private fun lerAte(entrada: InputStream, limite: Int): ByteArray {
-        val saida = java.io.ByteArrayOutputStream()
-        val bloco = ByteArray(64 * 1024)
-        while (saida.size() < limite) {
-            val lidos = entrada.read(bloco, 0, minOf(bloco.size, limite - saida.size()))
-            if (lidos < 0) break
-            saida.write(bloco, 0, lidos)
-        }
-        return saida.toByteArray()
     }
 
     private fun acao(bloco: suspend (ApiDeFundos) -> Unit) {
