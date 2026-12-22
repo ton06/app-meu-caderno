@@ -40,6 +40,10 @@ else
 fi
 # Teste com Memos real (spec 05): repassa o endereço e usa a rede do host.
 if [ -n "${MEMOS_URL:-}" ]; then opcoes+=(-e MEMOS_URL --network host); fi
+# Assinatura da publicação (spec 09): repassa só o nome, o valor fica no ambiente.
+for variavel in CADERNO_ASSINATURA_ARQUIVO CADERNO_ASSINATURA_SENHA CADERNO_ASSINATURA_ALIAS; do
+  if [ -n "${!variavel:-}" ]; then opcoes+=(-e "$variavel"); fi
+done
 [ -t 0 ] && [ -t 1 ] && opcoes+=(-it)
 
 exec "$motor" run "${opcoes[@]}" "$imagem" ./gradlew --no-daemon "$@"

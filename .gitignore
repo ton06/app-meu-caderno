@@ -22,3 +22,10 @@ apm_modules/
 build/
 /local.properties
 *.apk
+
+# Chave de assinatura (spec 09): só nos segredos do GitHub e na cópia do dono.
+/.assinatura/
+*.p12
+*.jks
+*.keystore
+!app/src/test/resources/tls/servidor.p12

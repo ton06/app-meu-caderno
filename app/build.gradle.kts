@@ -15,12 +15,29 @@ android {
         applicationId = "io.github.ton06.caderno"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        // Na publicação, vêm da tag (scripts/versao.sh); no build local, os padrões.
+        versionCode = providers.gradleProperty("caderno.codigo").orNull?.toInt() ?: 1
+        versionName = providers.gradleProperty("caderno.versao").orNull ?: "0.1.0"
+    }
+
+    // Assinatura da publicação (spec 09): só pelo ambiente, nunca no git.
+    // Sem as variáveis, o release local sai sem assinatura.
+    val chave = providers.environmentVariable("CADERNO_ASSINATURA_ARQUIVO").orNull?.takeIf { it.isNotBlank() }
+    signingConfigs {
+        if (chave != null) {
+            create("publicacao") {
+                storeFile = rootProject.file(chave)
+                storeType = "pkcs12"
+                storePassword = providers.environmentVariable("CADERNO_ASSINATURA_SENHA").get()
+                keyAlias = providers.environmentVariable("CADERNO_ASSINATURA_ALIAS").get()
+                keyPassword = storePassword // PKCS12: uma senha só
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("publicacao")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
