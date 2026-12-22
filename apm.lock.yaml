@@ -7,9 +7,9 @@ dependencies:
 - repo_url: ton06/apm-base
   name: apm-base
   host: github.com
-  resolved_commit: e1dd1d5088bac20b18ac2d347b4fda949fbe3520
-  resolved_ref: v0.1.2
-  version: 0.1.2
+  resolved_commit: 8129222ae71a9580a153a5582c3580b511e75135
+  resolved_ref: v0.1.3
+  version: 0.1.3
   package_type: apm_package
   deployed_files:
   - .agents/skills/analisar-consistencia
@@ -215,7 +215,7 @@ dependencies:
     .agents/skills/configurar-repositorio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/configurar-repositorio/SKILL.md: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
     .agents/skills/criar-assistente-manual/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .agents/skills/criar-assistente-manual/SKILL.md: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
+    .agents/skills/criar-assistente-manual/SKILL.md: sha256:554efe5dd5fd817829be5599a2b34bd20791cc1514eabf2dfa9c4099416590d7
     .agents/skills/definir-constituicao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/definir-constituicao/SKILL.md: sha256:d5e3ebd8919524025c67226a05e51e8c47a983b2fbf13455f460788e87e3c753
     .agents/skills/definir-constituicao/modelos/constituicao.md: sha256:27865d63aebf351cc70b2dea13df0fd240f6b2a14e1bef01818aaa44fd98d706
@@ -223,13 +223,13 @@ dependencies:
     .agents/skills/definir-funcionalidade/SKILL.md: sha256:f19aa18a589892d3d5389cc141311d9ff30fe5c34ad6786b7fea14dbaa81e86a
     .agents/skills/definir-funcionalidade/modelos/funcionalidade.md: sha256:becbdc5d44dae9f3b1a81b255f3402aea234b886a7839874ded2fa7fa83451b7
     .agents/skills/descrever-pr/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .agents/skills/descrever-pr/SKILL.md: sha256:f2e380b0748fb7474382823046eb85ceb9405827c35b3eaac269d3e013a613c7
+    .agents/skills/descrever-pr/SKILL.md: sha256:b63367687f67f42a665fb194388825c3cf6a8d3ed1e7de223487c1416a4ffbac
     .agents/skills/desenvolver-com-tdd/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/desenvolver-com-tdd/SKILL.md: sha256:bb8780ad84e7a4c3e06349a56dc9d185e105b158037e90a70fc01b97c43ece74
     .agents/skills/diagnosticar-bug/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/diagnosticar-bug/SKILL.md: sha256:274b9a3cfe62e6d2ac0f2e1bbb65c5be0a0a733301c6044cbeeadc7c7dd78046
     .agents/skills/dividir-em-specs/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .agents/skills/dividir-em-specs/SKILL.md: sha256:07563e908997e004abfedf8b30bfe5a227f0c94da1c70a581164c44165199f0d
+    .agents/skills/dividir-em-specs/SKILL.md: sha256:7b18ff983cb1add917702b267a6749054134cbdb99733c8b14a686b3f3ab06b3
     .agents/skills/escrever-para-agentes/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/escrever-para-agentes/SKILL.md: sha256:538fd25acb92b7713908bb7fd0c4bebfd940054a12b47bf1299ec17fed2b9046
     .agents/skills/escrever-spec/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
@@ -261,7 +261,7 @@ dependencies:
     .agents/skills/prototipar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/prototipar/SKILL.md: sha256:d7dcfaebd25b030e24a998d9e0c5a42d96f9e87a888b76440def84a409744c8a
     .agents/skills/revisar-implementacao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .agents/skills/revisar-implementacao/SKILL.md: sha256:44276041311491fdbac772773abd51498e35b307c5638f51b2419ed142fd3428
+    .agents/skills/revisar-implementacao/SKILL.md: sha256:ff821c23d5f19087de3d1174d0ecd5b655339dda32f0b99ba685c875b3201328
     .agents/skills/sabatinar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/sabatinar/SKILL.md: sha256:39de499f017a0314e7eb4120dacfec6f27b8bb8df460ab8c171099bf69eb45a9
     .agents/skills/triar-issues/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
@@ -269,7 +269,7 @@ dependencies:
     .agents/skills/verificar-requisitos/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/verificar-requisitos/SKILL.md: sha256:cc261e84dd39e0a5151517d3a2003356d2593166a6db3037db02c410470e1bad
     .claude/agents/analisar-consistencia.md: sha256:c61d03aa9bf28fbb4e965b7dc5910ba1a2a0f04cf77959df04ce007706b66843
-    .claude/agents/conduzir-funcionalidade.md: sha256:c5dc06ec952617e9d915a963ddc95d23adb4a61750de45d07ce6789aad40dbca
+    .claude/agents/conduzir-funcionalidade.md: sha256:bd51a9fa906e09156b6e9b18e65a9b2820f4edf3f1fa1e1b70d55cea0983908e
     .claude/agents/definir-constituicao.md: sha256:2a2beaf903cf4b103f466e6a4cb26b8d8b792d9dea8abcb893ab7470b23c35fd
     .claude/agents/definir-funcionalidade.md: sha256:8429658ea7947304adddd9361f152da6091e165fabd5a6b2ab362f60c49d7eb5
     .claude/agents/diagnosticar-bug.md: sha256:98e682a7426a18f1aac62bb3af5bdbfe15b1fb02cbfba7769878b454775c5a6f
@@ -278,7 +278,7 @@ dependencies:
     .claude/agents/implementar-spec.md: sha256:738aadc00e1feef2c3ebe949ed831bf3d271640c64faf88b4d1b32f38e1b37fb
     .claude/agents/melhorar-arquitetura.md: sha256:b6183ab4930abbba75418fd63656c65567d56ae91f708b5c73d063337a484169
     .claude/agents/planejar-spec.md: sha256:32bc577ca1972f005f63fd4a89fccc56f1403fcd1be4ee8c743954467934abdd
-    .claude/agents/revisar-implementacao.md: sha256:60f8095a44eed56f679de27303ad4726dead324b297136652c9f6d71482ad643
+    .claude/agents/revisar-implementacao.md: sha256:25c24d3f0a152b40d161433b1a233ee46a85070720a2ca1c3ff11b0a145c83c7
     .claude/agents/triar-issues.md: sha256:f08b16fe1be9c1260ce3559df751c2155a394f8a94ddcf1284669b6218a5bc22
     .claude/agents/verificar-requisitos.md: sha256:7d10036ca30e2bc64486e0f2bdb93a37f86d444de8f2045b2442d68ce31b6f14
     .claude/commands/notas-de-release.md: sha256:1b70474ab2fdc5d3be228d766459467c4f2b3625f0702bb68450191b6918108b
@@ -287,7 +287,7 @@ dependencies:
     .claude/skills/configurar-repositorio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/configurar-repositorio/SKILL.md: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
     .claude/skills/criar-assistente-manual/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .claude/skills/criar-assistente-manual/SKILL.md: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
+    .claude/skills/criar-assistente-manual/SKILL.md: sha256:554efe5dd5fd817829be5599a2b34bd20791cc1514eabf2dfa9c4099416590d7
     .claude/skills/definir-constituicao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/definir-constituicao/SKILL.md: sha256:d5e3ebd8919524025c67226a05e51e8c47a983b2fbf13455f460788e87e3c753
     .claude/skills/definir-constituicao/modelos/constituicao.md: sha256:27865d63aebf351cc70b2dea13df0fd240f6b2a14e1bef01818aaa44fd98d706
@@ -295,13 +295,13 @@ dependencies:
     .claude/skills/definir-funcionalidade/SKILL.md: sha256:f19aa18a589892d3d5389cc141311d9ff30fe5c34ad6786b7fea14dbaa81e86a
     .claude/skills/definir-funcionalidade/modelos/funcionalidade.md: sha256:becbdc5d44dae9f3b1a81b255f3402aea234b886a7839874ded2fa7fa83451b7
     .claude/skills/descrever-pr/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .claude/skills/descrever-pr/SKILL.md: sha256:f2e380b0748fb7474382823046eb85ceb9405827c35b3eaac269d3e013a613c7
+    .claude/skills/descrever-pr/SKILL.md: sha256:b63367687f67f42a665fb194388825c3cf6a8d3ed1e7de223487c1416a4ffbac
     .claude/skills/desenvolver-com-tdd/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/desenvolver-com-tdd/SKILL.md: sha256:bb8780ad84e7a4c3e06349a56dc9d185e105b158037e90a70fc01b97c43ece74
     .claude/skills/diagnosticar-bug/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/diagnosticar-bug/SKILL.md: sha256:274b9a3cfe62e6d2ac0f2e1bbb65c5be0a0a733301c6044cbeeadc7c7dd78046
     .claude/skills/dividir-em-specs/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .claude/skills/dividir-em-specs/SKILL.md: sha256:07563e908997e004abfedf8b30bfe5a227f0c94da1c70a581164c44165199f0d
+    .claude/skills/dividir-em-specs/SKILL.md: sha256:7b18ff983cb1add917702b267a6749054134cbdb99733c8b14a686b3f3ab06b3
     .claude/skills/escrever-para-agentes/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/escrever-para-agentes/SKILL.md: sha256:538fd25acb92b7713908bb7fd0c4bebfd940054a12b47bf1299ec17fed2b9046
     .claude/skills/escrever-spec/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
@@ -333,7 +333,7 @@ dependencies:
     .claude/skills/prototipar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/prototipar/SKILL.md: sha256:d7dcfaebd25b030e24a998d9e0c5a42d96f9e87a888b76440def84a409744c8a
     .claude/skills/revisar-implementacao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .claude/skills/revisar-implementacao/SKILL.md: sha256:44276041311491fdbac772773abd51498e35b307c5638f51b2419ed142fd3428
+    .claude/skills/revisar-implementacao/SKILL.md: sha256:ff821c23d5f19087de3d1174d0ecd5b655339dda32f0b99ba685c875b3201328
     .claude/skills/sabatinar/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/sabatinar/SKILL.md: sha256:39de499f017a0314e7eb4120dacfec6f27b8bb8df460ab8c171099bf69eb45a9
     .claude/skills/triar-issues/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
@@ -341,7 +341,7 @@ dependencies:
     .claude/skills/verificar-requisitos/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/verificar-requisitos/SKILL.md: sha256:cc261e84dd39e0a5151517d3a2003356d2593166a6db3037db02c410470e1bad
     .github/agents/analisar-consistencia.agent.md: sha256:38aecbef9c984bef327486ace102d331a10810e26ff03c15dc6116a11a83482a
-    .github/agents/conduzir-funcionalidade.agent.md: sha256:ea8c01060c67025093f6e14403df058e2232a27c3d18ba2b338cdefe1c02fe56
+    .github/agents/conduzir-funcionalidade.agent.md: sha256:9f43c7dbc502daa56f5b19881f3f07c3ddb4bae9598df2ea49e430602e569f82
     .github/agents/definir-constituicao.agent.md: sha256:dbaaa342ea237ddb6370ccd9f5cf7e41591c505a430d2f3396badd12eef83884
     .github/agents/definir-funcionalidade.agent.md: sha256:fb490c6c64df9f86d9d905cd4c71ccef5c0f9ff7c69449918f6fdb9577390ec3
     .github/agents/diagnosticar-bug.agent.md: sha256:f7428e9f72a441f24c36048882f8ceead1086a70f2c11cc0c8b671de205b9b58
@@ -350,14 +350,14 @@ dependencies:
     .github/agents/implementar-spec.agent.md: sha256:50473171627dcad2014e2adbf1c6b29f512156469786df52efdf4079dc1fcdda
     .github/agents/melhorar-arquitetura.agent.md: sha256:c9069fe871ae3aec2b1ce9e1a8d9bed8e09096cf2edb529072f474b4f626ce52
     .github/agents/planejar-spec.agent.md: sha256:0f2d7bb992669ffd6e0e87f824609ee8b62001dfc281efd644d772143c8e517d
-    .github/agents/revisar-implementacao.agent.md: sha256:215d623c334aeb0870360ca645717906de75a858ca3735be91b4ffcbdb218ff1
+    .github/agents/revisar-implementacao.agent.md: sha256:74770e303c90e9143eb4521fbb7e45f76e7e7bf181c380a8cdd9e0f3fb0d05a2
     .github/agents/triar-issues.agent.md: sha256:57e3a8f4fef29e0972c58e2da1033ba2aca684355980fd9e668e10dcf710082a
     .github/agents/verificar-requisitos.agent.md: sha256:1a087054ef988c3e76ec9880a7ac8701f6e5ff5f120ffe0418eb654e33d2d5e8
     .github/instructions/mudanca-minima.instructions.md: sha256:6178d5d09e19a7945f3c2f8b5810f3856e020f786b724703fc3ad505008f0da9
     .github/instructions/padroes-de-codigo.instructions.md: sha256:3040f095155c46d8137bc14076130bd0ad775b2f1da7be04d46a8c880a43c79c
     .github/instructions/respostas-enxutas.instructions.md: sha256:531c1553bcf56f8b55473b0656c900ae1840a710bcd27610c610d13d1f937414
     .github/prompts/notas-de-release.prompt.md: sha256:f4d9ae94d1f8d3dea8294eb01711aa15083a7be5ea18c69ab5509c371719a57f
-  content_hash: sha256:896dcabbc04b4559642fd86fd44801a1424dfc0759025e0d3f2c566671731cc4
+  content_hash: sha256:899dad89c15b4174217bf0e926496e9b5254f1985c2f1ce0b8f40e1f790794b2
   declared_license: MIT
   carried_licenses:
   - path: .apm/skills/analisar-consistencia/LICENSE
@@ -453,7 +453,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:c5dc06ec952617e9d915a963ddc95d23adb4a61750de45d07ce6789aad40dbca
+  content_hash: sha256:bd51a9fa906e09156b6e9b18e65a9b2820f4edf3f1fa1e1b70d55cea0983908e
 - kind: project-relative
   target: claude
   value: .claude/agents/definir-constituicao.md
@@ -534,7 +534,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:60f8095a44eed56f679de27303ad4726dead324b297136652c9f6d71482ad643
+  content_hash: sha256:25c24d3f0a152b40d161433b1a233ee46a85070720a2ca1c3ff11b0a145c83c7
 - kind: project-relative
   target: claude
   value: .claude/agents/triar-issues.md
@@ -642,7 +642,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
+  content_hash: sha256:554efe5dd5fd817829be5599a2b34bd20791cc1514eabf2dfa9c4099416590d7
 - kind: project-relative
   target: claude
   value: .claude/skills/definir-constituicao
@@ -741,7 +741,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:f2e380b0748fb7474382823046eb85ceb9405827c35b3eaac269d3e013a613c7
+  content_hash: sha256:b63367687f67f42a665fb194388825c3cf6a8d3ed1e7de223487c1416a4ffbac
 - kind: project-relative
   target: claude
   value: .claude/skills/desenvolver-com-tdd
@@ -822,7 +822,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:07563e908997e004abfedf8b30bfe5a227f0c94da1c70a581164c44165199f0d
+  content_hash: sha256:7b18ff983cb1add917702b267a6749054134cbdb99733c8b14a686b3f3ab06b3
 - kind: project-relative
   target: claude
   value: .claude/skills/escrever-para-agentes
@@ -1227,7 +1227,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:44276041311491fdbac772773abd51498e35b307c5638f51b2419ed142fd3428
+  content_hash: sha256:ff821c23d5f19087de3d1174d0ecd5b655339dda32f0b99ba685c875b3201328
 - kind: project-relative
   target: claude
   value: .claude/skills/sabatinar
@@ -1389,7 +1389,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
+  content_hash: sha256:554efe5dd5fd817829be5599a2b34bd20791cc1514eabf2dfa9c4099416590d7
 - kind: project-relative
   target: copilot
   value: .agents/skills/definir-constituicao
@@ -1488,7 +1488,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:f2e380b0748fb7474382823046eb85ceb9405827c35b3eaac269d3e013a613c7
+  content_hash: sha256:b63367687f67f42a665fb194388825c3cf6a8d3ed1e7de223487c1416a4ffbac
 - kind: project-relative
   target: copilot
   value: .agents/skills/desenvolver-com-tdd
@@ -1569,7 +1569,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:07563e908997e004abfedf8b30bfe5a227f0c94da1c70a581164c44165199f0d
+  content_hash: sha256:7b18ff983cb1add917702b267a6749054134cbdb99733c8b14a686b3f3ab06b3
 - kind: project-relative
   target: copilot
   value: .agents/skills/escrever-para-agentes
@@ -1974,7 +1974,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:44276041311491fdbac772773abd51498e35b307c5638f51b2419ed142fd3428
+  content_hash: sha256:ff821c23d5f19087de3d1174d0ecd5b655339dda32f0b99ba685c875b3201328
 - kind: project-relative
   target: copilot
   value: .agents/skills/sabatinar
@@ -2073,7 +2073,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:ea8c01060c67025093f6e14403df058e2232a27c3d18ba2b338cdefe1c02fe56
+  content_hash: sha256:9f43c7dbc502daa56f5b19881f3f07c3ddb4bae9598df2ea49e430602e569f82
 - kind: project-relative
   target: copilot
   value: .github/agents/definir-constituicao.agent.md
@@ -2154,7 +2154,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:215d623c334aeb0870360ca645717906de75a858ca3735be91b4ffcbdb218ff1
+  content_hash: sha256:74770e303c90e9143eb4521fbb7e45f76e7e7bf181c380a8cdd9e0f3fb0d05a2
 - kind: project-relative
   target: copilot
   value: .github/agents/triar-issues.agent.md
