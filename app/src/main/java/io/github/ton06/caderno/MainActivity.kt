@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ton06.caderno.dominio.Alvo
 import io.github.ton06.caderno.ui.AparenciaViewModel
+import io.github.ton06.caderno.ui.FotoViewModel
 import io.github.ton06.caderno.ui.NotasViewModel
 import io.github.ton06.caderno.ui.lembrarImagem
 import io.github.ton06.caderno.ui.ServidorViewModel
@@ -48,6 +49,9 @@ class MainActivity : ComponentActivity() {
             initializer { AparenciaViewModel(app.aparencia, app.fundos, app.configuracao.espacoAtivo, app::galeria) }
         }
     }
+    private val foto: FotoViewModel by viewModels {
+        viewModelFactory { initializer { FotoViewModel(app.foto) } }
+    }
     private val app get() = application as CadernoApp
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,6 +79,7 @@ class MainActivity : ComponentActivity() {
                     aoAtualizar = { lifecycleScope.launch { app.sincronizacao.executar(avisarErro = true) } },
                     presenca = app.presenca,
                     aparencia = aparencia,
+                    foto = foto,
                 )
             }
         }

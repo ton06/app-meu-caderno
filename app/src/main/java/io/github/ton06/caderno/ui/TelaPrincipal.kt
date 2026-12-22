@@ -42,6 +42,11 @@ import io.github.ton06.caderno.sinc.Sincronizacao
 import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 
 enum class Tela { NOTAS, SERVIDOR, APARENCIA }
 
@@ -58,9 +63,11 @@ fun TelaPrincipal(
     calendario: EstadoDoCalendario = remember { EstadoDoCalendario(relogio) },
     presenca: Armazem? = null,
     aparencia: AparenciaViewModel? = null,
+    foto: FotoViewModel? = null,
 ) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(vm) { mostrarMensagens(vm, snackbar) }
+    LaunchedEffect(foto) { foto?.mensagens?.collect { snackbar.showSnackbar(it) } }
     LaunchedEffect(aparencia) { aparencia?.mensagens?.collect { snackbar.showSnackbar(it) } }
     val fundo = LocalVisual.current.fundoPagina
     val escuro = LocalVisual.current.escuro
@@ -129,7 +136,7 @@ fun TelaPrincipal(
                             modifier = Modifier.padding(end = 8.dp),
                         )
                     }
-                    if (servidor != null && tela == Tela.NOTAS) BotaoDaConta(servidor) { tela = Tela.SERVIDOR }
+                    if (servidor != null && tela == Tela.NOTAS) BotaoDaConta(servidor, foto) { tela = Tela.SERVIDOR }
                 },
             )
         },
@@ -162,7 +169,7 @@ fun TelaPrincipal(
             tela == Tela.NOTAS && aba == Aba.PERFIL && presenca != null -> {
                 val lista by (servidor?.servidores ?: remember { MutableStateFlow(emptyList()) }).collectAsStateWithLifecycle()
                 val nome = lista.firstOrNull { it.espaco == espaco }?.usuario ?: "Só no aparelho"
-                TelaPerfil(vm, nome, presenca, relogio, padding, aoAbrirAparencia = aparencia?.let { { tela = Tela.APARENCIA } })
+                TelaPerfil(vm, nome, presenca, relogio, padding, foto, aoAbrirAparencia = aparencia?.let { { tela = Tela.APARENCIA } })
             }
             tela == Tela.NOTAS && aba == Aba.CALENDARIO -> TelaCalendario(vm, calendario, padding) { nota ->
                 vm.abrirEditor(nota)
@@ -185,19 +192,24 @@ fun TelaPrincipal(
     }
 }
 
-/** Inicial da conta ativa, ou "Aparelho" quando não há servidor. */
+/** Foto do perfil ou inicial da conta ativa; "Aparelho" quando não há servidor. */
 @Composable
-private fun BotaoDaConta(servidor: ServidorViewModel, aoAbrir: () -> Unit) {
+private fun BotaoDaConta(servidor: ServidorViewModel, foto: FotoViewModel?, aoAbrir: () -> Unit) {
     val ativo by servidor.espacoAtivo.collectAsStateWithLifecycle()
     val lista by servidor.servidores.collectAsStateWithLifecycle()
     val conta = lista.firstOrNull { it.espaco == ativo }
+    val bytes by (foto?.foto ?: remember { MutableStateFlow(null) }).collectAsStateWithLifecycle()
+    val imagem = lembrarImagem(bytes, 128)
     FilledTonalButton(
         onClick = aoAbrir,
         modifier = Modifier.semantics { contentDescription = "Servidor e conta" },
     ) {
-        Text(
-            if (ativo == ESPACO_APARELHO || conta == null) "Aparelho"
-            else conta.usuario.firstOrNull()?.uppercase() ?: "?",
-        )
+        if (ativo == ESPACO_APARELHO || conta == null) {
+            Text("Aparelho")
+        } else if (imagem != null) {
+            Image(imagem, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(28.dp).clip(CircleShape))
+        } else {
+            Text(conta.usuario.firstOrNull()?.uppercase() ?: "?")
+        }
     }
 }

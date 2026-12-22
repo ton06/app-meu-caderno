@@ -39,6 +39,21 @@ import io.github.ton06.caderno.dominio.Metrica
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import kotlinx.coroutines.flow.MutableStateFlow
 
 private val numero = NumberFormat.getIntegerInstance(Datas.PT_BR)
 private fun n(v: Int) = numero.format(v)
@@ -60,6 +75,7 @@ fun TelaPerfil(
     armazem: Armazem,
     relogio: () -> Long,
     contentPadding: PaddingValues,
+    foto: FotoViewModel? = null,
     aoAbrirAparencia: (() -> Unit)? = null,
     zona: ZoneId = ZoneId.systemDefault(),
 ) {
@@ -100,11 +116,7 @@ fun TelaPerfil(
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(56.dp)) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(nome.firstOrNull()?.uppercase() ?: "C", style = MaterialTheme.typography.titleLarge)
-                    }
-                }
+                FotoDoPerfil(nome, foto)
                 Column(Modifier.weight(1f)) {
                     Text(nome, style = MaterialTheme.typography.titleMedium)
                     Text("Nível ${nivel.numero} · ${nivel.titulo}", style = MaterialTheme.typography.bodyMedium)
@@ -145,6 +157,52 @@ fun TelaPerfil(
         item { Titulo("Desbloqueadas", "${resumo.desbloqueadas.size} de ${resumo.total}") }
         if (resumo.desbloqueadas.isEmpty()) item { Text("Escreva sua primeira nota para ganhar a primeira estrela.") }
         items(resumo.desbloqueadas, key = { "d-" + it.conquista.id }) { CartaoConquista(it, nova = it.conquista.id in novas) }
+    }
+}
+
+/** A foto, ou a inicial do nome. Tocar escolhe uma foto; com foto, abre o menu. */
+@Composable
+private fun FotoDoPerfil(nome: String, vm: FotoViewModel?) {
+    val bytes by (vm?.foto ?: remember { MutableStateFlow(null) }).collectAsStateWithLifecycle()
+    val imagem = lembrarImagem(bytes, 256)
+    val conteudo = LocalContext.current.contentResolver
+    var menu by remember { mutableStateOf(false) }
+    val galeria = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) vm?.escolher { conteudo.openInputStream(uri) }
+    }
+    fun escolher() = galeria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    val descricao = if (bytes == null) "Escolher foto de perfil" else "Foto de perfil: trocar ou remover"
+    Box {
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            modifier = Modifier.size(56.dp).clip(CircleShape).then(
+                if (vm == null) Modifier else Modifier
+                    .clickable(role = Role.Button) { if (bytes == null) escolher() else menu = true }
+                    .semantics { contentDescription = descricao },
+            ),
+        ) {
+            if (imagem != null) {
+                Image(imagem, contentDescription = null, contentScale = ContentScale.Crop)
+            } else if (bytes == null) {
+                Box(contentAlignment = Alignment.Center) {
+                    Text(nome.firstOrNull()?.uppercase() ?: "C", style = MaterialTheme.typography.titleLarge)
+                }
+            }
+        }
+        if (vm != null && bytes == null) {
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp).align(Alignment.BottomEnd).clearAndSetSemantics {},
+            ) {
+                Box(contentAlignment = Alignment.Center) { Text("+", style = MaterialTheme.typography.labelMedium) }
+            }
+        }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(text = { Text("Trocar foto") }, onClick = { menu = false; escolher() })
+            DropdownMenuItem(text = { Text("Remover foto") }, onClick = { menu = false; vm?.remover() })
+        }
     }
 }
 
