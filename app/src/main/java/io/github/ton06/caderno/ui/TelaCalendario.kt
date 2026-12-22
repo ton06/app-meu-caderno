@@ -51,7 +51,8 @@ fun TelaCalendario(
     contentPadding: PaddingValues,
     aoEditar: (Nota) -> Unit,
 ) {
-    val notas by vm.todas.collectAsStateWithLifecycle()
+    val carregadas by vm.todas.collectAsStateWithLifecycle()
+    val notas = carregadas.orEmpty()
     val estado by vm.estado.collectAsStateWithLifecycle()
     val mes by cal.mes.collectAsStateWithLifecycle()
     val dia by cal.dia.collectAsStateWithLifecycle()
