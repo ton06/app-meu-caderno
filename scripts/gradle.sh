@@ -30,7 +30,10 @@ if [ "$motor" = "podman" ]; then
   # :z aplica o rótulo SELinux compartilhado (Fedora/Bazzite em modo Enforcing).
   opcoes+=(-v "$raiz:/workspace:z" --userns=keep-id -v app-meu-caderno-gradle:/gradle:U)
 else
-  opcoes+=(-v "$raiz:/workspace" -u "$(id -u):$(id -g)" -v "${GRADLE_CACHE:-$HOME/.gradle-container}:/gradle")
+  # Criar antes: se o Docker criar a pasta do volume, ela fica com dono root.
+  cache=${GRADLE_CACHE:-$HOME/.gradle-container}
+  mkdir -p "$cache"
+  opcoes+=(-v "$raiz:/workspace" -u "$(id -u):$(id -g)" -v "$cache:/gradle")
 fi
 [ -t 0 ] && [ -t 1 ] && opcoes+=(-it)
 
