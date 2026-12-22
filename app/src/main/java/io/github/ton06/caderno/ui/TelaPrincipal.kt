@@ -1,8 +1,12 @@
 package io.github.ton06.caderno.ui
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -11,46 +15,98 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.foundation.focusable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ton06.caderno.dominio.Datas
+import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+
+enum class Tela { NOTAS, SERVIDOR }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TelaPrincipal(vm: NotasViewModel, relogio: () -> Long = System::currentTimeMillis) {
+fun TelaPrincipal(
+    vm: NotasViewModel,
+    servidor: ServidorViewModel? = null,
+    relogio: () -> Long = System::currentTimeMillis,
+) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(vm) { mostrarMensagens(vm, snackbar) }
+    var tela by rememberSaveable { mutableStateOf(Tela.NOTAS) }
     val agora = relogio()
     val raiz = remember { FocusRequester() }
     val focoDaBusca = remember { FocusRequester() }
     val editor by vm.editor.collectAsStateWithLifecycle()
     // Sem nada focado o Android não entrega teclas ao Compose; a raiz recebe o foco.
-    LaunchedEffect(editor.aberto) { if (!editor.aberto) runCatching { raiz.requestFocus() } }
+    LaunchedEffect(editor.aberto, tela) { if (!editor.aberto) runCatching { raiz.requestFocus() } }
+    BackHandler(enabled = tela != Tela.NOTAS) {
+        servidor?.recomecar()
+        tela = Tela.NOTAS
+    }
     Scaffold(
         modifier = Modifier
             .focusRequester(raiz)
             .focusable()
-            .onPreviewKeyEvent { atalhoGlobal(it) { vm.abrirEditor() } }
-            .onKeyEvent { atalhoDaBusca(it) { focoDaBusca.requestFocus() } }
+            .onPreviewKeyEvent { tela == Tela.NOTAS && atalhoGlobal(it) { vm.abrirEditor() } }
+            .onKeyEvent { tela == Tela.NOTAS && atalhoDaBusca(it) { focoDaBusca.requestFocus() } }
             .testTag("raiz"),
         topBar = {
-            TopAppBar(title = {
-                Column {
-                    Text(Datas.hojePorExtenso(agora), style = MaterialTheme.typography.labelSmall)
-                    Text("Caderno")
-                }
-            })
+            TopAppBar(
+                navigationIcon = {
+                    if (tela != Tela.NOTAS) {
+                        IconButton(onClick = { servidor?.recomecar(); tela = Tela.NOTAS }) {
+                            Text("←", modifier = Modifier.semantics { contentDescription = "Voltar" })
+                        }
+                    }
+                },
+                title = {
+                    if (tela == Tela.SERVIDOR) {
+                        Text("Servidor")
+                    } else {
+                        Column {
+                            Text(Datas.hojePorExtenso(agora), style = MaterialTheme.typography.labelSmall)
+                            Text("Caderno")
+                        }
+                    }
+                },
+                actions = {
+                    if (servidor != null && tela == Tela.NOTAS) BotaoDaConta(servidor) { tela = Tela.SERVIDOR }
+                },
+            )
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        TelaNotas(vm, agora, Modifier.imePadding(), padding, focoDaBusca)
+        when (tela) {
+            Tela.NOTAS -> TelaNotas(vm, agora, Modifier.imePadding(), padding, focoDaBusca)
+            Tela.SERVIDOR -> servidor?.let { TelaServidor(it, padding) }
+        }
+    }
+}
+
+/** Inicial da conta ativa, ou "Aparelho" quando não há servidor. */
+@Composable
+private fun BotaoDaConta(servidor: ServidorViewModel, aoAbrir: () -> Unit) {
+    val ativo by servidor.espacoAtivo.collectAsStateWithLifecycle()
+    val lista by servidor.servidores.collectAsStateWithLifecycle()
+    val conta = lista.firstOrNull { it.espaco == ativo }
+    FilledTonalButton(
+        onClick = aoAbrir,
+        modifier = Modifier.semantics { contentDescription = "Servidor e conta" },
+    ) {
+        Text(
+            if (ativo == ESPACO_APARELHO || conta == null) "Aparelho"
+            else conta.usuario.firstOrNull()?.uppercase() ?: "?",
+        )
     }
 }
