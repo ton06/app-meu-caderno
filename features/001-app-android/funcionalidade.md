@@ -67,7 +67,7 @@ Hoje o Caderno existe só como página web (`home-lab/memos-web/`, servida pelo 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
 | 01-base-do-projeto (H7) | app | concluída | | [PR #1](https://github.com/ton06/app-meu-caderno/pull/1) |
-| 02-notas-no-aparelho (H1, H2, H6) | app | pendente | 01 | |
+| 02-notas-no-aparelho (H1, H2, H6) | app | concluída | 01 | [PR #2](https://github.com/ton06/app-meu-caderno/pull/2) |
 | 03-barra-de-formatacao (H4) | app | pendente | 02 | |
 | 04-servidor-e-entrada (H3, H5) | app | pendente | 02 | |
 | 05-sincronizacao (H1, H3) | app | pendente | 04 | |
