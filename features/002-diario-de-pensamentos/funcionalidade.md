@@ -1,7 +1,7 @@
 # Funcionalidade 002: Meu diário de pensamentos
 
 - Repositório canônico: app
-- Status: em andamento
+- Status: concluída
 - Criada em: 2026-12-22
 
 Decisões de origem: [sabatina](sabatina.md). Constituição: [docs/constituicao.md](../../docs/constituicao.md).
@@ -72,10 +72,10 @@ O cartão do topo e os filtros vieram da [funcionalidade 001](../001-app-android
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-notas-do-dia (H1, H2, H3) | app | pronta | | |
-| 02-temas (H4) | app | pronta | | |
-| 03-foto-de-perfil (H5) | app | pronta | | |
-| 04-nome-e-logo (H6) | app | pronta | 01 | |
+| 01-notas-do-dia (H1, H2, H3) | app | pronta | | [PR #15](https://github.com/ton06/app-meu-caderno/pull/15) |
+| 02-temas (H4) | app | pronta | | [PR #16](https://github.com/ton06/app-meu-caderno/pull/16) |
+| 03-foto-de-perfil (H5) | app | pronta | | [PR #17](https://github.com/ton06/app-meu-caderno/pull/17) |
+| 04-nome-e-logo (H6) | app | pronta | 01 | [PR #18](https://github.com/ton06/app-meu-caderno/pull/18) |
 
 O que cada spec entrega:
 
