@@ -130,18 +130,21 @@ private fun ListaDeNotas(
         }
     }
 
-    paraExcluir?.let { nota ->
-        AlertDialog(
-            onDismissRequest = { paraExcluir = null },
-            text = { Text("Excluir esta nota? Esta ação não pode ser desfeita.") },
-            confirmButton = {
-                TextButton(onClick = { vm.excluir(nota); paraExcluir = null }) {
-                    Text("Excluir", color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = { TextButton(onClick = { paraExcluir = null }) { Text("Cancelar") } },
-        )
-    }
+    paraExcluir?.let { nota -> ConfirmarExclusao({ vm.excluir(nota) }) { paraExcluir = null } }
+}
+
+@Composable
+fun ConfirmarExclusao(aoExcluir: () -> Unit, aoFechar: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = aoFechar,
+        text = { Text("Excluir esta nota? Esta ação não pode ser desfeita.") },
+        confirmButton = {
+            TextButton(onClick = { aoExcluir(); aoFechar() }) {
+                Text("Excluir", color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = { TextButton(onClick = aoFechar) { Text("Cancelar") } },
+    )
 }
 
 @Composable

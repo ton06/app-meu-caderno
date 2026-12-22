@@ -55,6 +55,10 @@ class NotasViewModel(
     ) { notas, f, b -> EstadoNotas(Lista.filtrar(notas, f, b), f, b, carregado = true) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EstadoNotas())
 
+    /** Todas as notas visíveis do espaço, para o calendário e o perfil. */
+    val todas: StateFlow<List<Nota>> = espacoAtivo.flatMapLatest { repo.notas(it) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     val pendentes: StateFlow<Int> = espacoAtivo.flatMapLatest { repo.pendentes(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
