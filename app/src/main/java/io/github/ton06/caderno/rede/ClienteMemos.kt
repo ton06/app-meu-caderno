@@ -20,6 +20,22 @@ import javax.net.ssl.SSLException
  * testes rodam, recusa `PATCH`, e o Memos não aceita outro jeito de editar.
  */
 class AbrirConexao(internal val http: OkHttpClient) {
+    /** Executa o pedido; falhas de rede e de certificado viram erros com mensagem fixa. */
+    internal fun executar(pedido: Request): Pair<Int, ByteArray> = try {
+        http.newCall(pedido).execute().use { it.code to it.body.bytes() }
+    } catch (e: SSLException) {
+        throw if (e.isCertificado()) ErroDoServidor.CertificadoNaoConfiavel else ErroDoServidor.Inacessivel
+    } catch (_: IOException) {
+        throw ErroDoServidor.Inacessivel
+    } catch (_: IllegalArgumentException) {
+        throw ErroDoServidor.Inacessivel // endereço que o OkHttp não aceita
+    }
+
+    private fun SSLException.isCertificado(): Boolean =
+        generateSequence<Throwable>(this) { it.cause }.any { it is CertificateException } ||
+            this is javax.net.ssl.SSLPeerUnverifiedException ||
+            this is javax.net.ssl.SSLHandshakeException
+
     companion object {
         /** Com `tls`, só esse servidor confia na CA importada. */
         fun https(tls: Confianca.Tls?): AbrirConexao {
@@ -150,15 +166,8 @@ class ClienteMemos(
             .header("Accept", "application/json")
             .apply { token?.let { header("Authorization", "Bearer $it") } }
             .build()
-        val (status, texto) = try {
-            conexao.http.newCall(pedido).execute().use { it.code to it.body.string() }
-        } catch (e: SSLException) {
-            throw if (e.isCertificado()) ErroDoServidor.CertificadoNaoConfiavel else ErroDoServidor.Inacessivel
-        } catch (_: IOException) {
-            throw ErroDoServidor.Inacessivel
-        } catch (_: IllegalArgumentException) {
-            throw ErroDoServidor.Inacessivel // endereço que o OkHttp não aceita
-        }
+        val (status, bytes) = conexao.executar(pedido)
+        val texto = bytes.decodeToString()
         when (status) {
             in 200..299 -> return Resposta(status, texto)
             401 -> throw ErroDoServidor.TokenInvalido
@@ -168,11 +177,6 @@ class ClienteMemos(
             else -> throw ErroDoServidor.Http(status)
         }
     }
-
-    private fun SSLException.isCertificado(): Boolean =
-        generateSequence<Throwable>(this) { it.cause }.any { it is CertificateException } ||
-            this is javax.net.ssl.SSLPeerUnverifiedException ||
-            this is javax.net.ssl.SSLHandshakeException
 
     internal fun json(resposta: Resposta): JSONObject = try {
         JSONObject(resposta.corpo)

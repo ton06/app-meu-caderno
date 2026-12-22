@@ -10,13 +10,25 @@ import javax.net.ssl.KeyManagerFactory
 import javax.net.ssl.SSLContext
 
 /** Pedido recebido pelo servidor falso, para os testes conferirem. */
-data class Pedido(val metodo: String, val caminho: String, val autorizacao: String?, val corpo: String)
+data class Pedido(
+    val metodo: String,
+    val caminho: String,
+    val autorizacao: String?,
+    val corpo: String,
+    val bytes: ByteArray = ByteArray(0),
+    val cabecalhos: Map<String, String> = emptyMap(),
+)
 
 /**
  * Servidor HTTP(S) local do JDK que responde como o Memos nos casos de teste.
  * `responder` recebe o pedido e devolve status e corpo.
  */
-class ServidorFalso(https: Boolean = false, private val responder: (Pedido) -> Pair<Int, String>) : AutoCloseable {
+class ServidorFalso(
+    https: Boolean = false,
+    /** Resposta binária (uma imagem), quando não for `null`. */
+    private val binario: (Pedido) -> ByteArray? = { null },
+    private val responder: (Pedido) -> Pair<Int, String>,
+) : AutoCloseable {
     val pedidos = mutableListOf<Pedido>()
     private val servidor: HttpServer = if (https) {
         HttpsServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply { httpsConfigurator = HttpsConfigurator(contextoDeTeste()) }
@@ -32,16 +44,20 @@ class ServidorFalso(https: Boolean = false, private val responder: (Pedido) -> P
     val url: String get() = (if (servidor is HttpsServer) "https" else "http") + "://127.0.0.1:${servidor.address.port}"
 
     private fun atender(troca: HttpExchange) {
+        val recebido = troca.requestBody.readBytes()
         val pedido = Pedido(
             troca.requestMethod,
             troca.requestURI.rawPath + (troca.requestURI.rawQuery?.let { "?$it" } ?: ""),
             troca.requestHeaders.getFirst("Authorization"),
-            troca.requestBody.readBytes().decodeToString(),
+            recebido.decodeToString(),
+            recebido,
+            troca.requestHeaders.mapValues { it.value.first() },
         )
         synchronized(pedidos) { pedidos += pedido }
-        val (status, corpo) = responder(pedido)
-        val bytes = corpo.toByteArray()
-        troca.responseHeaders.add("Content-Type", "application/json")
+        val imagem = binario(pedido)
+        val (status, corpo) = if (imagem != null) 200 to "" else responder(pedido)
+        val bytes = imagem ?: corpo.toByteArray()
+        troca.responseHeaders.add("Content-Type", if (imagem != null) "image/png" else "application/json")
         troca.sendResponseHeaders(status, if (bytes.isEmpty()) -1 else bytes.size.toLong())
         if (bytes.isNotEmpty()) troca.responseBody.use { it.write(bytes) }
         troca.close()

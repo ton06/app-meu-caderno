@@ -18,6 +18,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -59,6 +60,7 @@ fun TelaPerfil(
     armazem: Armazem,
     relogio: () -> Long,
     contentPadding: PaddingValues,
+    aoAbrirAparencia: (() -> Unit)? = null,
     zona: ZoneId = ZoneId.systemDefault(),
 ) {
     val carregadas by vm.todas.collectAsStateWithLifecycle()
@@ -103,10 +105,11 @@ fun TelaPerfil(
                         Text(nome.firstOrNull()?.uppercase() ?: "C", style = MaterialTheme.typography.titleLarge)
                     }
                 }
-                Column {
+                Column(Modifier.weight(1f)) {
                     Text(nome, style = MaterialTheme.typography.titleMedium)
                     Text("Nível ${nivel.numero} · ${nivel.titulo}", style = MaterialTheme.typography.bodyMedium)
                 }
+                aoAbrirAparencia?.let { OutlinedButton(onClick = it) { Text("Aparência") } }
             }
         }
         item {

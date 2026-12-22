@@ -77,6 +77,7 @@ fun Editor(
                 }
             }
             if (estado.barraAberta) BarraDeFormatacao(aoFormatar)
+            Folha(imagem = LocalVisual.current.fundoEditor) {
             TextField(
                 value = estado.texto,
                 onValueChange = aoDigitar,
@@ -88,6 +89,7 @@ fun Editor(
                     unfocusedContainerColor = Color.Transparent,
                 ),
             )
+            }
         }
     }
     LaunchedEffect(estado.editando?.id) { foco.requestFocus() }

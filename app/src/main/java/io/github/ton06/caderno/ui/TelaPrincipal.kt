@@ -23,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onKeyEvent
@@ -39,7 +41,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 
-enum class Tela { NOTAS, SERVIDOR }
+enum class Tela { NOTAS, SERVIDOR, APARENCIA }
 
 enum class Aba(val rotulo: String, val simbolo: String) { NOTAS("Notas", "✎"), CALENDARIO("Calendário", "▦"), PERFIL("Perfil", "★") }
 
@@ -53,9 +55,13 @@ fun TelaPrincipal(
     relogio: () -> Long = System::currentTimeMillis,
     calendario: EstadoDoCalendario = remember { EstadoDoCalendario(relogio) },
     presenca: Armazem? = null,
+    aparencia: AparenciaViewModel? = null,
 ) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(vm) { mostrarMensagens(vm, snackbar) }
+    LaunchedEffect(aparencia) { aparencia?.mensagens?.collect { snackbar.showSnackbar(it) } }
+    val fundo = LocalVisual.current.fundoPagina
+    val escuro = LocalVisual.current.escuro
     LaunchedEffect(sincronizacao) { sincronizacao?.mensagens?.collect { snackbar.showSnackbar(it) } }
     val sincronizando by (sincronizacao?.sincronizando ?: remember { MutableStateFlow(false) }).collectAsStateWithLifecycle()
     val pendentes by vm.pendentes.collectAsStateWithLifecycle()
@@ -73,7 +79,15 @@ fun TelaPrincipal(
         tela = Tela.NOTAS
     }
     Scaffold(
+        // Fundo da página sob o véu da web (`--wallpaper-tint`).
+        containerColor = if (fundo != null) Color.Transparent else MaterialTheme.colorScheme.background,
         modifier = Modifier
+            .then(
+                if (fundo == null) Modifier else Modifier.drawBehind {
+                    cobrir(fundo)
+                    drawRect(if (escuro) Color(5, 12, 24, 64) else Color(255, 255, 255, 31))
+                },
+            )
             .focusRequester(raiz)
             .focusable()
             .onPreviewKeyEvent { tela == Tela.NOTAS && atalhoGlobal(it) { aba = Aba.NOTAS; vm.abrirEditor() } }
@@ -91,6 +105,8 @@ fun TelaPrincipal(
                 title = {
                     if (tela == Tela.SERVIDOR) {
                         Text("Servidor")
+                    } else if (tela == Tela.APARENCIA) {
+                        Text("Aparência")
                     } else {
                         Column {
                             Text(Datas.hojePorExtenso(agora), style = MaterialTheme.typography.labelSmall)
@@ -133,7 +149,7 @@ fun TelaPrincipal(
             tela == Tela.NOTAS && aba == Aba.PERFIL && presenca != null -> {
                 val lista by (servidor?.servidores ?: remember { MutableStateFlow(emptyList()) }).collectAsStateWithLifecycle()
                 val nome = lista.firstOrNull { it.espaco == espaco }?.usuario ?: "Só no aparelho"
-                TelaPerfil(vm, nome, presenca, relogio, padding)
+                TelaPerfil(vm, nome, presenca, relogio, padding, aoAbrirAparencia = aparencia?.let { { tela = Tela.APARENCIA } })
             }
             tela == Tela.NOTAS && aba == Aba.CALENDARIO -> TelaCalendario(vm, calendario, agora, padding) { nota ->
                 vm.abrirEditor(nota)
@@ -144,6 +160,7 @@ fun TelaPrincipal(
                 atualizando = sincronizando,
                 aoAtualizar = aoAtualizar.takeIf { espaco != ESPACO_APARELHO },
             )
+            tela == Tela.APARENCIA -> aparencia?.let { TelaAparencia(it, padding) }
             else -> servidor?.let { TelaServidor(it, padding) }
         }
     }

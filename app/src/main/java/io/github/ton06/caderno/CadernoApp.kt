@@ -4,7 +4,12 @@ import android.app.Application
 import android.content.Context
 import io.github.ton06.caderno.dados.BancoCaderno
 import io.github.ton06.caderno.dados.CofreKeystore
+import io.github.ton06.caderno.dados.CacheDeFundos
 import io.github.ton06.caderno.dados.Configuracao
+import io.github.ton06.caderno.dados.PreferenciasDeAparencia
+import io.github.ton06.caderno.rede.ApiDeFundos
+import io.github.ton06.caderno.rede.ClienteFundos
+import java.io.File
 import io.github.ton06.caderno.dados.PresencaNoAparelho
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.rede.AbrirConexao
@@ -33,6 +38,16 @@ class CadernoApp : Application() {
     }
 
     val presenca: PresencaNoAparelho by lazy { PresencaNoAparelho(getSharedPreferences("presenca", Context.MODE_PRIVATE)) }
+
+    val aparencia: PreferenciasDeAparencia by lazy { PreferenciasDeAparencia(getSharedPreferences("aparencia", Context.MODE_PRIVATE)) }
+    val fundos: CacheDeFundos by lazy { CacheDeFundos(File(filesDir, "fundos")) }
+
+    /** Galeria de planos de fundo do servidor do espaço, com o token do cofre. */
+    fun galeria(espaco: String): ApiDeFundos? {
+        val servidor = configuracao.servidores.value.firstOrNull { it.espaco == espaco } ?: return null
+        val token = configuracao.token(espaco) ?: return null
+        return ClienteFundos(servidor.url, AbrirConexao.https(Confianca.fabrica(configuracao.ca(espaco))), token)
+    }
 
     fun cliente(url: String, ca: ByteArray?, token: String? = null): ClienteMemos =
         ClienteMemos(url, AbrirConexao.https(Confianca.fabrica(ca)), token)

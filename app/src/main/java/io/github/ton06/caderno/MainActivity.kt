@@ -11,7 +11,14 @@ import androidx.lifecycle.lifecycleScope
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.dominio.Gamificacao
 import java.time.LocalDate
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.ton06.caderno.dominio.Alvo
+import io.github.ton06.caderno.dominio.Tema
+import io.github.ton06.caderno.ui.AparenciaViewModel
 import io.github.ton06.caderno.ui.NotasViewModel
+import io.github.ton06.caderno.ui.lembrarImagem
 import io.github.ton06.caderno.ui.ServidorViewModel
 import io.github.ton06.caderno.ui.TelaPrincipal
 import io.github.ton06.caderno.ui.TemaCaderno
@@ -34,6 +41,11 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    private val aparencia: AparenciaViewModel by viewModels {
+        viewModelFactory {
+            initializer { AparenciaViewModel(app.aparencia, app.fundos, app.configuracao.espacoAtivo, app::galeria) }
+        }
+    }
     private val app get() = application as CadernoApp
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,11 +55,23 @@ class MainActivity : ComponentActivity() {
         // Trocar de espaço (conectar, escolher outro servidor) sincroniza na hora.
         lifecycleScope.launch { app.configuracao.espacoAtivo.collect { app.agendador.agora() } }
         setContent {
-            TemaCaderno {
+            val visual by aparencia.estado.collectAsStateWithLifecycle()
+            val escuro = when (visual.tema) {
+                Tema.SISTEMA -> isSystemInDarkTheme()
+                Tema.CLARO -> false
+                Tema.ESCURO -> true
+            }
+            TemaCaderno(
+                escuro = escuro,
+                papelDeCarta = visual.papelDeCarta,
+                fundoPagina = lembrarImagem(visual.imagens[Alvo.PAGINA], 1600),
+                fundoEditor = lembrarImagem(visual.imagens[Alvo.EDITOR], 1200),
+            ) {
                 TelaPrincipal(
                     notas, servidor, app.sincronizacao,
                     aoAtualizar = { lifecycleScope.launch { app.sincronizacao.executar(avisarErro = true) } },
                     presenca = app.presenca,
+                    aparencia = aparencia,
                 )
             }
         }

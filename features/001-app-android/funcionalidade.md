@@ -72,7 +72,7 @@ Hoje o Caderno existe só como página web (`home-lab/memos-web/`, servida pelo 
 | 04-servidor-e-entrada (H3, H5) | app | concluída | 02 | [PR #4](https://github.com/ton06/app-meu-caderno/pull/4) |
 | 05-sincronizacao (H1, H3) | app | concluída | 04 | [PR #5](https://github.com/ton06/app-meu-caderno/pull/5) |
 | 06-calendario (H4) | app | concluída | 02 | [PR #6](https://github.com/ton06/app-meu-caderno/pull/6) |
-| 07-perfil-e-conquistas (H4) | app | pendente | 02 | |
+| 07-perfil-e-conquistas (H4) | app | concluída | 02 | [PR #7](https://github.com/ton06/app-meu-caderno/pull/7) |
 | 08-aparencia (H4) | app | pendente | 04 | |
 | 09-publicacao (H7) | app | pendente | 01 | |
 
