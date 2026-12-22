@@ -73,8 +73,9 @@ class BarraDeFormatacaoTest {
         regra.runOnIdle { assertTrue(vm.editor.value.aberto) }
         regra.onNodeWithTag("editor").performTextInput("pelo teclado")
         regra.onNodeWithTag("editor").performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Enter) } }
+        // O texto também está no editor; esperar o editor fechar evita passar antes de guardar.
+        regra.waitUntil(5_000) { !vm.editor.value.aberto }
         regra.waitUntil(5_000) { regra.onAllNodes(hasText("pelo teclado")).fetchSemanticsNodes().isNotEmpty() }
-        regra.runOnIdle { assertEquals(false, vm.editor.value.aberto) }
     }
 
     @Test

@@ -74,6 +74,7 @@ class TelaNotasTest {
         regra.onNodeWithText(FRASE_DO_EDITOR).performClick()
         regra.onNodeWithTag("editor").performTextInput("uma vez")
         regra.runOnIdle { vm.guardar(); vm.guardar() }
+        regra.waitUntil(5_000) { !vm.editor.value.aberto }
         esperarTexto("uma vez")
         regra.waitForIdle()
         regra.onAllNodes(hasText("uma vez")).assertCountEquals(1)
