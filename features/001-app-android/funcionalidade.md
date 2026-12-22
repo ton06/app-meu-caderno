@@ -66,15 +66,15 @@ Hoje o Caderno existe só como página web (`home-lab/memos-web/`, servida pelo 
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-base-do-projeto (H7) | app | concluída | | [PR #1](https://github.com/ton06/app-meu-caderno/pull/1) |
-| 02-notas-no-aparelho (H1, H2, H6) | app | concluída | 01 | [PR #2](https://github.com/ton06/app-meu-caderno/pull/2) |
-| 03-barra-de-formatacao (H4) | app | concluída | 02 | [PR #3](https://github.com/ton06/app-meu-caderno/pull/3) |
-| 04-servidor-e-entrada (H3, H5) | app | concluída | 02 | [PR #4](https://github.com/ton06/app-meu-caderno/pull/4) |
-| 05-sincronizacao (H1, H3) | app | concluída | 04 | [PR #5](https://github.com/ton06/app-meu-caderno/pull/5) |
-| 06-calendario (H4) | app | concluída | 02 | [PR #6](https://github.com/ton06/app-meu-caderno/pull/6) |
-| 07-perfil-e-conquistas (H4) | app | concluída | 02 | [PR #7](https://github.com/ton06/app-meu-caderno/pull/7) |
-| 08-aparencia (H4) | app | concluída | 04 | [PR #8](https://github.com/ton06/app-meu-caderno/pull/8) |
-| 09-publicacao (H7) | app | concluída | 01 | [PR #9](https://github.com/ton06/app-meu-caderno/pull/9) |
+| 01-base-do-projeto (H7) | app | pronta | | [PR #1](https://github.com/ton06/app-meu-caderno/pull/1) |
+| 02-notas-no-aparelho (H1, H2, H6) | app | pronta | 01 | [PR #2](https://github.com/ton06/app-meu-caderno/pull/2) |
+| 03-barra-de-formatacao (H4) | app | pronta | 02 | [PR #3](https://github.com/ton06/app-meu-caderno/pull/3) |
+| 04-servidor-e-entrada (H3, H5) | app | pronta | 02 | [PR #4](https://github.com/ton06/app-meu-caderno/pull/4) |
+| 05-sincronizacao (H1, H3) | app | pronta | 04 | [PR #5](https://github.com/ton06/app-meu-caderno/pull/5) |
+| 06-calendario (H4) | app | pronta | 02 | [PR #6](https://github.com/ton06/app-meu-caderno/pull/6) |
+| 07-perfil-e-conquistas (H4) | app | pronta | 02 | [PR #7](https://github.com/ton06/app-meu-caderno/pull/7) |
+| 08-aparencia (H4) | app | pronta | 04 | [PR #8](https://github.com/ton06/app-meu-caderno/pull/8) |
+| 09-publicacao (H7) | app | pronta | 01 | [PR #9](https://github.com/ton06/app-meu-caderno/pull/9) |
 
 O que cada spec entrega:
 
