@@ -1,0 +1,101 @@
+name: publicar
+
+# APK assinado nas Releases ao empurrar uma tag vX.Y.Z da main (spec 09).
+# A chave vem dos segredos do repositório: rode scripts/assistente-assinatura.sh.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: versão e origem da tag
+        id: versao
+        run: |
+          read -r nome codigo < <(scripts/versao.sh "$GITHUB_REF_NAME")
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::A tag $GITHUB_REF_NAME precisa apontar para um commit da main."
+            exit 1
+          fi
+          echo "nome=$nome" >> "$GITHUB_OUTPUT"
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+
+      - name: chave de assinatura
+        env:
+          KEYSTORE_BASE64: ${{ secrets.CADERNO_KEYSTORE_BASE64 }}
+          KEYSTORE_SENHA: ${{ secrets.CADERNO_KEYSTORE_SENHA }}
+          KEYSTORE_ALIAS: ${{ secrets.CADERNO_KEYSTORE_ALIAS }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_SENHA" ] || [ -z "$KEYSTORE_ALIAS" ]; then
+            echo "::error::Assinatura não configurada; rode scripts/assistente-assinatura.sh."
+            exit 1
+          fi
+          umask 077
+          mkdir -p .assinatura
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > .assinatura/caderno.p12
+
+      - name: imagem de build
+        id: imagem
+        run: |
+          imagem=$(CONTAINER=docker scripts/gradle.sh --imagem)
+          echo "nome=$imagem" >> "$GITHUB_OUTPUT"
+          docker pull "$imagem" || docker build -t "$imagem" -f Containerfile .
+
+      - uses: actions/cache/restore@v6
+        with:
+          path: ~/.gradle-container
+          key: gradle-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts') }}
+          restore-keys: gradle-
+
+      - name: testes e APK assinado
+        env:
+          CONTAINER: docker
+          IMAGEM: ${{ steps.imagem.outputs.nome }}
+          CADERNO_ASSINATURA_ARQUIVO: .assinatura/caderno.p12
+          CADERNO_ASSINATURA_SENHA: ${{ secrets.CADERNO_KEYSTORE_SENHA }}
+          CADERNO_ASSINATURA_ALIAS: ${{ secrets.CADERNO_KEYSTORE_ALIAS }}
+          VERSAO: ${{ steps.versao.outputs.nome }}
+          CODIGO: ${{ steps.versao.outputs.codigo }}
+        run: scripts/gradle.sh testDebugUnitTest assembleRelease "-Pcaderno.versao=$VERSAO" "-Pcaderno.codigo=$CODIGO"
+
+      - name: apagar a chave
+        if: always()
+        run: rm -f .assinatura/caderno.p12
+
+      - name: conferir a assinatura
+        env:
+          IMAGEM: ${{ steps.imagem.outputs.nome }}
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          if [ ! -f "$apk" ]; then
+            echo "::error::O build não gerou um APK assinado."
+            exit 1
+          fi
+          docker run --rm -v "$PWD:/workspace" -w /workspace -u "$(id -u):$(id -g)" "$IMAGEM" \
+            bash -c 'ls -d "$ANDROID_HOME"/build-tools/*/apksigner | head -1 | xargs -I{} {} verify --print-certs app/build/outputs/apk/release/app-release.apk'
+
+      - name: publicar a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ steps.versao.outputs.nome }}
+        run: |
+          destino="caderno-$VERSAO.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$destino"
+          sha256sum "$destino" > "$destino.sha256"
+          gh release create "$GITHUB_REF_NAME" "$destino" "$destino.sha256" \
+            --title "Caderno $VERSAO" --generate-notes --verify-tag

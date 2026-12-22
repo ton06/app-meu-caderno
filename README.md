@@ -32,6 +32,45 @@ scripts/assistente-tailscale.sh
 
 Ele grava as variáveis e o segredo do repositório. Nenhum endereço ou identificador da tailnet fica no git. Sem essa configuração, o job é pulado com um aviso.
 
+## Instalar e atualizar
+
+1. Baixe o `caderno-X.Y.Z.apk` da versão mais recente nas [Releases](https://github.com/ton06/app-meu-caderno/releases).
+2. Confira, se quiser, o arquivo contra o `.sha256` publicado ao lado:
+
+   ```bash
+   sha256sum -c caderno-X.Y.Z.apk.sha256
+   ```
+
+3. Abra o APK no telefone e permita a instalação de apps dessa origem quando o Android pedir.
+
+Para atualizar, instale o APK novo por cima do anterior; as notas e os servidores continuam. Toda versão é assinada com a mesma chave, e é isso que permite instalar por cima.
+
+## Publicar uma versão
+
+Uma vez, configure a chave de assinatura:
+
+```bash
+scripts/assistente-assinatura.sh
+```
+
+O assistente gera a chave fora do repositório, ou usa uma que você já tem, e grava os segredos `CADERNO_KEYSTORE_BASE64`, `CADERNO_KEYSTORE_SENHA` e `CADERNO_KEYSTORE_ALIAS`. Guarde a cópia de segurança que ele pede: sem a mesma chave, o Android recusa as atualizações.
+
+Depois, para cada versão, crie uma tag `vX.Y.Z` num commit da `main`:
+
+```bash
+git switch main && git pull
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+O workflow `.github/workflows/publicar.yml`:
+
+1. roda os testes;
+2. gera o APK assinado, com `versionName` = `X.Y.Z` e `versionCode` = `X*10000 + Y*100 + Z` (veja `scripts/versao.sh`);
+3. confere a assinatura;
+4. cria a Release com o APK e o SHA-256.
+
+Sem os segredos, a publicação falha e pede o assistente.
+
 ## Agentes e skills
 
 As skills e os agentes vêm do `apm-base` e não são versionados aqui. Para instalá-los:

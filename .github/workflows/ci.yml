@@ -61,6 +61,7 @@ jobs:
           bash -n scripts/*.sh
           shellcheck scripts/*.sh
           scripts/test-fumaca.sh
+          scripts/test-versao.sh
 
       - name: testes, lint e APK
         env:
