@@ -7,9 +7,9 @@ dependencies:
 - repo_url: ton06/apm-base
   name: apm-base
   host: github.com
-  resolved_commit: 4f3ac3a5290871102c56c81cd69fe95e1912075e
-  resolved_ref: v0.1.1
-  version: 0.1.1
+  resolved_commit: e1dd1d5088bac20b18ac2d347b4fda949fbe3520
+  resolved_ref: v0.1.2
+  version: 0.1.2
   package_type: apm_package
   deployed_files:
   - .agents/skills/analisar-consistencia
@@ -213,7 +213,7 @@ dependencies:
     .agents/skills/analisar-consistencia/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/analisar-consistencia/SKILL.md: sha256:95bdb26ca6d085cc00bdaa62b0629eae8a53f0cf15f02ceb1593e4814565dab7
     .agents/skills/configurar-repositorio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .agents/skills/configurar-repositorio/SKILL.md: sha256:c5df218852e513c6dabc3bc75323e554a1e6020e09c0120945de1989eed164bb
+    .agents/skills/configurar-repositorio/SKILL.md: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
     .agents/skills/criar-assistente-manual/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/criar-assistente-manual/SKILL.md: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
     .agents/skills/definir-constituicao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
@@ -285,7 +285,7 @@ dependencies:
     .claude/skills/analisar-consistencia/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/analisar-consistencia/SKILL.md: sha256:95bdb26ca6d085cc00bdaa62b0629eae8a53f0cf15f02ceb1593e4814565dab7
     .claude/skills/configurar-repositorio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .claude/skills/configurar-repositorio/SKILL.md: sha256:c5df218852e513c6dabc3bc75323e554a1e6020e09c0120945de1989eed164bb
+    .claude/skills/configurar-repositorio/SKILL.md: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
     .claude/skills/criar-assistente-manual/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/criar-assistente-manual/SKILL.md: sha256:8289d163144ecc484067288668c2eb99c741f7abc18de040e8cfad61b707e443
     .claude/skills/definir-constituicao/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
@@ -354,10 +354,10 @@ dependencies:
     .github/agents/triar-issues.agent.md: sha256:57e3a8f4fef29e0972c58e2da1033ba2aca684355980fd9e668e10dcf710082a
     .github/agents/verificar-requisitos.agent.md: sha256:1a087054ef988c3e76ec9880a7ac8701f6e5ff5f120ffe0418eb654e33d2d5e8
     .github/instructions/mudanca-minima.instructions.md: sha256:6178d5d09e19a7945f3c2f8b5810f3856e020f786b724703fc3ad505008f0da9
-    .github/instructions/padroes-de-codigo.instructions.md: sha256:1adadee16b06f639780584acb74c4affa817c621395814dc39c5cafc49b69b3e
+    .github/instructions/padroes-de-codigo.instructions.md: sha256:3040f095155c46d8137bc14076130bd0ad775b2f1da7be04d46a8c880a43c79c
     .github/instructions/respostas-enxutas.instructions.md: sha256:531c1553bcf56f8b55473b0656c900ae1840a710bcd27610c610d13d1f937414
     .github/prompts/notas-de-release.prompt.md: sha256:f4d9ae94d1f8d3dea8294eb01711aa15083a7be5ea18c69ab5509c371719a57f
-  content_hash: sha256:679601ae70df38e224886877470dc60eaa9edf38a88b009b9928a1823576b265
+  content_hash: sha256:896dcabbc04b4559642fd86fd44801a1424dfc0759025e0d3f2c566671731cc4
   declared_license: MIT
   carried_licenses:
   - path: .apm/skills/analisar-consistencia/LICENSE
@@ -615,7 +615,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:c5df218852e513c6dabc3bc75323e554a1e6020e09c0120945de1989eed164bb
+  content_hash: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
 - kind: project-relative
   target: claude
   value: .claude/skills/criar-assistente-manual
@@ -1362,7 +1362,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:c5df218852e513c6dabc3bc75323e554a1e6020e09c0120945de1989eed164bb
+  content_hash: sha256:e618f512bded94355d25e0acdc107fc20d03c3ab3edae8869d2c4f26a53d6f28
 - kind: project-relative
   target: copilot
   value: .agents/skills/criar-assistente-manual
@@ -2199,7 +2199,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:1adadee16b06f639780584acb74c4affa817c621395814dc39c5cafc49b69b3e
+  content_hash: sha256:3040f095155c46d8137bc14076130bd0ad775b2f1da7be04d46a8c880a43c79c
 - kind: project-relative
   target: copilot
   value: .github/instructions/respostas-enxutas.instructions.md
