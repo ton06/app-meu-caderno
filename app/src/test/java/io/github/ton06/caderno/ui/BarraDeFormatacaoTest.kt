@@ -21,6 +21,7 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.ton06.caderno.dados.BancoCaderno
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.dominio.Tema
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -47,7 +48,7 @@ class BarraDeFormatacaoTest {
         banco = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), BancoCaderno::class.java)
             .allowMainThreadQueries().build()
         vm = NotasViewModel(RepositorioDeNotas(banco.notas()), MutableStateFlow(ESPACO_APARELHO))
-        regra.setContent { TemaCaderno(escuro = false) { TelaPrincipal(vm) } }
+        regra.setContent { TemaCaderno(Tema.CLARO) { TelaPrincipal(vm) } }
     }
 
     @After
