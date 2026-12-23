@@ -27,7 +27,14 @@ data class EstadoEditor(
     val editando: Nota? = null,
     val texto: TextFieldValue = TextFieldValue(""),
     val barraAberta: Boolean = false,
-)
+    /** Pedido de abrir outra nota, à espera de a pessoa aceitar descartar o texto. */
+    val troca: Troca? = null,
+) {
+    val naoGuardado get() = aberto && texto.text != editando?.conteudo.orEmpty()
+}
+
+/** Nota pedida enquanto o editor tem texto não guardado; nula para uma nota nova. */
+data class Troca(val nota: Nota?)
 
 data class EstadoNotas(
     val notas: List<Nota> = emptyList(),
@@ -61,9 +68,21 @@ class NotasViewModel(
 
     fun buscar(texto: String) { busca.value = texto }
 
+    /** Texto não guardado nunca some sem a pessoa confirmar em [descartarETrocar]. */
     fun abrirEditor(nota: Nota? = null) {
-        val texto = nota?.conteudo.orEmpty()
-        editor.value = EstadoEditor(true, nota, TextFieldValue(texto))
+        val atual = editor.value
+        when {
+            !atual.naoGuardado -> abrir(nota)
+            nota == null || nota.id != atual.editando?.id -> editor.value = atual.copy(troca = Troca(nota))
+        }
+    }
+
+    fun descartarETrocar() { editor.value.troca?.let { abrir(it.nota) } }
+
+    fun continuarEscrevendo() = editor.update { it.copy(troca = null) }
+
+    private fun abrir(nota: Nota?) {
+        editor.value = EstadoEditor(true, nota, TextFieldValue(nota?.conteudo.orEmpty()))
     }
 
     /** Como o `maxlength` da web: a mudança que passa do limite é recusada. */

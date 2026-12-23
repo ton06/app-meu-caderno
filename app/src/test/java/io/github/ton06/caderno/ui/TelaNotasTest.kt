@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import io.github.ton06.caderno.dados.BancoCaderno
@@ -23,6 +24,7 @@ import io.github.ton06.caderno.dominio.Tema
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -170,5 +172,44 @@ class TelaNotasTest {
         regra.onNodeWithText("Editar").performClick()
         regra.onNodeWithText("Editar nota").assertIsDisplayed()
         regra.onNodeWithText("Suas notas").assertExists()
+    }
+
+    @Test
+    fun abrirOutraNotaPerguntaAntesDeDescartarOTexto() {
+        criar("antiga")
+        esperarTexto("antiga")
+        regra.onNodeWithContentDescription("Nova nota").performClick()
+        regra.onNodeWithTag("editor").performTextInput("ainda não guardei")
+        regra.onNodeWithText("Editar").performClick()
+        regra.onNodeWithText(PERGUNTA_DE_DESCARTE).assertIsDisplayed()
+        regra.onNodeWithText("Continuar escrevendo").performClick()
+        regra.onNodeWithText(PERGUNTA_DE_DESCARTE).assertDoesNotExist()
+        regra.runOnIdle { assertEquals("ainda não guardei", vm.editor.value.texto.text) }
+
+        regra.onNodeWithText("Editar").performClick()
+        regra.onNodeWithText("Descartar").performClick()
+        regra.onNodeWithText(PERGUNTA_DE_DESCARTE).assertDoesNotExist()
+        regra.runOnIdle { assertEquals("antiga", vm.editor.value.texto.text) }
+    }
+
+    @Test
+    fun semMudancaTrocaDeNotaSemPerguntar() {
+        val primeira = criar("primeira")
+        val segunda = criar("segunda")
+        regra.runOnIdle { vm.abrirEditor(primeira); vm.abrirEditor(segunda) }
+        regra.onNodeWithText(PERGUNTA_DE_DESCARTE).assertDoesNotExist()
+        regra.runOnIdle { assertEquals("segunda", vm.editor.value.texto.text) }
+    }
+
+    @Test
+    fun pedirAMesmaNotaMantemOQueFoiDigitado() {
+        val nota = criar("original")
+        regra.runOnIdle {
+            vm.abrirEditor(nota)
+            vm.digitar(TextFieldValue("original e mais"))
+            vm.abrirEditor(nota)
+        }
+        regra.onNodeWithText(PERGUNTA_DE_DESCARTE).assertDoesNotExist()
+        regra.runOnIdle { assertEquals("original e mais", vm.editor.value.texto.text) }
     }
 }

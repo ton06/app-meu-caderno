@@ -122,7 +122,7 @@ fun TelaAparencia(vm: AparenciaViewModel, contentPadding: PaddingValues) {
                 Alvo.entries.forEach { alvo ->
                     val nome = nomeDe(alvo)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Fundo do ${alvo.rotulo}: ${nome ?: "nenhum"}", modifier = Modifier.weight(1f))
+                        Text("Fundo ${alvo.de}: ${nome ?: "nenhum"}", modifier = Modifier.weight(1f))
                         if (nome != null) TextButton(onClick = { vm.remover(alvo) }) { Text("Remover") }
                     }
                 }
@@ -161,7 +161,7 @@ fun TelaAparencia(vm: AparenciaViewModel, contentPadding: PaddingValues) {
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Alvo.entries.forEach { alvo ->
                                     TextButton(onClick = { vm.aplicar(alvo, fundo) }, enabled = !e.ocupado) {
-                                        Text(if (e.escolhidos[alvo] == fundo.id) "✓ No ${alvo.rotulo}" else "Usar no ${alvo.rotulo}")
+                                        Text(if (e.escolhidos[alvo] == fundo.id) "✓ ${alvo.em.replaceFirstChar(Char::uppercase)}" else "Usar ${alvo.em}")
                                     }
                                 }
                                 TextButton(onClick = { paraExcluir = fundo }, enabled = !e.ocupado) {
