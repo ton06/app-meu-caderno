@@ -103,4 +103,13 @@ class BarraDeFormatacaoTest {
             assertEquals(20_000, vm.editor.value.texto.text.length)
         }
     }
+
+    @Test
+    fun ctrlNComTextoNaoGuardadoPergunta() {
+        regra.onNodeWithContentDescription("Nova nota").performClick()
+        regra.onNodeWithTag("editor").performTextInput("rascunho")
+        regra.onNodeWithTag("editor").performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.N) } }
+        regra.onNodeWithText(PERGUNTA_DE_DESCARTE).assertExists()
+        regra.runOnIdle { assertEquals("rascunho", vm.editor.value.texto.text) }
+    }
 }

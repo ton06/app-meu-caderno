@@ -104,4 +104,11 @@ class TelaAparenciaTest {
         regra.onNodeWithText("O Papel antigo não tem pauta.").assertIsDisplayed()
         assertTrue(prefs.papelDeCarta)
     }
+
+    @Test
+    fun fundosComAConcordanciaCerta() {
+        abrir()
+        regra.onNodeWithText("Fundo da página: nenhum").assertExists()
+        regra.onNodeWithText("Fundo do editor: nenhum").assertExists()
+    }
 }

@@ -134,6 +134,19 @@ private fun ListaDeNotas(
     }
 
     paraExcluir?.let { nota -> ConfirmarExclusao({ vm.excluir(nota) }) { paraExcluir = null } }
+    if (editor.troca != null && !soFixadas) ConfirmarDescarte(vm::descartarETrocar, vm::continuarEscrevendo)
+}
+
+@Composable
+private fun ConfirmarDescarte(aoDescartar: () -> Unit, aoContinuar: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = aoContinuar,
+        text = { Text(PERGUNTA_DE_DESCARTE) },
+        confirmButton = {
+            TextButton(onClick = aoDescartar) { Text("Descartar", color = MaterialTheme.colorScheme.error) }
+        },
+        dismissButton = { TextButton(onClick = aoContinuar) { Text("Continuar escrevendo") } },
+    )
 }
 
 @Composable

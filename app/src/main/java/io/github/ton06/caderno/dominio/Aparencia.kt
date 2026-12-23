@@ -29,4 +29,4 @@ enum class Tema(val rotulo: String, val escuro: Boolean = false, val pauta: Bool
 }
 
 /** Onde um plano de fundo é aplicado, como na web: a página toda ou só o editor. */
-enum class Alvo(val rotulo: String) { PAGINA("página"), EDITOR("editor") }
+enum class Alvo(val de: String, val em: String) { PAGINA("da página", "na página"), EDITOR("do editor", "no editor") }

@@ -149,7 +149,7 @@ class AparenciaViewModel(
     fun aplicar(alvo: Alvo, fundo: Fundo) = acao { api ->
         val bytes = _estado.value.miniaturas[fundo.id] ?: withContext(io) { api.baixar(fundo.id) }
         guardarEscolha(alvo, fundo.id, bytes)
-        _estado.update { it.copy(aviso = "${fundo.nome} aplicado como fundo do ${alvo.rotulo}.") }
+        _estado.update { it.copy(aviso = "${fundo.nome} aplicado como fundo ${alvo.de}.") }
     }
 
     private suspend fun guardarEscolha(alvo: Alvo, id: String, bytes: ByteArray) {

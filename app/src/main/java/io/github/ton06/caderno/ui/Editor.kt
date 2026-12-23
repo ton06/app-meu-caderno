@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import io.github.ton06.caderno.dominio.Formato
 
 const val FRASE_DO_EDITOR = "No que você está pensando?"
+const val PERGUNTA_DE_DESCARTE = "Descartar o texto que ainda não foi guardado?"
 
 /**
  * Editor no topo da lista (pedido de "deixar tudo juntinho"), com o cabeçalho
