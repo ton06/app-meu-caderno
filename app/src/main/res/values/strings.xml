@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Caderno</string>
+    <string name="app_name">Meu diário de pensamentos</string>
+    <!-- Embaixo do ícone o nome completo seria cortado. -->
+    <string name="nome_curto">Meu diário</string>
 </resources>

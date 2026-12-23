@@ -12,6 +12,7 @@ import io.github.ton06.caderno.dados.BancoCaderno
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.Armazem
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.dominio.Tema
 import io.github.ton06.caderno.dominio.Gamificacao
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
@@ -23,12 +24,42 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import android.content.Context
+import android.graphics.Bitmap
+import android.net.Uri
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.core.app.ActivityOptionsCompat
+import io.github.ton06.caderno.dados.FotoDePerfil
+import org.junit.rules.TemporaryFolder
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.GraphicsMode
+import java.io.ByteArrayOutputStream
 
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w411dp-h891dp")
 class TelaPerfilTest {
     @get:Rule
     val regra = createComposeRule()
+
+    @get:Rule
+    val pasta = TemporaryFolder()
+
+    /** O seletor do Android, que responde na hora com a foto de `uri`. */
+    private val uri = Uri.parse("content://fotos/1")
+    private val galeria = object : ActivityResultRegistryOwner {
+        override val activityResultRegistry = object : ActivityResultRegistry() {
+            override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
+                dispatchResult(requestCode, uri)
+            }
+        }
+    }
 
     private lateinit var banco: BancoCaderno
     private lateinit var repo: RepositorioDeNotas
@@ -45,7 +76,12 @@ class TelaPerfilTest {
         repo = RepositorioDeNotas(banco.notas())
         runBlocking { repeat(9) { repo.criar(ESPACO_APARELHO, "nota $it") } }
         val vm = NotasViewModel(repo, MutableStateFlow(ESPACO_APARELHO))
-        regra.setContent { TemaCaderno(escuro = false) { TelaPrincipal(vm, presenca = armazem) } }
+        val foto = FotoViewModel(FotoDePerfil(pasta.root))
+        regra.setContent {
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides galeria) {
+                TemaCaderno(Tema.CLARO) { TelaPrincipal(vm, presenca = armazem, foto = foto) }
+            }
+        }
         regra.onNodeWithText("Perfil").performClick()
     }
 
@@ -76,5 +112,29 @@ class TelaPerfilTest {
         regra.onNode(hasScrollAction()).performScrollToIndex(16)
         regra.onNodeWithText("Caderno aberto · nova", useUnmergedTree = true).assertExists()
         assertEquals(emptyList<String>(), Gamificacao.novasConquistas(armazem, listOf("first-note", "notes-10")))
+    }
+
+    @Test
+    fun escolherERemoverAFoto() {
+        val png = ByteArrayOutputStream().also {
+            Bitmap.createBitmap(600, 600, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it)
+        }.toByteArray()
+        val conteudo = ApplicationProvider.getApplicationContext<Context>().contentResolver
+        shadowOf(conteudo).registerInputStream(uri, png.inputStream())
+
+        regra.onNodeWithText("S").assertExists()
+        regra.onNodeWithContentDescription("Escolher foto de perfil").performClick()
+        regra.waitUntil(5_000) {
+            regra.onAllNodes(hasContentDescription("Foto de perfil: trocar ou remover")).fetchSemanticsNodes().isNotEmpty()
+        }
+        regra.onNodeWithText("S").assertDoesNotExist()
+
+        regra.onNodeWithContentDescription("Foto de perfil: trocar ou remover").performClick()
+        regra.onNodeWithText("Trocar foto").assertIsDisplayed()
+        regra.onNodeWithText("Remover foto").performClick()
+        regra.waitUntil(5_000) {
+            regra.onAllNodes(hasContentDescription("Escolher foto de perfil")).fetchSemanticsNodes().isNotEmpty()
+        }
+        regra.onNodeWithText("S").assertExists()
     }
 }

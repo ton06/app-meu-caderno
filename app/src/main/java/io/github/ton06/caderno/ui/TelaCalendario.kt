@@ -47,7 +47,6 @@ private val DIAS_DA_SEMANA = listOf("seg", "ter", "qua", "qui", "sex", "sáb", "
 fun TelaCalendario(
     vm: NotasViewModel,
     cal: EstadoDoCalendario,
-    agora: Long,
     contentPadding: PaddingValues,
     aoEditar: (Nota) -> Unit,
 ) {
@@ -108,7 +107,7 @@ fun TelaCalendario(
         }
         items(doDia, key = { it.id }) { nota ->
             CartaoNota(
-                nota = nota, agora = agora,
+                nota = nota,
                 aoFixar = { vm.fixar(nota) },
                 aoEditar = { aoEditar(nota) },
                 aoExcluir = { paraExcluir = nota },

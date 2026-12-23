@@ -98,4 +98,4 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$destino"
           sha256sum "$destino" > "$destino.sha256"
           gh release create "$GITHUB_REF_NAME" "$destino" "$destino.sha256" \
-            --title "Caderno $VERSAO" --generate-notes --verify-tag
+            --title "Meu diário de pensamentos $VERSAO" --generate-notes --verify-tag

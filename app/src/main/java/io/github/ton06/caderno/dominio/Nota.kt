@@ -9,7 +9,5 @@ data class Nota(
     val atualizadaEm: Long,
 )
 
-enum class Filtro { TODAS, FIXADAS }
-
 /** Espaço de notas que só existe neste aparelho (sem servidor). */
 const val ESPACO_APARELHO = "aparelho"

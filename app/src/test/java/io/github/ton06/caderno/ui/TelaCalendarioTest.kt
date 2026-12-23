@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.ton06.caderno.dados.BancoCaderno
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.dominio.Tema
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -47,7 +48,7 @@ class TelaCalendarioTest {
         }
         val vm = NotasViewModel(repo, MutableStateFlow(ESPACO_APARELHO))
         val relogio = { ms(22) }
-        regra.setContent { TemaCaderno(escuro = false) { TelaPrincipal(vm, relogio = relogio, calendario = EstadoDoCalendario(relogio)) } }
+        regra.setContent { TemaCaderno(Tema.CLARO) { TelaPrincipal(vm, relogio = relogio, calendario = EstadoDoCalendario(relogio)) } }
         regra.onNodeWithText("Calendário").performClick()
     }
 

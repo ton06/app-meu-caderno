@@ -21,6 +21,7 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.ton06.caderno.dados.BancoCaderno
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.dominio.Tema
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -47,7 +48,7 @@ class BarraDeFormatacaoTest {
         banco = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), BancoCaderno::class.java)
             .allowMainThreadQueries().build()
         vm = NotasViewModel(RepositorioDeNotas(banco.notas()), MutableStateFlow(ESPACO_APARELHO))
-        regra.setContent { TemaCaderno(escuro = false) { TelaPrincipal(vm) } }
+        regra.setContent { TemaCaderno(Tema.CLARO) { TelaPrincipal(vm) } }
     }
 
     @After
@@ -55,7 +56,7 @@ class BarraDeFormatacaoTest {
 
     @Test
     fun barraRecolhidaAbreEFormata() {
-        regra.onNodeWithText(FRASE_DO_EDITOR).performClick()
+        regra.onNodeWithContentDescription("Nova nota").performClick()
         regra.onNodeWithContentDescription("Negrito").assertDoesNotExist()
         regra.onNodeWithContentDescription("Mostrar formatação").performClick()
         regra.runOnIdle { vm.digitar(TextFieldValue("abc", TextRange(1, 2))) }
@@ -81,7 +82,7 @@ class BarraDeFormatacaoTest {
 
     @Test
     fun ctrlBNoEditor() {
-        regra.onNodeWithText(FRASE_DO_EDITOR).performClick()
+        regra.onNodeWithContentDescription("Nova nota").performClick()
         regra.runOnIdle { vm.digitar(TextFieldValue("x", TextRange(0, 1))) }
         regra.onNodeWithTag("editor").performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.B) } }
         regra.runOnIdle { assertEquals("**x**", vm.editor.value.texto.text) }
@@ -95,7 +96,7 @@ class BarraDeFormatacaoTest {
 
     @Test
     fun digitarAlemDoLimiteERecusado() {
-        regra.onNodeWithText(FRASE_DO_EDITOR).performClick()
+        regra.onNodeWithContentDescription("Nova nota").performClick()
         regra.runOnIdle {
             vm.digitar(TextFieldValue("a".repeat(20_000)))
             vm.digitar(TextFieldValue("a".repeat(20_001)))

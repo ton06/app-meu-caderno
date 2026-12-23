@@ -1,23 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Derivado de home-lab/memos-web/icon.svg (viewBox 128) e encaixado na área
-     segura de 72dp do ícone adaptativo de 108dp. -->
+<!-- Diário fechado, com fita marcadora e balão de pensamento (spec 002/04). Tudo
+     dentro do círculo de 66dp que nenhum formato de ícone corta. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:translateX="18"
-        android:translateY="18"
-        android:scaleX="0.5625"
-        android:scaleY="0.5625">
-        <group android:translateX="-10">
-            <path
-                android:fillColor="#FFFEFA"
-                android:pathData="M37 87V42h13v6c4-5 9-8 16-8s12 3 15 9c4-6 10-9 18-9 13 0 21 9 21 23v24h-14V65c0-8-3-12-9-12s-11 5-11 13v21H72V65c0-8-3-12-9-12s-11 5-11 13v21z" />
-        </group>
-        <path
-            android:fillColor="#DCE8C8"
-            android:pathData="M89,88a7,7 0,1 0,14 0a7,7 0,1 0,-14 0z" />
-    </group>
+    <!-- capa, lombada e elástico -->
+    <path
+        android:fillColor="#8F4A2B"
+        android:pathData="M38,30h32a6,6 0,0 1,6 6v36a6,6 0,0 1,-6 6H38a6,6 0,0 1,-6 -6V36a6,6 0,0 1,6 -6z" />
+    <path
+        android:fillColor="#6B3219"
+        android:pathData="M38,30h4v48h-4a6,6 0,0 1,-6 -6V36a6,6 0,0 1,6 -6z" />
+    <path
+        android:fillColor="#E0B04C"
+        android:pathData="M64,30h5v48h-5z" />
+    <!-- fita -->
+    <path
+        android:fillColor="#D1495B"
+        android:pathData="M47,72h6v14l-3,-2.8l-3,2.8z" />
+    <!-- balão de pensamento -->
+    <path
+        android:fillColor="#FFFBEF"
+        android:pathData="M49,58a6,6 0,0 1,-1 -11.9A7.5,7.5 0,0 1,61 42.5a6.3,6.3 0,0 1,8.5 5.5a5.8,5.8 0,0 1,-2 10z" />
+    <path
+        android:fillColor="#FFFBEF"
+        android:pathData="M47.8,63a2.2,2.2 0,1 0,4.4 0a2.2,2.2 0,1 0,-4.4 0z" />
+    <path
+        android:fillColor="#FFFBEF"
+        android:pathData="M45,67.5a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z" />
 </vector>

@@ -7,22 +7,12 @@ import java.util.Locale
 
 object Datas {
     val PT_BR: Locale = Locale.forLanguageTag("pt-BR")
-    private val hora = DateTimeFormatter.ofPattern("HH:mm", PT_BR)
-    private val diaMes = DateTimeFormatter.ofPattern("d 'de' MMM", PT_BR)
-    private val diaMesAno = DateTimeFormatter.ofPattern("d 'de' MMM 'de' yyyy", PT_BR)
+    private val dataEHora = DateTimeFormatter.ofPattern("d 'de' MMM 'de' yyyy 'às' HH:mm", PT_BR)
     private val extenso = DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", PT_BR)
 
-    /** Como o `formatDate` da web: hora hoje, dia e mês neste ano, com ano nos outros. */
-    fun formatar(instante: Long?, agora: Long, zona: ZoneId = ZoneId.systemDefault()): String {
-        if (instante == null) return "Agora mesmo"
-        val data = Instant.ofEpochMilli(instante).atZone(zona)
-        val hoje = Instant.ofEpochMilli(agora).atZone(zona)
-        return when {
-            data.toLocalDate() == hoje.toLocalDate() -> hora.format(data)
-            data.year == hoje.year -> diaMes.format(data)
-            else -> diaMesAno.format(data)
-        }
-    }
+    /** Data e hora completas, como "22 de dez. de 2026 às 14:35" (funcionalidade 002, P10). */
+    fun formatar(instante: Long, zona: ZoneId = ZoneId.systemDefault()): String =
+        dataEHora.format(Instant.ofEpochMilli(instante).atZone(zona))
 
     fun hojePorExtenso(agora: Long, zona: ZoneId = ZoneId.systemDefault()): String =
         extenso.format(Instant.ofEpochMilli(agora).atZone(zona)).uppercase(PT_BR)
