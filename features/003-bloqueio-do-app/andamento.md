@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: arquitetura divide em specs; depois, spec e plano de cada uma
+- Próximo passo: arquitetura escreve spec e plano das três specs, em paralelo, um worktree por spec em `.worktrees/`; depois, implementação de cada uma. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -12,7 +12,10 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | Nº | Spec | Papel | Tarefa | Modelo | Resultado | Devoluções |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | — | produto | definir a funcionalidade | kimi-k3.1-pro | `funcionalidade.md` e `sabatina.md`, commit 7c7a58e | 0 |
-| 2 | — | arquitetura | dividir em specs | claude-opus-5-6 | em curso | 0 |
+| 2 | — | arquitetura | dividir em specs | claude-opus-5-6 | três specs no índice de `funcionalidade.md`, commit 45f474c | 0 |
+| 3 | 01-icones-da-barra | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
+| 4 | 02-rascunho-do-editor | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
+| 5 | 03-bloqueio-do-app | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
 
 ## QA
 
@@ -49,6 +52,11 @@ Recomendações do time adotadas sem resposta do usuário.
 - P13: Ordem, rótulos, ações e alfinete do cartão não mudam; os ícones precisam ser reconhecíveis e legíveis em todos os temas, sem depender só da cor para indicar seleção. Motivo e detalhes: `sabatina.md`, P13.
 - P14: A proteção é contra acesso casual pela interface do app; não protege dados fora dela, o servidor, a web ou outros aparelhos, nem contra quem conhece o desbloqueio do aparelho ou controla um aparelho comprometido. Motivo e detalhes: `sabatina.md`, P14.
 - P15: Todo o trabalho fica no repositório `app`; `home-lab` não recebe mudanças. Motivo e detalhes: `sabatina.md`, P15.
+- D1 a D6: divisão em três specs, rascunho separado do bloqueio, ordem de merge 01, 02, 03 e nenhuma versão publicada com a 03 sem a 02. Motivos: `funcionalidade.md`, Decisões da divisão.
+- L1 (03): aceitar o reconhecimento facial se o sistema o oferecer na tela de autenticação e o app não conseguir restringir à digital, sem prometer só digital. Motivo: a funcionalidade o deixa fora do escopo, mas a escolha pode ser do sistema; a pesquisa da 03 confirma.
+- L2 (03): app encerrado pelo sistema conta como abertura nova e pede desbloqueio, mesmo antes de 30 segundos. Motivo: na dúvida, proteger.
+- L3 (02): o rascunho nunca é descartado se a nota original mudar ou sumir; nota excluída volta como nota nova, e guardar não apaga em silêncio a outra versão. Motivo: princípio 1 da constituição.
+- L4 (02): um rascunho por espaço (servidor ou só no aparelho). Motivo: o texto não pode ir parar em outra conta.
 
 ## Não verificado
 
