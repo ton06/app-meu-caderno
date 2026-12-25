@@ -1,7 +1,7 @@
 # Funcionalidade 003: Bloqueio do app e barra visualmente coerente
 
 - Repositório canônico: app
-- Status: em definição
+- Status: em andamento
 - Criada em: 2026-12-24
 
 Decisões de origem: [sabatina](sabatina.md). Constituição: [docs/constituicao.md](../../docs/constituicao.md).
@@ -86,5 +86,40 @@ O bloqueio acrescenta privacidade ao app sem retirar nenhuma capacidade do Cader
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
+| 01-icones-da-barra (H8) | app | pendente | | |
+| 02-rascunho-do-editor (H3) | app | pendente | | |
+| 03-bloqueio-do-app (H1, H2, H4, H5, H6, H7) | app | pendente | | |
 
-_A preencher com `dividir-em-specs`._
+O que cada spec entrega:
+
+- **01**: os quatro símbolos da barra inferior como ícones vetoriais da mesma família, com contraste e seleção conferidos em todos os temas (C11, C12). O alfinete do cartão não muda.
+- **02**: o texto em edição, de nota nova ou existente, guardado como rascunho no aparelho ao sair de primeiro plano e restaurado no editor, inclusive depois de o app ser fechado; o rascunho não vira nota nem sincroniza (C4 e a parte de rascunhos de C10). É útil e testável sem o bloqueio.
+- **03**: ligar e desligar no Perfil com confirmação de identidade, tela bloqueada, regra de abertura e de 30 segundos, digital ou bloqueio de tela do aparelho, saída segura quando os métodos mudam, conteúdo oculto nos recentes e capturas impedidas, e sincronização mantida com o app bloqueado (C1, C2, C3, C5, C6, C7, C8, C9 e o restante de C10).
+
+### Trabalho em paralelo
+
+As três podem ser feitas ao mesmo tempo, em worktrees separados. Nenhuma usa código criado por outra, por isso `Depende de` está vazio. A previsão abaixo vem da leitura do código atual; o plano de cada spec confirma os arquivos.
+
+| Spec | Arquivos existentes que deve tocar |
+| --- | --- |
+| 01 | `ui/TelaPrincipal.kt` (enum `Aba` e `NavigationBarItem`), `res/drawable/`, `ContrasteTest.kt` |
+| 02 | `ui/NotasViewModel.kt`, `MainActivity.kt` (criação do `NotasViewModel` e saída de primeiro plano), `CadernoApp.kt`, `dados/` |
+| 03 | `MainActivity.kt` (conteúdo, ciclo de vida e janela), `CadernoApp.kt`, `ui/TelaPrincipal.kt` (assinatura e chamada de `TelaPerfil`), `ui/TelaPerfil.kt`, `dados/`, talvez `app/build.gradle.kts` e `gradle/libs.versions.toml` |
+
+- **01 e 02**: sem arquivo de código em comum.
+- **01 e 03**: as duas tocam `TelaPrincipal.kt`, em trechos diferentes. Conflito pequeno, provavelmente só nos imports.
+- **02 e 03**: as duas tocam `MainActivity.kt` e `CadernoApp.kt`, e as duas reagem à saída de primeiro plano. É o par com mais chance de conflito.
+- **Índice**: ao fechar, cada PR altera a sua linha da tabela acima, vizinha das outras. Faça um merge por vez e atualize as branches restantes com a `main`.
+
+Ordem de merge recomendada: 01, 02, 03. A 03 entra por último porque toca os arquivos das outras duas e porque precisa conferir o cenário conjunto: com o bloqueio ligado, fechar o app no meio da escrita, reabrir, desbloquear e encontrar o rascunho, que não aparece antes do desbloqueio. Isso é ordem de merge e de verificação, não impedimento para começar.
+
+### Decisões da divisão
+
+Recomendações da arquitetura, adotadas sem resposta do usuário (modo de parada "só no fim").
+
+- **D1 (assumida)**: a funcionalidade tem três specs. O usuário decidiu apenas que os ícones ficam em uma spec separada e pequena.
+- **D2 (assumida)**: o rascunho (H3) é uma spec própria. Perder o texto quando o app é fechado já acontece hoje, sem bloqueio, e a correção vale também para quem nunca o ligar. Descartado: incluí-lo na 03, que ficaria maior e misturaria persistência de texto com autenticação na mesma revisão.
+- **D3 (assumida)**: a 02 entra antes da 03 na ordem de merge, mas não é dependência. Bloquear só esconde a tela; o texto continua na memória enquanto o app estiver vivo. Descartado: `Depende de: 02`, que deixaria a 03 parada sem necessidade técnica.
+- **D4 (assumida)**: o bloqueio é uma spec só. Ligar sem a tela bloqueada não protege nada; bloquear sem desligar, ou sem tratar a remoção dos métodos do aparelho (H4), pode prender a pessoa fora das notas. Descartado: separar a opção no Perfil da tela bloqueada.
+- **D5 (assumida)**: a privacidade visual (H5) fica na 03. Ela depende da opção criada ali, deve ser uma mudança pequena, e sem ela o bloqueio deixaria as notas à vista nos recentes. Descartado: uma spec 04. Se o plano da 03 mostrar que ela não cabe em um PR, H5 é o primeiro corte.
+- **D6 (assumida)**: nenhuma versão é publicada com a 03 sem a 02, para que a promessa "bloquear nunca descarta texto" chegue inteira a quem usa.
