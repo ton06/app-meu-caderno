@@ -26,6 +26,8 @@ import io.github.ton06.caderno.ui.ServidorViewModel
 import io.github.ton06.caderno.ui.TelaPrincipal
 import io.github.ton06.caderno.ui.TemaCaderno
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 
 class MainActivity : ComponentActivity() {
     private val notas: NotasViewModel by viewModels {
@@ -83,6 +85,12 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    override fun onStop() {
+        // O texto não guardado é preservado antes de o processo poder ser encerrado (D5).
+        runBlocking { withTimeoutOrNull(2_000) { notas.preservarAgora() } }
+        super.onStop()
     }
 
     override fun onStart() {

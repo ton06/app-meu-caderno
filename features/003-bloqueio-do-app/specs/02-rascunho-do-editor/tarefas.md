@@ -44,8 +44,8 @@ Código em `app/src/main/java/io/github/ton06/caderno/`; testes em `app/src/test
 
 ## Saída de primeiro plano
 
-- [ ] T18 (R1, R2, A1, A2) Teste: com texto no editor, levar a Activity a `CREATED` deixa o rascunho no banco assim que o `onStop` retorna — `MainActivityTest.kt`
-- [ ] T19 (R1) Implementação: `onStop` espera `preservarAgora`, com teto de 2 s — `MainActivity.kt`
+- [x] T18 (R1, R2, A1, A2) Teste: com texto no editor, levar a Activity a `CREATED` deixa o rascunho no banco assim que o `onStop` retorna — `MainActivityTest.kt`
+- [x] T19 (R1) Implementação: `onStop` espera `preservarAgora`, com teto de 2 s — `MainActivity.kt`
 
 ## Fechamento
 
