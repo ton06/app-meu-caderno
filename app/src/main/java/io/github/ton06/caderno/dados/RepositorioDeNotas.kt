@@ -30,15 +30,57 @@ class RepositorioDeNotas(
             criadaEm = agora, atualizadaEm = agora,
             pendente = espaco != ESPACO_APARELHO, excluida = false, versaoRemota = null,
         )
-        dao.gravar(nota)
+        dao.gravarSemRascunho(nota)
         aoMudar(espaco)
         return nota.paraNota()
     }
 
-    suspend fun editar(espaco: String, id: String, conteudo: String): Boolean {
+    suspend fun rascunho(espaco: String): Rascunho? {
+        val r = dao.buscarRascunho(espaco) ?: return null
+        if (r.notaId == null) return Rascunho(r.texto, editando = null)
+        val nota = dao.buscar(espaco, r.notaId)?.takeUnless { it.excluida }
+            ?: return Rascunho(r.texto, editando = null, originalExcluida = true)
+        return Rascunho(r.texto, editando = nota.paraNota().copy(conteudo = r.base ?: nota.conteudo))
+    }
+
+    /** Grava ou apaga o rascunho; não chama [aoMudar], porque não é mudança de nota. */
+    suspend fun preservar(espaco: String, rascunho: Rascunho?) {
+        if (rascunho == null) {
+            dao.apagarRascunho(espaco)
+        } else {
+            dao.gravarRascunho(
+                RascunhoEntidade(
+                    espaco = espaco, notaId = rascunho.editando?.id,
+                    base = rascunho.editando?.conteudo, texto = rascunho.texto,
+                ),
+            )
+        }
+    }
+
+    /**
+     * Com [base], a edição compara versões: nota ausente ou excluída vira nota
+     * nova, e conteúdo alterado desde a base vira cópia com a tag de conflito.
+     * Sem [base], só altera a nota existente.
+     */
+    suspend fun editar(espaco: String, id: String, conteudo: String, base: String? = null): Edicao? {
         val texto = conteudo.trim()
-        if (texto.isEmpty()) return false
-        return alterar(espaco, id) { it.copy(conteudo = texto) }
+        if (texto.isEmpty()) return null
+        while (true) {
+            val atual = dao.buscar(espaco, id)?.takeUnless { it.excluida }
+            if (atual == null) {
+                if (base == null) return null
+                return criar(espaco, texto)?.let { Edicao.NOTA_NOVA }
+            }
+            val edicao = dao.editarSemRascunho(
+                espaco = espaco, id = id, texto = texto, base = base,
+                esperado = atual.atualizadaEm, idDaCopia = novoId(),
+                agora = relogio(), pendente = espaco != ESPACO_APARELHO,
+            )
+            if (edicao != null) {
+                aoMudar(espaco)
+                return edicao
+            }
+        }
     }
 
     suspend fun fixar(espaco: String, id: String, fixada: Boolean): Boolean = alterar(espaco, id) { it.copy(fixada = fixada) }

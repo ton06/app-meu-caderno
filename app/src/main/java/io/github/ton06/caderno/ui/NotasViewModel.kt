@@ -4,14 +4,19 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.ton06.caderno.dados.Rascunho
 import io.github.ton06.caderno.dados.RepositorioDeNotas
+import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.dominio.Formatacao
 import io.github.ton06.caderno.dominio.Formato
 import io.github.ton06.caderno.dominio.LIMITE_DA_NOTA
 import io.github.ton06.caderno.dominio.Lista
 import io.github.ton06.caderno.dominio.Nota
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -21,6 +26,9 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 data class EstadoEditor(
     val aberto: Boolean = false,
@@ -29,11 +37,14 @@ data class EstadoEditor(
     val barraAberta: Boolean = false,
     /** Pedido de abrir outra nota, à espera de a pessoa aceitar descartar o texto. */
     val troca: Troca? = null,
+    val espaco: String = ESPACO_APARELHO,
+    val restaurando: Boolean = false,
+    val guardando: Boolean = false,
 ) {
     val naoGuardado get() = aberto && texto.text != editando?.conteudo.orEmpty()
 }
 
-/** Nota pedida enquanto o editor tem texto não guardado; nula para uma nota nova. */
+/** Nota pedida enquanto o editor tem texto não guardado; nula para uma nova nota. */
 data class Troca(val nota: Nota?)
 
 data class EstadoNotas(
@@ -52,7 +63,14 @@ class NotasViewModel(
     private val avisos = Channel<String>(Channel.BUFFERED)
     val mensagens = avisos.receiveAsFlow()
 
-    val editor = MutableStateFlow(EstadoEditor())
+    val editor = MutableStateFlow(EstadoEditor(espaco = espacoAtivo.value, restaurando = true))
+
+    private val trava = Mutex()
+    private var gravacao: Job? = null
+
+    init {
+        viewModelScope.launch { restaurar(espacoAtivo.value) }
+    }
 
     val estado: StateFlow<EstadoNotas> = combine(
         espacoAtivo.flatMapLatest { repo.notas(it) }, busca,
@@ -65,6 +83,22 @@ class NotasViewModel(
 
     val pendentes: StateFlow<Int> = espacoAtivo.flatMapLatest { repo.pendentes(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
+    private suspend fun restaurar(espaco: String) {
+        editor.value = EstadoEditor(espaco = espaco, restaurando = true)
+        val r = repo.rascunho(espaco)
+        if (r == null) {
+            editor.value = EstadoEditor(espaco = espaco)
+            return
+        }
+        editor.value = EstadoEditor(
+            aberto = true,
+            editando = r.editando,
+            texto = TextFieldValue(r.texto, TextRange(r.texto.length)),
+            barraAberta = false,
+            espaco = espaco,
+        )
+    }
 
     fun buscar(texto: String) { busca.value = texto }
 
@@ -82,13 +116,19 @@ class NotasViewModel(
     fun continuarEscrevendo() = editor.update { it.copy(troca = null) }
 
     private fun abrir(nota: Nota?) {
-        editor.value = EstadoEditor(true, nota, TextFieldValue(nota?.conteudo.orEmpty()))
+        editor.value = EstadoEditor(
+            aberto = true,
+            editando = nota,
+            texto = TextFieldValue(nota?.conteudo.orEmpty()),
+            espaco = editor.value.espaco,
+        )
     }
 
     /** Como o `maxlength` da web: a mudança que passa do limite é recusada. */
     fun digitar(valor: TextFieldValue) {
         if (valor.text.length > LIMITE_DA_NOTA && valor.text.length > editor.value.texto.text.length) return
         editor.update { it.copy(texto = valor) }
+        agendarGravacao()
     }
 
     fun alternarBarra() = editor.update { it.copy(barraAberta = !it.barraAberta) }
@@ -101,26 +141,72 @@ class NotasViewModel(
             return
         }
         editor.update { it.copy(texto = TextFieldValue(edicao.texto, TextRange(edicao.inicio, edicao.fim))) }
+        agendarGravacao()
     }
 
-    fun fecharEditor() { editor.value = EstadoEditor() }
+    private fun agendarGravacao() {
+        gravacao?.cancel()
+        gravacao = viewModelScope.launch {
+            delay(500)
+            gravarRascunho()
+        }
+    }
 
-    private var salvando = false
+    /** Grava o rascunho do estado atual do editor; nulo apaga. */
+    suspend fun preservarAgora() = gravarRascunho()
+
+    private suspend fun gravarRascunho() {
+        withContext(Dispatchers.IO) {
+            trava.withLock {
+                val atual = editor.value
+                if (atual.restaurando || atual.guardando) return@withLock
+                if (!atual.naoGuardado) {
+                    repo.preservar(atual.espaco, null)
+                } else {
+                    repo.preservar(atual.espaco, Rascunho(atual.texto.text, atual.editando))
+                }
+            }
+        }
+    }
+
+    fun fecharEditor() { editor.value = EstadoEditor(espaco = editor.value.espaco) }
+
+    private fun EstadoEditor.mesmaOrigem(origem: EstadoEditor) =
+        aberto && espaco == origem.espaco && editando?.id == origem.editando?.id
 
     /** Um toque duplo em Guardar não cria a nota duas vezes. */
     fun guardar() {
         val atual = editor.value
-        if (atual.texto.text.isBlank() || salvando) return
-        salvando = true
+        if (atual.texto.text.isBlank() || atual.guardando) return
+        gravacao?.cancel()
+        val origem = atual
         viewModelScope.launch {
-            val espaco = espacoAtivo.value
-            val ok = atual.editando?.let { repo.editar(espaco, it.id, atual.texto.text) }
-                ?: (repo.criar(espaco, atual.texto.text) != null)
-            if (ok) {
-                fecharEditor()
-                avisos.send(if (atual.editando != null) "Nota atualizada." else "Nota guardada.")
+            var ok = false
+            withContext(Dispatchers.IO) {
+                trava.withLock {
+                    val estado = editor.value
+                    if (estado.restaurando || estado.guardando || !estado.mesmaOrigem(origem)) return@withLock
+                    editor.update { it.copy(guardando = true) }
+                    ok = try {
+                        if (origem.editando != null) {
+                            repo.editar(origem.espaco, origem.editando.id, origem.texto.text) != null
+                        } else {
+                            repo.criar(origem.espaco, origem.texto.text) != null
+                        }
+                    } catch (_: android.database.SQLException) {
+                        false
+                    }
+                    if (!ok) editor.update { it.copy(guardando = false) }
+                }
             }
-        }.invokeOnCompletion { salvando = false }
+            if (ok) {
+                val agoraEditor = editor.value
+                if (agoraEditor.mesmaOrigem(origem)) {
+                    editor.value = EstadoEditor(espaco = origem.espaco)
+                }
+                avisos.send(if (origem.editando != null) "Nota atualizada." else "Nota guardada.")
+            }
+        }
     }
 
     fun fixar(nota: Nota) = viewModelScope.launch {

@@ -3,10 +3,13 @@ package io.github.ton06.caderno.dados
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.dominio.TAG_DE_CONFLITO
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -50,7 +53,7 @@ class RepositorioDeNotasTest {
     fun editarAtualizaConteudoEData() = runTest {
         val nota = repo.criar(ESPACO_APARELHO, "a")!!
         agora = 2_000L
-        assertTrue(repo.editar(ESPACO_APARELHO, nota.id, " b "))
+        assertEquals(Edicao.ATUALIZADA, repo.editar(ESPACO_APARELHO, nota.id, " b "))
         val editada = repo.notas(ESPACO_APARELHO).first().single()
         assertEquals("b", editada.conteudo)
         assertEquals(1_000L, editada.criadaEm)
@@ -60,8 +63,143 @@ class RepositorioDeNotasTest {
     @Test
     fun editarParaVazioNaoApaga() = runTest {
         val nota = repo.criar(ESPACO_APARELHO, "a")!!
-        assertEquals(false, repo.editar(ESPACO_APARELHO, nota.id, "  "))
+        assertNull(repo.editar(ESPACO_APARELHO, nota.id, "  "))
         assertEquals("a", repo.notas(ESPACO_APARELHO).first().single().conteudo)
+    }
+
+    @Test
+    fun criarApagaSoORascunhoDoProprioEspaco() = runTest {
+        repo.preservar(ESPACO_APARELHO, Rascunho("rascunho aqui", null))
+        repo.preservar("servidor:x", Rascunho("rascunho de lá", null))
+        repo.criar(ESPACO_APARELHO, "nova")
+        assertNull(repo.rascunho(ESPACO_APARELHO))
+        assertEquals("rascunho de lá", repo.rascunho("servidor:x")?.texto)
+    }
+
+    @Test
+    fun editarApagaSoORascunhoDoProprioEspaco() = runTest {
+        val nota = repo.criar(ESPACO_APARELHO, "a")!!
+        repo.preservar(ESPACO_APARELHO, Rascunho("a b", nota))
+        repo.preservar("servidor:x", Rascunho("rascunho de lá", null))
+        repo.editar(ESPACO_APARELHO, nota.id, "a b", base = "a")
+        assertNull(repo.rascunho(ESPACO_APARELHO))
+        assertEquals("rascunho de lá", repo.rascunho("servidor:x")?.texto)
+    }
+
+    @Test
+    fun falhaAoApagarRascunhoDesfazACriacao() = runTest {
+        val espaco = "servidor:x"
+        repo.preservar(espaco, Rascunho("texto", null))
+        banco.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER recusa_apagar_rascunho BEFORE DELETE ON rascunhos " +
+                "BEGIN SELECT RAISE(ABORT, 'recusa'); END",
+        )
+        val erro = runCatching { repo.criar(espaco, "nova") }.exceptionOrNull()
+        assertTrue(erro is android.database.SQLException)
+        assertTrue(repo.notas(espaco).first().isEmpty())
+        assertEquals("texto", repo.rascunho(espaco)?.texto)
+    }
+
+    @Test
+    fun falhaAoApagarRascunhoDesfazAEdicao() = runTest {
+        val espaco = "servidor:x"
+        val nota = repo.criar(espaco, "a")!!
+        repo.preservar(espaco, Rascunho("a b", nota))
+        banco.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER recusa_apagar_rascunho BEFORE DELETE ON rascunhos " +
+                "BEGIN SELECT RAISE(ABORT, 'recusa'); END",
+        )
+        val erro = runCatching { repo.editar(espaco, nota.id, "a b", base = "a") }.exceptionOrNull()
+        assertTrue(erro is android.database.SQLException)
+        assertEquals("a", repo.notas(espaco).first().single().conteudo)
+        assertEquals("a b", repo.rascunho(espaco)?.texto)
+    }
+
+    @Test
+    fun editarNotaAlteradaGeraCopia() = runTest {
+        val nota = repo.criar(ESPACO_APARELHO, "a")!!
+        banco.notas().gravar(banco.notas().buscar(ESPACO_APARELHO, nota.id)!!.copy(conteudo = "a c"))
+        val edicao = repo.editar(ESPACO_APARELHO, nota.id, "a b", base = "a")
+        assertEquals(Edicao.COM_COPIA, edicao)
+        val notas = repo.notas(ESPACO_APARELHO).first()
+        assertEquals(setOf(nota.id, "id2"), notas.map { it.id }.toSet())
+        assertEquals("a b", notas.single { it.id == nota.id }.conteudo)
+        assertEquals("a c\n\n$TAG_DE_CONFLITO", notas.single { it.id == "id2" }.conteudo)
+    }
+
+    @Test
+    fun editarComVersaoIgualNaoGeraCopia() = runTest {
+        val nota = repo.criar(ESPACO_APARELHO, "a")!!
+        assertEquals(Edicao.ATUALIZADA, repo.editar(ESPACO_APARELHO, nota.id, "a b", base = "a"))
+        assertEquals(listOf("a b"), repo.notas(ESPACO_APARELHO).first().map { it.conteudo })
+    }
+
+    @Test
+    fun editarComVersaoIgualAoTextoNaoGeraCopia() = runTest {
+        val nota = repo.criar(ESPACO_APARELHO, "a")!!
+        banco.notas().gravar(banco.notas().buscar(ESPACO_APARELHO, nota.id)!!.copy(conteudo = "a b"))
+        assertEquals(Edicao.ATUALIZADA, repo.editar(ESPACO_APARELHO, nota.id, "a b", base = "a"))
+        assertEquals(listOf("a b"), repo.notas(ESPACO_APARELHO).first().map { it.conteudo })
+    }
+
+    @Test
+    fun editarNotaAusenteViraNova() = runTest {
+        val nota = repo.criar(ESPACO_APARELHO, "a")!!
+        banco.notas().apagar(ESPACO_APARELHO, nota.id)
+        assertEquals(Edicao.NOTA_NOVA, repo.editar(ESPACO_APARELHO, nota.id, "a b", base = "a"))
+        val nova = repo.notas(ESPACO_APARELHO).first().single()
+        assertEquals("a b", nova.conteudo)
+        assertNotEquals(nota.id, nova.id)
+    }
+
+    @Test
+    fun editarNotaExcluidaViraNova() = runTest {
+        val espaco = "servidor:x"
+        val nota = repo.criar(espaco, "a")!!
+        repo.excluir(espaco, nota.id)
+        assertEquals(Edicao.NOTA_NOVA, repo.editar(espaco, nota.id, "a b", base = "a"))
+        val nova = repo.notas(espaco).first().single()
+        assertEquals("a b", nova.conteudo)
+        assertNotEquals(nota.id, nova.id)
+    }
+
+    @Test
+    fun rascunhoDevolveNotaComABase() = runTest {
+        val nota = repo.criar(ESPACO_APARELHO, "a")!!
+        repo.preservar(ESPACO_APARELHO, Rascunho("a b", nota))
+        banco.notas().gravar(banco.notas().buscar(ESPACO_APARELHO, nota.id)!!.copy(conteudo = "a c"))
+        val r = repo.rascunho(ESPACO_APARELHO)!!
+        assertEquals("a b", r.texto)
+        assertEquals(nota.id, r.editando?.id)
+        assertEquals("a", r.editando?.conteudo)
+        assertFalse(r.originalExcluida)
+    }
+
+    @Test
+    fun rascunhoDeNotaNovaNaoTemNota() = runTest {
+        repo.preservar(ESPACO_APARELHO, Rascunho("ideia", null))
+        val r = repo.rascunho(ESPACO_APARELHO)!!
+        assertEquals("ideia", r.texto)
+        assertNull(r.editando)
+        assertFalse(r.originalExcluida)
+    }
+
+    @Test
+    fun rascunhoAvisaQueANotaOriginalSumiu() = runTest {
+        val nota = repo.criar(ESPACO_APARELHO, "a")!!
+        repo.preservar(ESPACO_APARELHO, Rascunho("a b", nota))
+        banco.notas().apagar(ESPACO_APARELHO, nota.id)
+        val r = repo.rascunho(ESPACO_APARELHO)!!
+        assertEquals("a b", r.texto)
+        assertNull(r.editando)
+        assertTrue(r.originalExcluida)
+    }
+
+    @Test
+    fun preservarNuloApagaORascunho() = runTest {
+        repo.preservar(ESPACO_APARELHO, Rascunho("ideia", null))
+        repo.preservar(ESPACO_APARELHO, null)
+        assertNull(repo.rascunho(ESPACO_APARELHO))
     }
 
     @Test

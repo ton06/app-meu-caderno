@@ -2,28 +2,28 @@
 
 - Plano: [plan.md](plan.md)
 
-Formato: `- [ ] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
+Formato: `- [x] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
 `[P]` marca tarefa paralelizável. Marque `[x]` ao concluir.
 
 Código em `app/src/main/java/io/github/ton06/caderno/`; testes em `app/src/test/java/io/github/ton06/caderno/`. Em `RascunhoTest`, "reabrir" é criar outro `NotasViewModel` sobre o mesmo banco.
 
 ## Banco
 
-- [ ] T01 (R14, A19) Teste: banco criado na versão 1, com o SQL de `1.json` e notas dentro, abre na versão 2 com as notas iguais e sem rascunho — `dados/MigracaoTest.kt`
-- [ ] T02 (R14) Implementação: entidade, consultas do rascunho, versão 2 e `AutoMigration`; versionar `2.json` — `dados/Rascunho.kt`, `dados/NotaDao.kt`, `dados/BancoCaderno.kt`, `app/schemas/`
+- [x] T01 (R14, A19) Teste: banco criado na versão 1, com o SQL de `1.json` e notas dentro, abre na versão 2 com as notas iguais e sem rascunho — `dados/MigracaoTest.kt`
+- [x] T02 (R14) Implementação: entidade, consultas do rascunho, versão 2 e `AutoMigration`; versionar `2.json` — `dados/Rascunho.kt`, `dados/NotaDao.kt`, `dados/BancoCaderno.kt`, `app/schemas/`
 
 ## Guardar sem perder versão
 
-- [ ] T03 (R10) Mover a tag e o texto da cópia para o domínio, sem mudar comportamento; os testes de sincronização continuam passando — `dominio/Conflito.kt`, `sinc/Sincronizador.kt`, `sinc/Sincronizacao.kt`, imports em `sinc/*Test.kt`
-- [ ] T04 (R5, R7, R9, R10, A6, A13, A14, A15) Testes: criar e editar apagam só o rascunho do próprio espaço; transação que falha no meio (gatilho SQL que recusa apagar o rascunho) não deixa nota e mantém o rascunho; nota alterada gera cópia; versão igual não gera; nota ausente ou excluída vira nova; `rascunho` devolve a nota com a `base` ou avisa que ela sumiu; adaptar os testes atuais ao novo retorno de `editar` — `dados/RepositorioDeNotasTest.kt`
-- [ ] T05 (R5, R7, R9, R10) Implementação: transação de guardar, `rascunho`, `preservar`, `criar` e `editar` — `dados/NotaDao.kt`, `dados/RepositorioDeNotas.kt`
-- [ ] T06 (R4, A4) Teste: com rascunho num espaço de servidor, sincronizar não envia nada, pendentes fica em 0 e a lista não muda — `sinc/SincronizadorTest.kt`
+- [x] T03 (R10) Mover a tag e o texto da cópia para o domínio, sem mudar comportamento; os testes de sincronização continuam passando — `dominio/Conflito.kt`, `sinc/Sincronizador.kt`, `sinc/Sincronizacao.kt`, imports em `sinc/*Test.kt`
+- [x] T04 (R5, R7, R9, R10, A6, A13, A14, A15) Testes: criar e editar apagam só o rascunho do próprio espaço; transação que falha no meio (gatilho SQL que recusa apagar o rascunho) não deixa nota e mantém o rascunho; nota alterada gera cópia; versão igual não gera; nota ausente ou excluída vira nova; `rascunho` devolve a nota com a `base` ou avisa que ela sumiu; adaptar os testes atuais ao novo retorno de `editar` — `dados/RepositorioDeNotasTest.kt`
+- [x] T05 (R5, R7, R9, R10) Implementação: transação de guardar, `rascunho`, `preservar`, `criar` e `editar` — `dados/NotaDao.kt`, `dados/RepositorioDeNotas.kt`
+- [x] T06 (R4, A4) Teste: com rascunho num espaço de servidor, sincronizar não envia nada, pendentes fica em 0 e a lista não muda — `sinc/SincronizadorTest.kt`
 
 ## Preservar e restaurar
 
-- [ ] T07 (R1) Ajustar os testes de tela que usam o editor para esperar `restaurando` ficar falso — `ui/TelaNotasTest.kt`, `ui/BarraDeFormatacaoTest.kt`, `ui/TelaCalendarioTest.kt`, `ui/TelaPerfilTest.kt`, `ui/BotaoDaContaTest.kt`
-- [ ] T08 (R1, R2, R3, R11, A1, A2, A3, A16) Testes: `preservarAgora` e reabrir, com nota nova e existente; texto idêntico, cursor no fim, barra recolhida; gravação sem sair do app em até 1 s; editor sem mudança não volta — `ui/RascunhoTest.kt`
-- [ ] T09 (R1, R2, R3, R11) Implementação: `espaco`, `restaurando` e `guardando` no estado, restauração, gravação com espera de 500 ms e `preservarAgora`, conforme D4 a D7 e D9 — `ui/NotasViewModel.kt`
+- [x] T07 (R1) Ajustar os testes de tela que usam o editor para esperar `restaurando` ficar falso — `ui/TelaNotasTest.kt`, `ui/BarraDeFormatacaoTest.kt`, `ui/TelaCalendarioTest.kt`, `ui/TelaPerfilTest.kt`, `ui/BotaoDaContaTest.kt`
+- [x] T08 (R1, R2, R3, R11, A1, A2, A3, A16) Testes: `preservarAgora` e reabrir, com nota nova e existente; texto idêntico, cursor no fim, barra recolhida; gravação sem sair do app em até 1 s; editor sem mudança não volta — `ui/RascunhoTest.kt`
+- [x] T09 (R1, R2, R3, R11) Implementação: `espaco`, `restaurando` e `guardando` no estado, restauração, gravação com espera de 500 ms e `preservarAgora`, conforme D4 a D7 e D9 — `ui/NotasViewModel.kt`
 - [ ] T10 (R12, A17) Teste: `abrirEditor` chamado logo após criar o ViewModel mostra a pergunta de descarte e mantém o rascunho — `ui/RascunhoTest.kt`
 - [ ] T11 (R12) Implementação: `abrirEditor` espera a restauração — `ui/NotasViewModel.kt`
 

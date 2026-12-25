@@ -4,6 +4,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import io.github.ton06.caderno.dados.BancoCaderno
 import io.github.ton06.caderno.dados.RepositorioDeNotas
+import io.github.ton06.caderno.dominio.TAG_DE_CONFLITO
 import io.github.ton06.caderno.rede.AbrirConexao
 import io.github.ton06.caderno.rede.ClienteMemos
 import io.github.ton06.caderno.rede.ErroDoServidor

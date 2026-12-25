@@ -52,6 +52,7 @@ class TelaNotasTest {
         repo = RepositorioDeNotas(banco.notas(), relogio = { agora })
         vm = NotasViewModel(repo, MutableStateFlow(ESPACO_APARELHO))
         regra.setContent { TemaCaderno(Tema.CLARO) { TelaPrincipal(vm) } }
+        regra.waitUntil(5_000) { !vm.editor.value.restaurando }
     }
 
     @After

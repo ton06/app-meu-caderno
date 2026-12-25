@@ -82,6 +82,7 @@ class TelaPerfilTest {
                 TemaCaderno(Tema.CLARO) { TelaPrincipal(vm, presenca = armazem, foto = foto) }
             }
         }
+        regra.waitUntil(5_000) { !vm.editor.value.restaurando }
         regra.onNodeWithText("Perfil").performClick()
     }
 

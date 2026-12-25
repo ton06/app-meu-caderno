@@ -51,6 +51,7 @@ class BotaoDaContaTest {
         val vm = NotasViewModel(RepositorioDeNotas(banco.notas()), config.espacoAtivo)
         val servidor = ServidorViewModel(config, { _, _ -> error("sem rede") })
         regra.setContent { TemaCaderno(Tema.CLARO) { TelaPrincipal(vm, servidor, foto = foto) } }
+        regra.waitUntil(5_000) { !vm.editor.value.restaurando }
     }
 
     @After
