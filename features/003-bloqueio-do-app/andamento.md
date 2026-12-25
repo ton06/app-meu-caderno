@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento; a 02 espera o usuário, porque a sessão dela caiu duas vezes
-- Próximo passo: 01, implementação termina e depois revisão; 02, retomar a implementação quando o usuário responder, a partir do que está sem commit em `.worktrees/02-rascunho-do-editor`; 03, revisão. Ordem de merge: 01, 02, 03
+- Situação: em andamento
+- Próximo passo: 01, implementação termina e depois revisão; 02, implementação retomada a partir dos arquivos sem commit em `.worktrees/02-rascunho-do-editor` e depois revisão; 03, revisão. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -24,6 +24,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 11 | 03-bloqueio-do-app | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | entregue, commit 17454a3 | 0 |
 | 12 | 03-bloqueio-do-app | produto | ajustar C8 e o reconhecimento facial na funcionalidade | kimi-k3.1-pro | `funcionalidade.md` e `sabatina.md`, commit c40319c | 0 |
 | 13 | 03-bloqueio-do-app | revisão | revisar a implementação | glm-5.3 | em curso | 0 |
+| 14 | 02-rascunho-do-editor | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
 
 ## QA
 
@@ -39,6 +40,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-24: parar só no fim; até 3 agentes ao mesmo tempo, com a condução de olho neles.
 - 2026-12-24: seguiu com a proposta de uma funcionalidade 003 para o bloqueio por digital/padrão e uma spec separada e pequena para os ícones, com os quatro símbolos da barra trocados por ícones vetoriais da mesma família.
 - 2026-12-24: merge do PR #21 (atualização do apm-base) autorizado e feito pela conversa do projeto apm-base, commit d237ba5; CI da main com sucesso (build e fumaca). Vale só para ele; apagar a branch não foi incluído, e os próximos merges dependem do usuário.
+- 2026-12-25: retomar a implementação da spec 02 depois da segunda queda de sessão.
 
 ## Assumidas
 
