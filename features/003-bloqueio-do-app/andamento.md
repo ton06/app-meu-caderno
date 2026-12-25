@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: 03, implementação faz a T20 e a parte automatizada da T19; depois, revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge. T18 espera o usuário confirmar as decisões assumidas
+- Próximo passo: 03, implementação faz a T20 e a parte automatizada da T19; depois, revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge. T18 respondida pelo usuário: falta marcá-la em `tarefas.md`
 
 ## Tarefas
 
@@ -57,6 +57,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: seguir depois da parada da condução entre 11:17 e 15:07, de causa desconhecida; as sessões 16 e 17 ficaram esperando permissão nesse intervalo e continuam em curso. Nenhum merge autorizado.
 - 2026-12-25: merge do PR #23 (ícones da barra) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
 - 2026-12-25: merge do PR #24 (rascunho do editor) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
+- 2026-12-25: T18 (03): "Confirmo todas", sobre as seis escolhas apresentadas: capturas impedidas com o bloqueio ligado, com o limite do Android (P16, P13 da spec); rosto aceito se o sistema o oferecer (P17, P1 da spec); bloqueio em toda abertura nova e após 30 segundos fora do app (P2 e P3 da spec); Voltar segue o sistema (P4 da spec); sem bloqueio de tela no aparelho, o bloqueio do app se desliga com aviso (P10 da spec); presença do dia conta com o app bloqueado (P12 da spec). As demais, P5 a P9 e P11 da spec, foram citadas como detalhes, com o link da sabatina. Não autoriza o merge do PR #22.
 
 ## Assumidas
 
