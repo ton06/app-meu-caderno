@@ -19,13 +19,14 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 
 | Spec | Deploy | Resultado | Bugs |
 | --- | --- | --- | --- |
+| — (PR #21) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
 
 ## Decisões do usuário
 
 - 2026-12-24: pedido: "adicionar autenticação no app diário com digital/padrão no Android" e "deixar os ícones na base com o mesmo padrão visual, o de mensagens fixa está destoando".
 - 2026-12-24: parar só no fim; até 3 agentes ao mesmo tempo, com a condução de olho neles.
 - 2026-12-24: seguiu com a proposta de uma funcionalidade 003 para o bloqueio por digital/padrão e uma spec separada e pequena para os ícones, com os quatro símbolos da barra trocados por ícones vetoriais da mesma família.
-- Nenhum merge autorizado até aqui, nem o do PR #21 (atualização do apm-base).
+- 2026-12-24: merge do PR #21 (atualização do apm-base) autorizado. Vale só para ele; apagar a branch não foi incluído.
 
 ## Assumidas
 
