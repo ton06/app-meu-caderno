@@ -54,7 +54,8 @@ De T02 a T05, escreva um caso, veja falhar e faça em T06 o mínimo para ele pas
   - [ ] escolher uma foto demorando mais de 30 segundos (A18)
   - [ ] TalkBack na tela bloqueada não lê nada do diário (R9)
   - [ ] se houver rosto cadastrado, anotar se o sistema o oferece (P1)
-- [ ] T16 (R9, R13, A26) Com a spec 02 na `main`: escrever, encerrar o app, reabrir, desbloquear e encontrar o rascunho, que não aparece antes — `BloqueioNaActivityTest.kt` e aparelho real (aguarda 02-rascunho-do-editor)
+- [x] T16 (R9, R13, A26) Com a spec 02 na `main`, parte automatizada: com o bloqueio ligado e texto no editor, encerrar a Activity, reabrir com ViewModels novos sobre o mesmo banco, confirmar que nem o rascunho nem o aviso de nota original excluída aparecem, desbloquear e encontrar o texto no editor e o aviso — `BloqueioNaActivityTest.kt`
+- [ ] T16 (R9, R13, A26) Parte em aparelho real: escrever, encerrar o app, reabrir, desbloquear e encontrar o rascunho, que não aparece antes
 
 ## Fechamento
 

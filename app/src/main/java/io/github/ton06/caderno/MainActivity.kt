@@ -35,6 +35,8 @@ import io.github.ton06.caderno.ui.TemaCaderno
 import io.github.ton06.caderno.ui.lembrarImagem
 import java.time.LocalDate
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 
 class MainActivity : ComponentActivity() {
     private val notas: NotasViewModel by viewModels {
@@ -124,8 +126,10 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        // Anota a saída antes de qualquer gravação que possa atrasar o prazo (spec 02 vem depois).
+        // Anota a saída antes da gravação, que pode levar até 2 s e adiaria o prazo (spec 03).
         bloqueio.aoSair()
+        // O texto não guardado é preservado antes de o processo poder ser encerrado (D5 da spec 02).
+        runBlocking { withTimeoutOrNull(2_000) { notas.preservarAgora() } }
         super.onStop()
     }
 

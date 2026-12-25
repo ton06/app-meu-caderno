@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "3a9a3c5579183e1fc5ead3bf05d31181",
+    "entities": [
+      {
+        "tableName": "notas",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`espaco` TEXT NOT NULL, `id` TEXT NOT NULL, `conteudo` TEXT NOT NULL, `fixada` INTEGER NOT NULL, `criadaEm` INTEGER NOT NULL, `atualizadaEm` INTEGER NOT NULL, `pendente` INTEGER NOT NULL, `excluida` INTEGER NOT NULL, `versaoRemota` TEXT, PRIMARY KEY(`espaco`, `id`))",
+        "fields": [
+          {
+            "fieldPath": "espaco",
+            "columnName": "espaco",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conteudo",
+            "columnName": "conteudo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fixada",
+            "columnName": "fixada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "criadaEm",
+            "columnName": "criadaEm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "atualizadaEm",
+            "columnName": "atualizadaEm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pendente",
+            "columnName": "pendente",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "excluida",
+            "columnName": "excluida",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "versaoRemota",
+            "columnName": "versaoRemota",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "espaco",
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_notas_espaco_excluida",
+            "unique": false,
+            "columnNames": [
+              "espaco",
+              "excluida"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_notas_espaco_excluida` ON `${TABLE_NAME}` (`espaco`, `excluida`)"
+          }
+        ]
+      },
+      {
+        "tableName": "rascunhos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`espaco` TEXT NOT NULL, `notaId` TEXT, `base` TEXT, `texto` TEXT NOT NULL, PRIMARY KEY(`espaco`))",
+        "fields": [
+          {
+            "fieldPath": "espaco",
+            "columnName": "espaco",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notaId",
+            "columnName": "notaId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "base",
+            "columnName": "base",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "texto",
+            "columnName": "texto",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "espaco"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3a9a3c5579183e1fc5ead3bf05d31181')"
+    ]
+  }
+}

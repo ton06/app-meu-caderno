@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -32,10 +33,12 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ton06.caderno.AppInfo
+import io.github.ton06.caderno.R
 import io.github.ton06.caderno.dominio.Armazem
 import io.github.ton06.caderno.dominio.Datas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
@@ -52,7 +55,12 @@ import androidx.compose.ui.layout.ContentScale
 
 enum class Tela { NOTAS, SERVIDOR, APARENCIA }
 
-enum class Aba(val rotulo: String, val simbolo: String) { NOTAS("Notas", "✎"), FIXADAS("Fixadas", ALFINETE), CALENDARIO("Calendário", "▦"), PERFIL("Perfil", "★") }
+enum class Aba(val rotulo: String, val contorno: Int, val cheio: Int) {
+    NOTAS("Notas", R.drawable.ic_aba_notas, R.drawable.ic_aba_notas_cheio),
+    FIXADAS("Fixadas", R.drawable.ic_aba_fixadas, R.drawable.ic_aba_fixadas_cheio),
+    CALENDARIO("Calendário", R.drawable.ic_aba_calendario, R.drawable.ic_aba_calendario_cheio),
+    PERFIL("Perfil", R.drawable.ic_aba_perfil, R.drawable.ic_aba_perfil_cheio),
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -162,7 +170,8 @@ fun TelaPrincipal(
                     Aba.entries.filter { it != Aba.PERFIL || presenca != null }.forEach { a ->
                         NavigationBarItem(
                             selected = aba == a, onClick = { aba = a },
-                            icon = { Text(a.simbolo) }, label = { Text(a.rotulo) },
+                            icon = { Icon(painterResource(if (aba == a) a.cheio else a.contorno), contentDescription = null) },
+                            label = { Text(a.rotulo) },
                         )
                     }
                 }

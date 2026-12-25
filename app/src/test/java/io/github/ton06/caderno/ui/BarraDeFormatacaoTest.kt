@@ -49,6 +49,7 @@ class BarraDeFormatacaoTest {
             .allowMainThreadQueries().build()
         vm = NotasViewModel(RepositorioDeNotas(banco.notas()), MutableStateFlow(ESPACO_APARELHO))
         regra.setContent { TemaCaderno(Tema.CLARO) { TelaPrincipal(vm) } }
+        regra.waitUntil(5_000) { !vm.editor.value.restaurando }
     }
 
     @After

@@ -3,8 +3,10 @@ package io.github.ton06.caderno.sinc
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import io.github.ton06.caderno.dados.BancoCaderno
+import io.github.ton06.caderno.dados.Rascunho
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.Nota
+import io.github.ton06.caderno.dominio.TAG_DE_CONFLITO
 import io.github.ton06.caderno.rede.ErroDoServidor
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -178,6 +180,19 @@ class SincronizadorTest {
         sincronizar()
         assertTrue(memos.notas.getValue(n.id).fixada)
         assertEquals(1, locais().size)
+    }
+
+    @Test
+    fun rascunhoNaoVaiParaOServidor() = runTest {
+        val n = repo.criar(espaco, "a")!!
+        sincronizar()
+        repo.preservar(espaco, Rascunho("a b", n))
+        val r = sincronizar()
+        assertEquals(0, r.enviadas)
+        assertEquals(1, memos.notas.size)
+        assertEquals("a", memos.notas.getValue(n.id).conteudo)
+        assertEquals(0, pendentes())
+        assertEquals(listOf("a"), locais().map { it.conteudo })
     }
 
     @Test

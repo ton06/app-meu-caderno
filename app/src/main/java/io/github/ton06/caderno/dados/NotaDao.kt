@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
+import io.github.ton06.caderno.dominio.textoDaCopia
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -35,6 +36,56 @@ abstract class NotaDao {
 
     @Query("SELECT COUNT(*) FROM notas WHERE espaco = :espaco AND excluida = 0")
     abstract suspend fun contar(espaco: String): Int
+
+    @Query("SELECT * FROM rascunhos WHERE espaco = :espaco")
+    abstract suspend fun buscarRascunho(espaco: String): RascunhoEntidade?
+
+    @Upsert
+    abstract suspend fun gravarRascunho(rascunho: RascunhoEntidade)
+
+    @Query("DELETE FROM rascunhos WHERE espaco = :espaco")
+    abstract suspend fun apagarRascunho(espaco: String)
+
+    /** Guardar grava a nota e apaga o rascunho do espaço como uma operação só (R5). */
+    @Transaction
+    open suspend fun gravarSemRascunho(nota: NotaEntidade) {
+        gravar(nota)
+        apagarRascunho(nota.espaco)
+    }
+
+    /**
+     * Edita a nota e apaga o rascunho do espaço na mesma transação. Devolve
+     * `null` se a linha mudou desde [esperado] ou foi excluída. Com [base],
+     * compara a versão em que a edição começou: se a nota andou em outro lugar,
+     * a versão atual vira cópia com a tag de conflito (R10).
+     */
+    @Transaction
+    open suspend fun editarSemRascunho(
+        espaco: String,
+        id: String,
+        texto: String,
+        base: String?,
+        esperado: Long,
+        idDaCopia: String,
+        agora: Long,
+        pendente: Boolean,
+    ): Edicao? {
+        val atual = buscar(espaco, id)
+        if (atual == null || atual.excluida || atual.atualizadaEm != esperado) return null
+        val geraCopia = base != null && atual.conteudo != base && atual.conteudo != texto
+        if (geraCopia) {
+            gravar(
+                NotaEntidade(
+                    espaco = espaco, id = idDaCopia, conteudo = textoDaCopia(atual.conteudo),
+                    fixada = atual.fixada, criadaEm = atual.criadaEm, atualizadaEm = agora,
+                    pendente = pendente, excluida = false, versaoRemota = null,
+                ),
+            )
+        }
+        gravar(atual.copy(conteudo = texto, atualizadaEm = agora, pendente = pendente))
+        apagarRascunho(espaco)
+        return if (geraCopia) Edicao.COM_COPIA else Edicao.ATUALIZADA
+    }
 
     /**
      * Grava `nova` só se a linha local continua como foi lida (`esperado` é o

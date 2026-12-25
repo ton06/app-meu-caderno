@@ -6,6 +6,8 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.view.WindowManager
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.lifecycle.ViewModelProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -15,7 +17,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.testing.WorkManagerTestInitHelper
+import io.github.ton06.caderno.dados.Rascunho
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.ui.NotasViewModel
 
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -210,5 +214,52 @@ class BloqueioNaActivityTest {
         regra.waitUntil(5_000) {
             regra.onAllNodes(hasContentDescription("Foto de perfil: trocar ou remover")).fetchSemanticsNodes().isNotEmpty()
         }
+    }
+
+    @Test
+    fun rascunhoEmEdicaoNaoApareceAntesDoDesbloqueioEDepoisEstaNoEditor() {
+        app.bloqueio.ligado = true
+        val activity = abrir()
+        esperarTexto("O diário está bloqueado.")
+        responder(activity, esperarPedido(activity))
+        esperarSumir("O diário está bloqueado.")
+
+        val vm = ViewModelProvider(activity)[NotasViewModel::class.java]
+        regra.waitUntil(5_000) { !vm.editor.value.restaurando }
+        vm.abrirEditor()
+        vm.digitar(TextFieldValue("texto em edição"))
+
+        // O app é encerrado e reaberto com ViewModels novos sobre o mesmo banco.
+        controller.pause().stop()
+        controller.destroy()
+        val nova = abrir()
+        esperarTexto("O diário está bloqueado.")
+        regra.waitForIdle()
+        regra.onNodeWithText("texto em edição").assertDoesNotExist()
+        regra.onNodeWithText("Nova nota").assertDoesNotExist()
+
+        responder(nova, esperarPedido(nova))
+        esperarSumir("O diário está bloqueado.")
+        esperarTexto("texto em edição")
+    }
+
+    @Test
+    fun avisoDeNotaOriginalExcluidaSoApareceDepoisDoDesbloqueio() {
+        app.bloqueio.ligado = true
+        val nota = runBlocking { app.notas.criar(ESPACO_APARELHO, "a")!! }
+        runBlocking {
+            app.notas.preservar(ESPACO_APARELHO, Rascunho("a b", nota))
+            app.banco.notas().apagar(ESPACO_APARELHO, nota.id)
+        }
+        val activity = abrir()
+        esperarTexto("O diário está bloqueado.")
+        regra.waitForIdle()
+        regra.onNodeWithText("a b").assertDoesNotExist()
+        regra.onNodeWithText("A nota original foi excluída; o texto voltou como nota nova.").assertDoesNotExist()
+
+        responder(activity, esperarPedido(activity))
+        esperarSumir("O diário está bloqueado.")
+        esperarTexto("a b")
+        esperarTexto("A nota original foi excluída; o texto voltou como nota nova.")
     }
 }

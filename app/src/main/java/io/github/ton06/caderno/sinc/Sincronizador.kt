@@ -2,12 +2,12 @@ package io.github.ton06.caderno.sinc
 
 import io.github.ton06.caderno.dados.NotaDao
 import io.github.ton06.caderno.dados.NotaEntidade
+import io.github.ton06.caderno.dominio.textoDaCopia
 import io.github.ton06.caderno.rede.ErroDoServidor
 import java.util.UUID
 
 data class ResultadoDaSincronizacao(val enviadas: Int, val recebidas: Int, val copias: Int, val avisos: List<String>)
 
-const val TAG_DE_CONFLITO = "#cópia-em-conflito"
 const val AVISO_NOTA_VOLTOU = "Uma nota excluída sem conexão foi editada em outro lugar e voltou."
 
 /**
@@ -118,7 +118,7 @@ class Sincronizador(
     }
 
     private suspend fun copiar(espaco: String, conteudo: String, fixada: Boolean, criadaEm: Long) {
-        val texto = if (conteudo.trimEnd().endsWith(TAG_DE_CONFLITO)) conteudo else "${conteudo.trimEnd()}\n\n$TAG_DE_CONFLITO"
+        val texto = textoDaCopia(conteudo)
         dao.gravar(
             NotaEntidade(
                 espaco = espaco, id = novoId(), conteudo = texto, fixada = fixada,
