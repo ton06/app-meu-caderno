@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento; a 02 espera o usuário, porque a sessão dela caiu duas vezes
-- Próximo passo: 01 e 03, implementação retomada e depois revisão; 02, retomar a implementação quando o usuário responder, a partir do que está sem commit em `.worktrees/02-rascunho-do-editor`. Antes da revisão da 03, produto ajusta C8 e o reconhecimento facial em `funcionalidade.md`, na branch da 03 (L1 e L5). Ordem de merge: 01, 02, 03
+- Próximo passo: 01, implementação termina e depois revisão; 02, retomar a implementação quando o usuário responder, a partir do que está sem commit em `.worktrees/02-rascunho-do-editor`; 03, produto ajusta C8 e o reconhecimento facial em `funcionalidade.md`, na branch da 03 (L1 e L5), e depois revisão. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -21,7 +21,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 8 | 02-rascunho-do-editor | implementação | implementar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); arquivos alterados no worktree, sem commit | 0 |
 | 9 | 03-bloqueio-do-app | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); sem commit | 0 |
 | 10 | 01-icones-da-barra | implementação | terminar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
-| 11 | 03-bloqueio-do-app | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 11 | 03-bloqueio-do-app | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | entregue, commit 17454a3 | 0 |
+| 12 | 03-bloqueio-do-app | produto | ajustar C8 e o reconhecimento facial na funcionalidade | kimi-k3.1-pro | em curso | 0 |
 
 ## QA
 
