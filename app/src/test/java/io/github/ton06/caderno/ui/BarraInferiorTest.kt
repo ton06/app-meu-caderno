@@ -13,6 +13,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -290,11 +292,8 @@ class BarraInferiorTest {
         val esquerdas = rotulos.map { regra.onNodeWithText(it).fetchSemanticsNode().boundsInRoot.left }
         assertEquals(esquerdas.sorted(), esquerdas)
         for (rotulo in rotulos) {
-            val node = regra.onNodeWithText(rotulo).fetchSemanticsNode()
-            assertTrue(
-                "$rotulo tem descrição além do rótulo",
-                node.config.getOrNull(SemanticsProperties.ContentDescription).isNullOrEmpty(),
-            )
+            regra.onNodeWithText(rotulo)
+                .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription))
         }
 
         regra.onNodeWithText("Notas").assertIsSelected()
