@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: 01 e 02, implementação termina e depois revisão; 03, abrir o PR, que só entra depois do merge da 01 e da 02 e da T16. Ordem de merge: 01, 02, 03
+- Próximo passo: 01, implementação termina as tarefas a partir da branch e do worktree, e depois revisão; 02, revisão; 03, PR #22 aberto, espera o merge da 01 e da 02 e a T16. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -20,12 +20,14 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 7 | 02-rascunho-do-editor | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu antes de alterar arquivos; sem commit | 0 |
 | 8 | 02-rascunho-do-editor | implementação | implementar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); arquivos alterados no worktree, sem commit | 0 |
 | 9 | 03-bloqueio-do-app | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); sem commit | 0 |
-| 10 | 01-icones-da-barra | implementação | terminar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 10 | 01-icones-da-barra | implementação | terminar as tarefas, retomada | deepseek-v4.1-flash-1214 | sessão parada, interrompida a pedido do usuário; sem commit novo | 0 |
 | 11 | 03-bloqueio-do-app | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | entregue, commit 17454a3 | 0 |
 | 12 | 03-bloqueio-do-app | produto | ajustar C8 e o reconhecimento facial na funcionalidade | kimi-k3.1-pro | `funcionalidade.md` e `sabatina.md`, commit c40319c | 0 |
 | 13 | 03-bloqueio-do-app | revisão | revisar a implementação | glm-5.3 | aprovada em c40319c, sem tarefas novas; T15 e T16 pendentes | 0 |
-| 14 | 02-rascunho-do-editor | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
-| 15 | 03-bloqueio-do-app | implementação | abrir o PR | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 14 | 02-rascunho-do-editor | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | entregue, commit 6ba973e | 0 |
+| 15 | 03-bloqueio-do-app | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #22](https://github.com/ton06/app-meu-caderno/pull/22), commit 4054585 | 0 |
+| 16 | 01-icones-da-barra | implementação | terminar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 17 | 02-rascunho-do-editor | revisão | revisar a implementação | glm-5.3 | em curso | 0 |
 
 ## QA
 
@@ -42,6 +44,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-24: seguiu com a proposta de uma funcionalidade 003 para o bloqueio por digital/padrão e uma spec separada e pequena para os ícones, com os quatro símbolos da barra trocados por ícones vetoriais da mesma família.
 - 2026-12-24: merge do PR #21 (atualização do apm-base) autorizado e feito pela conversa do projeto apm-base, commit d237ba5; CI da main com sucesso (build e fumaca). Vale só para ele; apagar a branch não foi incluído, e os próximos merges dependem do usuário.
 - 2026-12-25: retomar a implementação da spec 02 depois da segunda queda de sessão.
+- 2026-12-25: interromper as sessões paradas, retomar a 01 em sessão nova e acionar a revisão da 02 (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
 
 ## Assumidas
 
