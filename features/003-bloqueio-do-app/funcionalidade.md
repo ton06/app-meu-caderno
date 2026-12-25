@@ -88,7 +88,7 @@ O bloqueio acrescenta privacidade ao app sem retirar nenhuma capacidade do Cader
 | --- | --- | --- | --- | --- |
 | 01-icones-da-barra (H8) | app | pendente | | |
 | 02-rascunho-do-editor (H3) | app | pendente | | |
-| 03-bloqueio-do-app (H1, H2, H4, H5, H6, H7) | app | pronta | | |
+| 03-bloqueio-do-app (H1, H2, H4, H5, H6, H7) | app | pronta | | [#22](https://github.com/ton06/app-meu-caderno/pull/22) |
 
 O que cada spec entrega:
 
