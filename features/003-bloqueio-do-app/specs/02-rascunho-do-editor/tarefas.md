@@ -49,5 +49,5 @@ Código em `app/src/main/java/io/github/ton06/caderno/`; testes em `app/src/test
 
 ## Fechamento
 
-- [ ] T20 (R1, R2, R3, A1, A2, A3) Conferir num aparelho ou emulador: escrever, sair, encerrar e reabrir, tirando o app dos recentes e pela tecla Voltar; repetir com 20 mil caracteres. Se não houver aparelho, registrar como não verificado
-- [ ] T21 Rodar `scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug` e conferir os portões de qualidade da constituição
+- [ ] T20 (R1, R2, R3, A1, A2, A3) Conferir num aparelho ou emulador: escrever, sair, encerrar e reabrir, tirando o app dos recentes e pela tecla Voltar; repetir com 20 mil caracteres. Se não houver aparelho, registrar como não verificado — não verificado: sem aparelho ou emulador nesta máquina
+- [x] T21 Rodar `scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug` e conferir os portões de qualidade da constituição
