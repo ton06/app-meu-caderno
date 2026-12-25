@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: 01, implementação e depois revisão; 02 e 03, arquitetura termina spec e plano e depois implementação. Um worktree por spec em `.worktrees/`. Ordem de merge: 01, 02, 03
+- Próximo passo: 01 e 02, implementação e depois revisão; 03, arquitetura termina spec e plano e depois implementação. Um worktree por spec em `.worktrees/`. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -14,9 +14,10 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 1 | — | produto | definir a funcionalidade | kimi-k3.1-pro | `funcionalidade.md` e `sabatina.md`, commit 7c7a58e | 0 |
 | 2 | — | arquitetura | dividir em specs | claude-opus-5-6 | três specs no índice de `funcionalidade.md`, commit 45f474c | 0 |
 | 3 | 01-icones-da-barra | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit d47de17 | 0 |
-| 4 | 02-rascunho-do-editor | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
+| 4 | 02-rascunho-do-editor | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit c2f5774 | 0 |
 | 5 | 03-bloqueio-do-app | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
 | 6 | 01-icones-da-barra | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 7 | 02-rascunho-do-editor | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | em curso | 0 |
 
 ## QA
 
@@ -59,6 +60,7 @@ Recomendações do time adotadas sem resposta do usuário.
 - L3 (02): o rascunho nunca é descartado se a nota original mudar ou sumir; nota excluída volta como nota nova, e guardar não apaga em silêncio a outra versão. Motivo: princípio 1 da constituição.
 - L4 (02): um rascunho por espaço (servidor ou só no aparelho). Motivo: o texto não pode ir parar em outra conta.
 - Spec 01, P1 a P4 e D1 a D7: aba escolhida com ícone preenchido e as demais em contorno; desenhos `edit_square`, `keep`, `calendar_today` e `person` do Material Symbols (Apache 2.0), copiados para o projeto sem biblioteca nova; cores atuais mantidas; ícones de tamanho fixo. Motivos: `sabatina.md` e `plan.md` em `specs/01-icones-da-barra/`, na branch da spec.
+- Spec 02, P1 a P9 e D1 a D12: rascunho gravado durante a escrita e ao sair; "Cancelar" apaga sem perguntar, como hoje; nota original alterada vira cópia com `#cópia-em-conflito`; trocar de servidor fecha o editor, preserva o texto e avisa; rascunho em tabela nova do banco, com a primeira migração do app. Motivos: `sabatina.md` e `plan.md` em `specs/02-rascunho-do-editor/`, na branch da spec.
 
 ## Não verificado
 
