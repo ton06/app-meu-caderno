@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -67,9 +68,21 @@ class RascunhoTest {
         }
     }
 
+    private fun esperar(main: TestCoroutineScheduler, motivo: String, condicao: () -> Boolean) {
+        val limite = System.currentTimeMillis() + 3_000
+        while (true) {
+            main.runCurrent()
+            if (condicao()) return
+            if (System.currentTimeMillis() > limite) throw AssertionError("tempo esgotado: $motivo")
+            Thread.sleep(10)
+        }
+    }
+
+    private fun coletar(vm: NotasViewModel) { escopo.launch { vm.mensagens.collect { mensagens += it } } }
+
     private fun abrirVm(espacoAtivo: MutableStateFlow<String> = espaco): NotasViewModel {
         val vm = NotasViewModel(repo, espacoAtivo)
-        escopo.launch { vm.mensagens.collect { mensagens += it } }
+        coletar(vm)
         esperar("restauração inicial") { !vm.editor.value.restaurando }
         return vm
     }
@@ -142,8 +155,7 @@ class RascunhoTest {
             val vm = NotasViewModel(repo, espaco)
             assertTrue(vm.editor.value.restaurando)
             vm.abrirEditor()
-            esperar("restauração e descarte") {
-                main.scheduler.runCurrent()
+            esperar(main.scheduler, "restauração e descarte") {
                 !vm.editor.value.restaurando && vm.editor.value.troca != null
             }
 
@@ -171,5 +183,165 @@ class RascunhoTest {
 
         val reaberto = abrirVm()
         assertEquals(false, reaberto.editor.value.aberto)
+    }
+
+    @Test
+    fun guardarEReabrirDeixaUmaNotaSo() {
+        val vm = abrirVm()
+        vm.abrirEditor()
+        vm.digitar(TextFieldValue("ideia"))
+        runBlocking { vm.preservarAgora() }
+
+        val restaurado = abrirVm()
+        restaurado.guardar()
+        esperar("guardar") { !restaurado.editor.value.aberto }
+
+        val notas = runBlocking { repo.notas(ESPACO_APARELHO).first() }
+        assertEquals(listOf("ideia"), notas.map { it.conteudo })
+        assertNull(rascunho())
+
+        val reaberto = abrirVm()
+        assertEquals(false, reaberto.editor.value.aberto)
+    }
+
+    @Test
+    fun preservarAntesDaTransacaoDeGuardarGravaRascunhoEDepoisNaoRecria() {
+        runBlocking { repo.preservar(ESPACO_APARELHO, Rascunho("ideia", null)) }
+        val main = StandardTestDispatcher()
+        Dispatchers.setMain(main)
+        try {
+            val vm = NotasViewModel(repo, espaco)
+            coletar(vm)
+            esperar(main.scheduler, "restauração") { !vm.editor.value.restaurando }
+
+            vm.guardar()
+            runBlocking { vm.preservarAgora() }
+            assertEquals("ideia", rascunho()?.texto)
+
+            esperar(main.scheduler, "guardar") {
+                runBlocking { repo.notas(ESPACO_APARELHO).first() }.isNotEmpty() && !vm.editor.value.aberto
+            }
+            assertNull(rascunho())
+
+            runBlocking { vm.preservarAgora() }
+            assertNull(rascunho())
+        } finally {
+            Dispatchers.setMain(d)
+        }
+    }
+
+    @Test
+    fun preservarDepoisDeGuardarFalharGravaRascunho() {
+        val vm = abrirVm()
+        vm.abrirEditor()
+        vm.digitar(TextFieldValue("ideia"))
+        banco.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER recusa_notas BEFORE INSERT ON notas BEGIN SELECT RAISE(ABORT, 'recusa'); END",
+        )
+        vm.guardar()
+        esperar("falha de guardar") { !vm.editor.value.guardando }
+
+        assertTrue(vm.editor.value.aberto)
+        assertNull(rascunho())
+        runBlocking { vm.preservarAgora() }
+        assertEquals("ideia", rascunho()?.texto)
+    }
+
+    @Test
+    fun cancelarApagaORascunho() {
+        val vm = abrirVm()
+        vm.abrirEditor()
+        vm.digitar(TextFieldValue("ideia"))
+        runBlocking { vm.preservarAgora() }
+        assertEquals("ideia", rascunho()?.texto)
+
+        vm.fecharEditor()
+        esperar("rascunho apagado") { rascunho() == null }
+        val reaberto = abrirVm()
+        assertEquals(false, reaberto.editor.value.aberto)
+    }
+
+    @Test
+    fun descartarETrocarApagaORascunho() {
+        val nota = criar("b")
+        runBlocking { repo.preservar(ESPACO_APARELHO, Rascunho("x", null)) }
+        val vm = abrirVm()
+        vm.abrirEditor(nota)
+        assertEquals(nota.id, vm.editor.value.troca?.nota?.id)
+
+        vm.descartarETrocar()
+        esperar("editor com a outra nota") { vm.editor.value.texto.text == "b" }
+        esperar("rascunho apagado") { rascunho() == null }
+        val reaberto = abrirVm()
+        assertEquals(false, reaberto.editor.value.aberto)
+    }
+
+    @Test
+    fun excluirNotaEmEdicaoApagaORascunho() {
+        val nota = criar("a")
+        runBlocking { repo.preservar(ESPACO_APARELHO, Rascunho("a b", nota)) }
+        val vm = abrirVm()
+        assertTrue(vm.editor.value.aberto)
+
+        vm.excluir(nota)
+        esperar("editor fechado") { !vm.editor.value.aberto }
+        esperar("rascunho apagado") { rascunho() == null }
+        val reaberto = abrirVm()
+        assertEquals(false, reaberto.editor.value.aberto)
+    }
+
+    @Test
+    fun avisaAoRestaurarQuandoANotaOriginalFoiExcluida() {
+        val nota = criar("a")
+        runBlocking { repo.preservar(ESPACO_APARELHO, Rascunho("a b", nota)) }
+        runBlocking { banco.notas().apagar(ESPACO_APARELHO, nota.id) }
+
+        val vm = abrirVm()
+        val editor = vm.editor.value
+        assertTrue(editor.aberto)
+        assertNull(editor.editando)
+        assertEquals("a b", editor.texto.text)
+        esperar("aviso de nota excluída") {
+            mensagens.contains("A nota original foi excluída; o texto voltou como nota nova.")
+        }
+    }
+
+    @Test
+    fun avisaAoGuardarQuandoANotaOriginalFoiExcluida() {
+        val nota = criar("a")
+        val vm = abrirVm()
+        vm.abrirEditor(nota)
+        esperar("editor abrir") { vm.editor.value.aberto }
+        vm.digitar(TextFieldValue("a b"))
+        runBlocking { banco.notas().apagar(ESPACO_APARELHO, nota.id) }
+
+        vm.guardar()
+        esperar("guardar") { !vm.editor.value.aberto }
+        assertEquals(listOf("a b"), runBlocking { repo.notas(ESPACO_APARELHO).first() }.map { it.conteudo })
+        esperar("aviso de nota excluída") {
+            mensagens.contains("A nota original foi excluída; o texto virou uma nota nova.")
+        }
+        assertNull(rascunho())
+    }
+
+    @Test
+    fun avisaECriaCopiaQuandoANotaMudouEnquantoEditava() {
+        val nota = criar("a")
+        runBlocking { repo.preservar(ESPACO_APARELHO, Rascunho("a b", nota)) }
+        runBlocking {
+            banco.notas().gravar(banco.notas().buscar(ESPACO_APARELHO, nota.id)!!.copy(conteudo = "a c"))
+        }
+
+        val vm = abrirVm()
+        vm.guardar()
+        esperar("guardar") { !vm.editor.value.aberto }
+        val notas = runBlocking { repo.notas(ESPACO_APARELHO).first() }
+        assertEquals(2, notas.size)
+        assertEquals("a b", notas.single { it.id == nota.id }.conteudo)
+        assertEquals("a c\n\n#cópia-em-conflito", notas.single { it.id != nota.id }.conteudo)
+        esperar("aviso de cópia") {
+            mensagens.contains("Nota atualizada. A outra versão virou uma cópia com #cópia-em-conflito.")
+        }
+        assertNull(rascunho())
     }
 }

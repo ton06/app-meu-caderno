@@ -4,6 +4,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.ton06.caderno.dados.Edicao
 import io.github.ton06.caderno.dados.Rascunho
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
@@ -99,6 +100,7 @@ class NotasViewModel(
             barraAberta = false,
             espaco = espaco,
         )
+        if (r.originalExcluida) avisar("A nota original foi excluída; o texto voltou como nota nova.")
     }
 
     fun buscar(texto: String) { busca.value = texto }
@@ -119,7 +121,13 @@ class NotasViewModel(
         }
     }
 
-    fun descartarETrocar() { editor.value.troca?.let { abrir(it.nota) } }
+    fun descartarETrocar() {
+        val atual = editor.value
+        val pedido = atual.troca ?: return
+        gravacao?.cancel()
+        abrir(pedido.nota)
+        viewModelScope.launch { apagarRascunho(atual.espaco) }
+    }
 
     fun continuarEscrevendo() = editor.update { it.copy(troca = null) }
 
@@ -177,7 +185,19 @@ class NotasViewModel(
         }
     }
 
-    fun fecharEditor() { editor.value = EstadoEditor(espaco = editor.value.espaco) }
+    fun fecharEditor() {
+        val atual = editor.value
+        if (atual.restaurando) return
+        gravacao?.cancel()
+        editor.value = EstadoEditor(espaco = atual.espaco)
+        viewModelScope.launch { apagarRascunho(atual.espaco) }
+    }
+
+    private suspend fun apagarRascunho(espaco: String) {
+        withContext(Dispatchers.IO) {
+            trava.withLock { repo.preservar(espaco, null) }
+        }
+    }
 
     private fun EstadoEditor.mesmaOrigem(origem: EstadoEditor) =
         aberto && espaco == origem.espaco && editando?.id == origem.editando?.id
@@ -189,30 +209,37 @@ class NotasViewModel(
         gravacao?.cancel()
         val origem = atual
         viewModelScope.launch {
-            var ok = false
+            var aviso: String? = null
             withContext(Dispatchers.IO) {
                 trava.withLock {
                     val estado = editor.value
                     if (estado.restaurando || estado.guardando || !estado.mesmaOrigem(origem)) return@withLock
                     editor.update { it.copy(guardando = true) }
-                    ok = try {
+                    aviso = try {
                         if (origem.editando != null) {
-                            repo.editar(origem.espaco, origem.editando.id, origem.texto.text) != null
+                            when (repo.editar(origem.espaco, origem.editando.id, origem.texto.text, base = origem.editando.conteudo)) {
+                                Edicao.ATUALIZADA -> "Nota atualizada."
+                                Edicao.COM_COPIA ->
+                                    "Nota atualizada. A outra versão virou uma cópia com #cópia-em-conflito."
+                                Edicao.NOTA_NOVA -> "A nota original foi excluída; o texto virou uma nota nova."
+                                null -> null
+                            }
                         } else {
-                            repo.criar(origem.espaco, origem.texto.text) != null
+                            if (repo.criar(origem.espaco, origem.texto.text) != null) "Nota guardada." else null
                         }
                     } catch (_: android.database.SQLException) {
-                        false
+                        null
                     }
-                    if (!ok) editor.update { it.copy(guardando = false) }
+                    if (aviso == null) editor.update { it.copy(guardando = false) }
                 }
             }
-            if (ok) {
+            val texto = aviso
+            if (texto != null) {
                 val agoraEditor = editor.value
                 if (agoraEditor.mesmaOrigem(origem)) {
                     editor.value = EstadoEditor(espaco = origem.espaco)
                 }
-                avisos.send(if (origem.editando != null) "Nota atualizada." else "Nota guardada.")
+                avisos.send(texto)
             }
         }
     }

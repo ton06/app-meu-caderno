@@ -29,8 +29,8 @@ Código em `app/src/main/java/io/github/ton06/caderno/`; testes em `app/src/test
 
 ## Guardar e descartar pelo editor
 
-- [ ] T12 (R5, R6, R9, R10, A5, A7, A8, A9, A12, A13, A14) Testes: guardar e reabrir deixa uma nota só; `preservarAgora` antes da transação de guardar, ou depois de ela falhar, grava o rascunho, e depois de ela terminar não o recria; cancelar, descartar e excluir a nota em edição não deixam rascunho; avisos de nota excluída, ao restaurar e ao guardar, e de cópia — `ui/RascunhoTest.kt`
-- [ ] T13 (R5, R6, R9, R10) Implementação: `guardar` passa a `base` e traduz `Edicao` em aviso; aviso ao restaurar sem a nota original — `ui/NotasViewModel.kt`
+- [x] T12 (R5, R6, R9, R10, A5, A7, A8, A9, A12, A13, A14) Testes: guardar e reabrir deixa uma nota só; `preservarAgora` antes da transação de guardar, ou depois de ela falhar, grava o rascunho, e depois de ela terminar não o recria; cancelar, descartar e excluir a nota em edição não deixam rascunho; avisos de nota excluída, ao restaurar e ao guardar, e de cópia — `ui/RascunhoTest.kt`
+- [x] T13 (R5, R6, R9, R10) Implementação: `guardar` passa a `base` e traduz `Edicao` em aviso; aviso ao restaurar sem a nota original — `ui/NotasViewModel.kt`
 
 ## Troca de espaço
 
