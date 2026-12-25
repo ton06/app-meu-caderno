@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: 03, implementação termina a T20 e a parte automatizada da T19; depois, implementação investiga a falha de CI do commit 016bec2 com `diagnosticar-bug` e corrige a causa; só então revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge. T18 respondida pelo usuário: falta marcá-la em `tarefas.md`
+- Próximo passo: 03, implementação investiga a falha de CI do commit 016bec2 com `diagnosticar-bug`, corrige a causa e marca a T18; depois, revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge
 
 ## Tarefas
 
@@ -34,7 +34,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 21 | 02-rascunho-do-editor | implementação | trazer a main para a branch | deepseek-v4.1-flash-1214 | commit 0f8f234; conflito só no índice de `funcionalidade.md` | 0 |
 | 22 | 03-bloqueio-do-app | implementação | trazer a main para a branch e fazer a parte automatizada da T16 | deepseek-v4.1-flash-1214 | entregue, commit 4a26053; conflitos em `funcionalidade.md` e `sabatina.md`, e `onStop` unificado em `MainActivity.kt` | 0 |
 | 23 | 03-bloqueio-do-app | revisão | revisar a branch atualizada | glm-5.3 | pronto com pendências externas; T18 a T21 acrescentadas, commit 016bec2 | 0 |
-| 24 | 03-bloqueio-do-app | implementação | T20 e parte automatizada da T19 | deepseek-v4.1-flash-1214 | em curso | 1 |
+| 24 | 03-bloqueio-do-app | implementação | T20 e parte automatizada da T19 | deepseek-v4.1-flash-1214 | entregue, commit e3e15ee | 1 |
+| 25 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2 | deepseek-v4.1-flash-1214 | em curso | 1 |
 
 ## QA
 
