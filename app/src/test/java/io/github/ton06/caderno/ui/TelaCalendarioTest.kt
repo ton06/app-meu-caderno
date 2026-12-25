@@ -49,6 +49,7 @@ class TelaCalendarioTest {
         val vm = NotasViewModel(repo, MutableStateFlow(ESPACO_APARELHO))
         val relogio = { ms(22) }
         regra.setContent { TemaCaderno(Tema.CLARO) { TelaPrincipal(vm, relogio = relogio, calendario = EstadoDoCalendario(relogio)) } }
+        regra.waitUntil(5_000) { !vm.editor.value.restaurando }
         regra.onNodeWithText("Calendário").performClick()
     }
 

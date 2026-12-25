@@ -3,6 +3,7 @@ package io.github.ton06.caderno.sinc
 import io.github.ton06.caderno.dados.Configuracao
 import io.github.ton06.caderno.dados.NotaDao
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
+import io.github.ton06.caderno.dominio.TAG_DE_CONFLITO
 import io.github.ton06.caderno.rede.ErroDoServidor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.BufferOverflow
