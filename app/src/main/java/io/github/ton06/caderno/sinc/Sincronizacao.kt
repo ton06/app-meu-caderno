@@ -6,10 +6,11 @@ import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.rede.ErroDoServidor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.BufferOverflow
-import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -26,8 +27,9 @@ class Sincronizacao(
     private val trava = Mutex()
     private val _sincronizando = MutableStateFlow(false)
     val sincronizando: StateFlow<Boolean> = _sincronizando
-    private val _mensagens = MutableSharedFlow<String>(extraBufferCapacity = 8, onBufferOverflow = BufferOverflow.DROP_OLDEST)
-    val mensagens: SharedFlow<String> = _mensagens
+    // Canal: o aviso emitido com o app bloqueado (ou antes de a tela existir) espera quem coletar depois (D10).
+    private val _mensagens = Channel<String>(8, BufferOverflow.DROP_OLDEST)
+    val mensagens: Flow<String> = _mensagens.receiveAsFlow()
 
     /** Devolve o erro, se houve; `null` quando deu certo ou não há servidor ativo. */
     suspend fun executar(avisarErro: Boolean = false): ErroDoServidor? {
@@ -38,11 +40,11 @@ class Sincronizacao(
             _sincronizando.value = true
             try {
                 val r = withContext(Dispatchers.IO) { Sincronizador(dao, cliente).sincronizar(espaco) }
-                r.avisos.distinct().forEach { _mensagens.tryEmit(it) }
-                if (r.copias > 0) _mensagens.tryEmit("${r.copias} cópia(s) em conflito criadas; procure por $TAG_DE_CONFLITO.")
+                r.avisos.distinct().forEach { _mensagens.trySend(it) }
+                if (r.copias > 0) _mensagens.trySend("${r.copias} cópia(s) em conflito criadas; procure por $TAG_DE_CONFLITO.")
                 null
             } catch (e: ErroDoServidor) {
-                if (avisarErro || e !is ErroDoServidor.Inacessivel) _mensagens.tryEmit("Sincronização: ${e.message}")
+                if (avisarErro || e !is ErroDoServidor.Inacessivel) _mensagens.trySend("Sincronização: ${e.message}")
                 e
             } finally {
                 _sincronizando.value = false

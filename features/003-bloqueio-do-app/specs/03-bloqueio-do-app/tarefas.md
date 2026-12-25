@@ -9,37 +9,37 @@ Caminhos de código a partir de `app/src/main/java/io/github/ton06/caderno/`; de
 
 ## Preparação
 
-- [ ] T01 (R1, R16) Preferência com `ligado` e `desativacaoPorAvisar`, ambos falsos por padrão — `dados/PreferenciaDeBloqueio.kt`, `CadernoApp.kt`
+- [x] T01 (R1, R16) Preferência com `ligado` e `desativacaoPorAvisar`, ambos falsos por padrão — `dados/PreferenciaDeBloqueio.kt`, `CadernoApp.kt`
 
 ## Regras do bloqueio
 
 De T02 a T05, escreva um caso, veja falhar e faça em T06 o mínimo para ele passar, antes do próximo.
 
-- [ ] T02 (R1, R3, R4, R5, A2, A3, A4, A5) Teste: vem desligado; ligar e desligar só com resposta positiva; cancelar não muda nada; resposta sem pedido é ignorada; uma confirmação não serve duas vezes; sem bloqueio de tela não liga, nem se ele sumir durante a confirmação — `ui/BloqueioViewModelTest.kt`
-- [ ] T03 (R6, R7, R8, A6, A7, A8, A9, A10) Teste, com relógio falso: ViewModel novo começa bloqueado; 29.999 ms não bloqueia e 30.000 ms bloqueia; com o relógio padrão, mudar a data do sistema não altera o prazo; confirmação demorada e bem-sucedida deixa o app aberto — `ui/BloqueioViewModelTest.kt`
-- [ ] T04 (R10, R11, A14) Teste: oferece uma vez por bloqueio; cancelar várias vezes mantém bloqueado e aceita novo pedido — `ui/BloqueioViewModelTest.kt`
-- [ ] T05 (R15, R16, A19, A20, A21) Teste: com bloqueio de tela, continua ligado; sem ele, desliga e avisa na criação, na volta e ao tocar em "Desbloquear"; o aviso reaparece em um ViewModel novo até ser fechado — `ui/BloqueioViewModelTest.kt`
-- [ ] T06 (R1, R3, R4, R5, R6, R7, R8, R10, R11, R15, R16) Implementação — `ui/BloqueioViewModel.kt`
+- [x] T02 (R1, R3, R4, R5, A2, A3, A4, A5) Teste: vem desligado; ligar e desligar só com resposta positiva; cancelar não muda nada; resposta sem pedido é ignorada; uma confirmação não serve duas vezes; sem bloqueio de tela não liga, nem se ele sumir durante a confirmação — `ui/BloqueioViewModelTest.kt`
+- [x] T03 (R6, R7, R8, A6, A7, A8, A9, A10) Teste, com relógio falso: ViewModel novo começa bloqueado; 29.999 ms não bloqueia e 30.000 ms bloqueia; com o relógio padrão, mudar a data do sistema não altera o prazo; confirmação demorada e bem-sucedida deixa o app aberto — `ui/BloqueioViewModelTest.kt`
+- [x] T04 (R10, R11, A14) Teste: oferece uma vez por bloqueio; cancelar várias vezes mantém bloqueado e aceita novo pedido — `ui/BloqueioViewModelTest.kt`
+- [x] T05 (R15, R16, A19, A20, A21) Teste: com bloqueio de tela, continua ligado; sem ele, desliga e avisa na criação, na volta e ao tocar em "Desbloquear"; o aviso reaparece em um ViewModel novo até ser fechado — `ui/BloqueioViewModelTest.kt`
+- [x] T06 (R1, R3, R4, R5, R6, R7, R8, R10, R11, R15, R16) Implementação — `ui/BloqueioViewModel.kt`
 
 ## Tela bloqueada
 
-- [ ] T07 (R9, R13, A12, A13, A17) Teste: bloqueado, só existem o nome, o texto e o botão; Ctrl+N e `/` não agem; o diálogo de exclusão some sem excluir; desbloqueado, voltam a mesma aba, o mês do calendário e o texto do editor; os dois avisos aparecem e fecham — `ui/TelaBloqueadaTest.kt`
-- [ ] T08 (R5, R9, R10, R13, R16) Implementação: `ComBloqueio`, tela bloqueada e avisos — `ui/TelaBloqueada.kt`
+- [x] T07 (R9, R13, A12, A13, A17) Teste: bloqueado, só existem o nome, o texto e o botão; Ctrl+N e `/` não agem; o diálogo de exclusão some sem excluir; desbloqueado, voltam a mesma aba, o mês do calendário e o texto do editor; os dois avisos aparecem e fecham — `ui/TelaBloqueadaTest.kt`
+- [x] T08 (R5, R9, R10, R13, R16) Implementação: `ComBloqueio`, tela bloqueada e avisos — `ui/TelaBloqueada.kt`
 
 ## Ligação com o Android
 
-- [ ] T09 (R3, R6, R7, R10, R11, R12, R14, R17, R18, A6, A11, A14, A15, A16, A18, A22, A23) Teste, com `ShadowKeyguardManager` e `receiveResult`: abre bloqueada e pede a confirmação uma vez; resposta positiva desbloqueia; recriar a tela não bloqueia nem pede de novo; Voltar sai do app; `FLAG_SECURE` acompanha a opção, inclusive em um diálogo; a foto escolhida após 30 segundos é usada — `BloqueioNaActivityTest.kt`
-- [ ] T10 (R3, R6, R7, R8, R10, R12, R13, R14, R17, R18) Implementação: ViewModel, `registerForActivityResult`, `onStart`, `onStop` com `aoSair()` primeiro, `FLAG_SECURE` antes do `setContent`, `EstadoDoCalendario` fora do bloqueio — `MainActivity.kt`
+- [x] T09 (R3, R6, R7, R10, R11, R12, R14, R17, R18, A6, A11, A14, A15, A16, A18, A22, A23) Teste, com `ShadowKeyguardManager` e `receiveResult`: abre bloqueada e pede a confirmação uma vez; resposta positiva desbloqueia; recriar a tela não bloqueia nem pede de novo; Voltar sai do app; `FLAG_SECURE` acompanha a opção, inclusive em um diálogo; a foto escolhida após 30 segundos é usada — `BloqueioNaActivityTest.kt`
+- [x] T10 (R3, R6, R7, R8, R10, R12, R13, R14, R17, R18) Implementação: ViewModel, `registerForActivityResult`, `onStart`, `onStop` com `aoSair()` primeiro, `FLAG_SECURE` antes do `setContent`, `EstadoDoCalendario` fora do bloqueio — `MainActivity.kt`
 
 ## Opção no Perfil
 
-- [ ] T11 (R2, A2) Teste: a opção mostra o estado e os textos, tem nome acessível, e tocar pede a mudança sem trocar o estado sozinha; sem o parâmetro, não aparece — `ui/TelaPerfilTest.kt`
-- [ ] T12 (R2) Implementação — `ui/TelaPerfil.kt`, `ui/TelaPrincipal.kt`, `MainActivity.kt`
+- [x] T11 (R2, A2) Teste: a opção mostra o estado e os textos, tem nome acessível, e tocar pede a mudança sem trocar o estado sozinha; sem o parâmetro, não aparece — `ui/TelaPerfilTest.kt`
+- [x] T12 (R2) Implementação — `ui/TelaPerfil.kt`, `ui/TelaPrincipal.kt`, `MainActivity.kt`
 
 ## Sincronização
 
-- [ ] T13 [P] (R19, R20, A24, A25) Teste: com o bloqueio ligado na preferência, a sincronização atualiza as notas; um aviso emitido sem ninguém ouvindo chega a quem ouvir depois, uma única vez — `sinc/AvisosDaSincronizacaoTest.kt`
-- [ ] T14 (R20) Implementação, depois de T13: canal no lugar do `MutableSharedFlow` — `sinc/Sincronizacao.kt`
+- [x] T13 [P] (R19, R20, A24, A25) Teste: com o bloqueio ligado na preferência, a sincronização atualiza as notas; um aviso emitido sem ninguém ouvindo chega a quem ouvir depois, uma única vez — `sinc/AvisosDaSincronizacaoTest.kt`
+- [x] T14 (R20) Implementação, depois de T13: canal no lugar do `MutableSharedFlow` — `sinc/Sincronizacao.kt`
 
 ## Conferência em aparelho e com a spec 02
 
@@ -58,4 +58,4 @@ De T02 a T05, escreva um caso, veja falhar e faça em T06 o mínimo para ele pas
 
 ## Fechamento
 
-- [ ] T17 Rodar a suíte completa e os portões da constituição: `scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug`
+- [x] T17 Rodar a suíte completa e os portões da constituição: `scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug`

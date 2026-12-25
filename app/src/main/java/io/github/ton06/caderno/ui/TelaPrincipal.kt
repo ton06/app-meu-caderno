@@ -66,6 +66,8 @@ fun TelaPrincipal(
     presenca: Armazem? = null,
     aparencia: AparenciaViewModel? = null,
     foto: FotoViewModel? = null,
+    bloqueio: Boolean? = null,
+    aoMudarBloqueio: () -> Unit = {},
 ) {
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(vm) { mostrarMensagens(vm, snackbar) }
@@ -171,7 +173,12 @@ fun TelaPrincipal(
             tela == Tela.NOTAS && aba == Aba.PERFIL && presenca != null -> {
                 val lista by (servidor?.servidores ?: remember { MutableStateFlow(emptyList()) }).collectAsStateWithLifecycle()
                 val nome = lista.firstOrNull { it.espaco == espaco }?.usuario ?: "Só no aparelho"
-                TelaPerfil(vm, nome, presenca, relogio, padding, foto, aoAbrirAparencia = aparencia?.let { { tela = Tela.APARENCIA } })
+                TelaPerfil(
+                    vm, nome, presenca, relogio, padding, foto,
+                    aoAbrirAparencia = aparencia?.let { { tela = Tela.APARENCIA } },
+                    bloqueio = bloqueio,
+                    aoMudarBloqueio = aoMudarBloqueio,
+                )
             }
             tela == Tela.NOTAS && aba == Aba.CALENDARIO -> TelaCalendario(vm, calendario, padding) { nota ->
                 vm.abrirEditor(nota)
