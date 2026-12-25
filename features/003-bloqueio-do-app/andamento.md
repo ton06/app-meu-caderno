@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento
-- Próximo passo: 01, 02 e 03, implementação e depois revisão. Antes da revisão da 03, produto ajusta C8 e o reconhecimento facial em `funcionalidade.md`, na branch da 03 (L1 e L5). Um worktree por spec em `.worktrees/`. Ordem de merge: 01, 02, 03
+- Situação: em andamento; a 02 espera o usuário, porque a sessão dela caiu duas vezes
+- Próximo passo: 01 e 03, implementação retomada e depois revisão; 02, retomar a implementação quando o usuário responder, a partir do que está sem commit em `.worktrees/02-rascunho-do-editor`. Antes da revisão da 03, produto ajusta C8 e o reconhecimento facial em `funcionalidade.md`, na branch da 03 (L1 e L5). Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -16,10 +16,12 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 3 | 01-icones-da-barra | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit d47de17 | 0 |
 | 4 | 02-rascunho-do-editor | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit c2f5774 | 0 |
 | 5 | 03-bloqueio-do-app | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md`, `tarefas.md` e pesquisa em `docs/pesquisas/`, commit 04ca491 | 0 |
-| 6 | 01-icones-da-barra | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 6 | 01-icones-da-barra | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); commits 7f9a918 a 0621a16 | 0 |
 | 7 | 02-rascunho-do-editor | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu antes de alterar arquivos; sem commit | 0 |
-| 8 | 02-rascunho-do-editor | implementação | implementar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | em curso | 0 |
-| 9 | 03-bloqueio-do-app | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 8 | 02-rascunho-do-editor | implementação | implementar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); arquivos alterados no worktree, sem commit | 0 |
+| 9 | 03-bloqueio-do-app | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); sem commit | 0 |
+| 10 | 01-icones-da-barra | implementação | terminar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 11 | 03-bloqueio-do-app | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
 
 ## QA
 
