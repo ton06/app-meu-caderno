@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
-- Situação: esperando o usuário: autorização do merge do PR #23 (01)
-- Próximo passo: 01, merge do PR #23 quando o usuário autorizar; 02, PR #24 aberto, atualizar com a main depois do merge da 01 e pedir a autorização; 03, PR #22 aberto, espera o merge da 01 e da 02 e a T16. Ordem de merge: 01, 02, 03
+- Situação: em andamento; 01 concluída com o merge do PR #23
+- Próximo passo: 02, PR #24 aberto, atualizar a branch com a main e pedir a autorização do merge; 03, PR #22 aberto, espera o merge da 01 e da 02 e a T16. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -39,6 +39,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 | Spec | Deploy | Resultado | Bugs |
 | --- | --- | --- | --- |
 | — (PR #21) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
+| 01-icones-da-barra (PR #23) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
 
 ## Decisões do usuário
 
@@ -49,6 +50,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: retomar a implementação da spec 02 depois da segunda queda de sessão.
 - 2026-12-25: interromper as sessões paradas, retomar a 01 em sessão nova e acionar a revisão da 02 (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
 - 2026-12-25: seguir depois da parada da condução entre 11:17 e 15:07, de causa desconhecida; as sessões 16 e 17 ficaram esperando permissão nesse intervalo e continuam em curso. Nenhum merge autorizado.
+- 2026-12-25: merge do PR #23 (ícones da barra) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
 
 ## Assumidas
 
