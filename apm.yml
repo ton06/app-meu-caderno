@@ -9,9 +9,10 @@ author: Wellington Oliveira Agostinho
 targets:
   - claude
   - copilot
+  - opencode
 dependencies:
   apm:
-    - ton06/apm-base#v0.1.3
+    - ton06/apm-base#v0.4.0
   mcp: []
 includes: auto
 scripts: {}

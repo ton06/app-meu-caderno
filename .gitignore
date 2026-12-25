@@ -9,6 +9,8 @@ apm_modules/
 /.claude/skills/
 /.claude/commands/
 /.claude/rules/
+/.opencode/agents/
+/.opencode/commands/
 /.github/agents/
 /.github/instructions/
 /.github/prompts/
