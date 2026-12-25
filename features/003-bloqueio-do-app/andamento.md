@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: 01, implementação termina e depois revisão; 02, implementação retomada a partir dos arquivos sem commit em `.worktrees/02-rascunho-do-editor` e depois revisão; 03, revisão. Ordem de merge: 01, 02, 03
+- Próximo passo: 01 e 02, implementação termina e depois revisão; 03, abrir o PR, que só entra depois do merge da 01 e da 02 e da T16. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -23,8 +23,9 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 10 | 01-icones-da-barra | implementação | terminar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
 | 11 | 03-bloqueio-do-app | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | entregue, commit 17454a3 | 0 |
 | 12 | 03-bloqueio-do-app | produto | ajustar C8 e o reconhecimento facial na funcionalidade | kimi-k3.1-pro | `funcionalidade.md` e `sabatina.md`, commit c40319c | 0 |
-| 13 | 03-bloqueio-do-app | revisão | revisar a implementação | glm-5.3 | em curso | 0 |
+| 13 | 03-bloqueio-do-app | revisão | revisar a implementação | glm-5.3 | aprovada em c40319c, sem tarefas novas; T15 e T16 pendentes | 0 |
 | 14 | 02-rascunho-do-editor | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 15 | 03-bloqueio-do-app | implementação | abrir o PR | deepseek-v4.1-flash-1214 | em curso | 0 |
 
 ## QA
 
@@ -75,4 +76,6 @@ Recomendações do time adotadas sem resposta do usuário.
 
 ## Não verificado
 
-- Nada registrado ainda.
+- 03, T15: digital, desenho, PIN, senha, recentes, capturas e atualização por cima da versão publicada. Como conferir: uma pessoa, em aparelho real, com a lista da T15 em `tarefas.md` da spec.
+- 03, T16: rascunho e bloqueio juntos. Como conferir: depois do merge da 02, com teste e em aparelho.
+- 03: a revisão não rodou a suíte; conferiu os resultados gravados no worktree e o CI da branch.
