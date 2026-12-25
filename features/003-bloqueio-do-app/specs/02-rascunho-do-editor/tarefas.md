@@ -24,8 +24,8 @@ Código em `app/src/main/java/io/github/ton06/caderno/`; testes em `app/src/test
 - [x] T07 (R1) Ajustar os testes de tela que usam o editor para esperar `restaurando` ficar falso — `ui/TelaNotasTest.kt`, `ui/BarraDeFormatacaoTest.kt`, `ui/TelaCalendarioTest.kt`, `ui/TelaPerfilTest.kt`, `ui/BotaoDaContaTest.kt`
 - [x] T08 (R1, R2, R3, R11, A1, A2, A3, A16) Testes: `preservarAgora` e reabrir, com nota nova e existente; texto idêntico, cursor no fim, barra recolhida; gravação sem sair do app em até 1 s; editor sem mudança não volta — `ui/RascunhoTest.kt`
 - [x] T09 (R1, R2, R3, R11) Implementação: `espaco`, `restaurando` e `guardando` no estado, restauração, gravação com espera de 500 ms e `preservarAgora`, conforme D4 a D7 e D9 — `ui/NotasViewModel.kt`
-- [ ] T10 (R12, A17) Teste: `abrirEditor` chamado logo após criar o ViewModel mostra a pergunta de descarte e mantém o rascunho — `ui/RascunhoTest.kt`
-- [ ] T11 (R12) Implementação: `abrirEditor` espera a restauração — `ui/NotasViewModel.kt`
+- [x] T10 (R12, A17) Teste: `abrirEditor` chamado logo após criar o ViewModel mostra a pergunta de descarte e mantém o rascunho — `ui/RascunhoTest.kt`
+- [x] T11 (R12) Implementação: `abrirEditor` espera a restauração — `ui/NotasViewModel.kt`
 
 ## Guardar e descartar pelo editor
 

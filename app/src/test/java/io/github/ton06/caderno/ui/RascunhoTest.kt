@@ -5,6 +5,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import io.github.ton06.caderno.dados.BancoCaderno
+import io.github.ton06.caderno.dados.Rascunho
 import io.github.ton06.caderno.dados.RepositorioDeNotas
 import io.github.ton06.caderno.dominio.ESPACO_APARELHO
 import io.github.ton06.caderno.dominio.Nota
@@ -17,11 +18,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -128,6 +131,33 @@ class RascunhoTest {
 
         val reaberto = abrirVm()
         assertEquals("digitado", reaberto.editor.value.texto.text)
+    }
+
+    @Test
+    fun abrirEditorDuranteRestauracaoPedeDescarteEEncerraRascunho() {
+        runBlocking { repo.preservar(ESPACO_APARELHO, Rascunho("x", null)) }
+        val main = StandardTestDispatcher()
+        Dispatchers.setMain(main)
+        try {
+            val vm = NotasViewModel(repo, espaco)
+            assertTrue(vm.editor.value.restaurando)
+            vm.abrirEditor()
+            esperar("restauração e descarte") {
+                main.scheduler.runCurrent()
+                !vm.editor.value.restaurando && vm.editor.value.troca != null
+            }
+
+            assertNotNull(vm.editor.value.troca)
+            assertEquals("x", vm.editor.value.texto.text)
+            assertEquals("x", rascunho()?.texto)
+
+            vm.continuarEscrevendo()
+            assertNull(vm.editor.value.troca)
+            assertTrue(vm.editor.value.aberto)
+            assertEquals("x", vm.editor.value.texto.text)
+        } finally {
+            Dispatchers.setMain(d)
+        }
     }
 
     @Test
