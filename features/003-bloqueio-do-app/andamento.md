@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: 03, revisão da branch atualizada; depois, copiar este andamento para a branch do PR #22 e pedir a autorização do merge
+- Próximo passo: 03, implementação faz a T20 e a parte automatizada da T19; depois, revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge. T18 espera o usuário confirmar as decisões assumidas
 
 ## Tarefas
 
@@ -33,7 +33,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 20 | 02-rascunho-do-editor | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #24](https://github.com/ton06/app-meu-caderno/pull/24), commit 2e0288d | 0 |
 | 21 | 02-rascunho-do-editor | implementação | trazer a main para a branch | deepseek-v4.1-flash-1214 | commit 0f8f234; conflito só no índice de `funcionalidade.md` | 0 |
 | 22 | 03-bloqueio-do-app | implementação | trazer a main para a branch e fazer a parte automatizada da T16 | deepseek-v4.1-flash-1214 | entregue, commit 4a26053; conflitos em `funcionalidade.md` e `sabatina.md`, e `onStop` unificado em `MainActivity.kt` | 0 |
-| 23 | 03-bloqueio-do-app | revisão | revisar a branch atualizada | glm-5.3 | em curso | 0 |
+| 23 | 03-bloqueio-do-app | revisão | revisar a branch atualizada | glm-5.3 | pronto com pendências externas; T18 a T21 acrescentadas, commit 016bec2 | 0 |
+| 24 | 03-bloqueio-do-app | implementação | T20 e parte automatizada da T19 | deepseek-v4.1-flash-1214 | em curso | 1 |
 
 ## QA
 
@@ -87,6 +88,7 @@ Recomendações do time adotadas sem resposta do usuário.
 - L5 (03): aceitar o limite do Android na proteção contra capturas e ajustar C8, que pede 100% das telas. Motivo: a pesquisa da 03 mostra que o Google declara falhas dela em alguns aparelhos.
 - Spec 03, P1 a P13 e D1 a D11: confirmação pela tela do próprio Android, sem biblioteca nova; o prazo conta desde que o app deixa de estar visível; no Android 11 ou anterior, sair com Voltar já bloqueia; a tela bloqueada mostra só nome, texto e botão; avisos da sincronização esperam o desbloqueio. Motivos: `sabatina.md` e `plan.md` em `specs/03-bloqueio-do-app/`, na branch da spec.
 - P16 e P17: C8 e o reconhecimento facial ajustados ao que o Android permite (L1 e L5). Motivos: `sabatina.md` da funcionalidade, Rodada 3, na branch da 03.
+- T21 (03): a spec continua `pronta` no índice com o PR #22 aberto. Motivo: é o fechamento previsto na etapa de PR, e o índice só chega à main com o merge.
 
 ## Não verificado
 
