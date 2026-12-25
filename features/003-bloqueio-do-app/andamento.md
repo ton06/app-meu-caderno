@@ -31,6 +31,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 18 | 01-icones-da-barra | revisão | revisar a implementação | glm-5.3 | aprovada em 6fe23f7, sem tarefas novas | 0 |
 | 19 | 01-icones-da-barra | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #23](https://github.com/ton06/app-meu-caderno/pull/23), commit 933b6c7 | 0 |
 | 20 | 02-rascunho-do-editor | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #24](https://github.com/ton06/app-meu-caderno/pull/24), commit 2e0288d | 0 |
+| 21 | 02-rascunho-do-editor | implementação | trazer a main para a branch | deepseek-v4.1-flash-1214 | em curso | 0 |
 
 ## QA
 
