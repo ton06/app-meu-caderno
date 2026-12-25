@@ -32,6 +32,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 19 | 01-icones-da-barra | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #23](https://github.com/ton06/app-meu-caderno/pull/23), commit 933b6c7 | 0 |
 | 20 | 02-rascunho-do-editor | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #24](https://github.com/ton06/app-meu-caderno/pull/24), commit 2e0288d | 0 |
 | 21 | 02-rascunho-do-editor | implementação | trazer a main para a branch | deepseek-v4.1-flash-1214 | commit 0f8f234; conflito só no índice de `funcionalidade.md` | 0 |
+| 22 | 03-bloqueio-do-app | implementação | trazer a main para a branch e fazer a parte automatizada da T16 | deepseek-v4.1-flash-1214 | em curso | 0 |
 
 ## QA
 
