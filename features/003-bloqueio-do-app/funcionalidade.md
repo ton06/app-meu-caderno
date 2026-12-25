@@ -87,7 +87,7 @@ O bloqueio acrescenta privacidade ao app sem retirar nenhuma capacidade do Cader
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
 | 01-icones-da-barra (H8) | app | pendente | | |
-| 02-rascunho-do-editor (H3) | app | pendente | | |
+| 02-rascunho-do-editor (H3) | app | em andamento | | |
 | 03-bloqueio-do-app (H1, H2, H4, H5, H6, H7) | app | pendente | | |
 
 O que cada spec entrega:
