@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: 01, implementação termina as tarefas a partir da branch e do worktree, e depois revisão; 02, revisão; 03, PR #22 aberto, espera o merge da 01 e da 02 e a T16. Ordem de merge: 01, 02, 03
+- Próximo passo: 01 e 02, revisão e depois PR; 03, PR #22 aberto, espera o merge da 01 e da 02 e a T16. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -26,8 +26,9 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 13 | 03-bloqueio-do-app | revisão | revisar a implementação | glm-5.3 | aprovada em c40319c, sem tarefas novas; T15 e T16 pendentes | 0 |
 | 14 | 02-rascunho-do-editor | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | entregue, commit 6ba973e | 0 |
 | 15 | 03-bloqueio-do-app | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #22](https://github.com/ton06/app-meu-caderno/pull/22), commit 4054585 | 0 |
-| 16 | 01-icones-da-barra | implementação | terminar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 16 | 01-icones-da-barra | implementação | terminar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | entregue, commit 6fe23f7 | 0 |
 | 17 | 02-rascunho-do-editor | revisão | revisar a implementação | glm-5.3 | em curso | 0 |
+| 18 | 01-icones-da-barra | revisão | revisar a implementação | glm-5.3 | em curso | 0 |
 
 ## QA
 
