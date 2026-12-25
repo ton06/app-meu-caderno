@@ -133,22 +133,27 @@ class BarraInferiorTest {
 
     /** Confere que a área do ícone só tem o par de cores da barra, com antisserrilhado entre elas. */
     private fun conferirCores(bmp: Bitmap, r: Regiao, fg: Int, bgEsperado: Int, bgOutro: Int): String? {
-        var icone = 0
+        var tinta = 0
         var fundo = 0
         var estranhas = 0
         var exemplo = 0
+        var maisForte = 0
+        var maiorDistancia = -1.0
         for (y in r.topo until r.base) {
             for (x in r.esquerda until r.direita) {
                 val p = bmp.getPixel(x, y)
-                if (distancia(p, fg) <= 24) {
-                    icone++
-                    continue
-                }
-                if (distancia(p, bgEsperado) <= 24) {
+                val dEsperado = distancia(p, bgEsperado)
+                val dOutro = distancia(p, bgOutro)
+                if (dEsperado <= 24) {
                     fundo++
                     continue
                 }
-                if (distancia(p, bgOutro) <= 24) continue
+                if (dOutro <= 24) continue
+                val dFundo = minOf(dEsperado, dOutro)
+                if (dFundo > maiorDistancia) {
+                    maiorDistancia = dFundo
+                    maisForte = p
+                }
                 val anti = minOf(
                     distanciaAoSegmento(p, fg, bgEsperado),
                     distanciaAoSegmento(p, fg, bgOutro),
@@ -157,13 +162,15 @@ class BarraInferiorTest {
                 if (anti > 24) {
                     estranhas++
                     if (exemplo == 0) exemplo = p
+                } else {
+                    tinta++
                 }
             }
         }
         return when {
-            icone < 5 -> "ícone sem a cor esperada #${Integer.toHexString(fg)}"
-            fundo < 5 -> "fundo sem a cor esperada #${Integer.toHexString(bgEsperado)}"
             estranhas > 0 -> "cor fora do par esperado: $estranhas px, ex #${Integer.toHexString(exemplo)}"
+            tinta < 5 -> "ícone sem cor esperada #${Integer.toHexString(fg)}, pixel mais forte #${Integer.toHexString(maisForte)}"
+            fundo < 5 -> "fundo sem a cor esperada #${Integer.toHexString(bgEsperado)}"
             else -> null
         }
     }
