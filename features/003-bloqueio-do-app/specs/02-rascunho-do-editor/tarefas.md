@@ -34,8 +34,8 @@ Código em `app/src/main/java/io/github/ton06/caderno/`; testes em `app/src/test
 
 ## Troca de espaço
 
-- [ ] T14 (R7, R8, R9, A10, A11, A20) Testes: trocar fecha o editor, avisa e preserva; voltar restaura; guardar em cada espaço grava só nele; trocar durante guardar não fecha o editor do espaço novo; mover as notas do aparelho não leva o rascunho — `ui/RascunhoTest.kt`
-- [ ] T15 (R7, R8) Implementação: troca de espaço conforme D10 — `ui/NotasViewModel.kt`
+- [x] T14 (R7, R8, R9, A10, A11, A20) Testes: trocar fecha o editor, avisa e preserva; voltar restaura; guardar em cada espaço grava só nele; trocar durante guardar não fecha o editor do espaço novo; mover as notas do aparelho não leva o rascunho — `ui/RascunhoTest.kt`
+- [x] T15 (R7, R8) Implementação: troca de espaço conforme D10 — `ui/NotasViewModel.kt`
 
 ## Falha ao gravar
 

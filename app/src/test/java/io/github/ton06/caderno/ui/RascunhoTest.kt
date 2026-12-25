@@ -32,6 +32,9 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -90,6 +93,8 @@ class RascunhoTest {
     private fun criar(texto: String): Nota = runBlocking { repo.criar(ESPACO_APARELHO, texto)!! }
 
     private fun rascunho(espaco: String = ESPACO_APARELHO) = runBlocking { repo.rascunho(espaco) }
+
+    private fun notas(espaco: String) = runBlocking { repo.notas(espaco).first() }
 
     @Test
     fun notaNovaVoltaComTextoIdenticoCursorNoFimEBarraRecolhida() {
@@ -343,5 +348,118 @@ class RascunhoTest {
             mensagens.contains("Nota atualizada. A outra versão virou uma cópia com #cópia-em-conflito.")
         }
         assertNull(rascunho())
+    }
+
+    @Test
+    fun trocarDeEspacoPreservaAvisaEFechaEVoltarRestaura() {
+        val vm = abrirVm()
+        vm.abrirEditor()
+        vm.digitar(TextFieldValue("x"))
+
+        espaco.value = "servidor:x"
+        esperar("troca para servidor") {
+            vm.editor.value.espaco == "servidor:x" && !vm.editor.value.restaurando
+        }
+        assertEquals(false, vm.editor.value.aberto)
+        assertEquals("x", rascunho(ESPACO_APARELHO)?.texto)
+        assertNull(rascunho("servidor:x"))
+        esperar("aviso de troca") {
+            mensagens.contains("O texto não guardado ficou como rascunho no espaço anterior.")
+        }
+
+        espaco.value = ESPACO_APARELHO
+        esperar("volta para o aparelho") {
+            vm.editor.value.espaco == ESPACO_APARELHO && !vm.editor.value.restaurando
+        }
+        assertTrue(vm.editor.value.aberto)
+        assertEquals("x", vm.editor.value.texto.text)
+    }
+
+    @Test
+    fun guardarEmCadaEspacoGravaSoNoSeu() {
+        val vm = abrirVm()
+        vm.abrirEditor()
+        vm.digitar(TextFieldValue("texto do aparelho"))
+
+        espaco.value = "servidor:x"
+        esperar("troca para servidor") { vm.editor.value.espaco == "servidor:x" && !vm.editor.value.restaurando }
+        vm.abrirEditor()
+        vm.digitar(TextFieldValue("texto do servidor"))
+
+        espaco.value = ESPACO_APARELHO
+        esperar("rascunho do aparelho") {
+            vm.editor.value.espaco == ESPACO_APARELHO && !vm.editor.value.restaurando &&
+                vm.editor.value.texto.text == "texto do aparelho"
+        }
+        vm.guardar()
+        esperar("guardar aparelho") { !vm.editor.value.aberto }
+
+        espaco.value = "servidor:x"
+        esperar("rascunho do servidor") {
+            vm.editor.value.espaco == "servidor:x" && !vm.editor.value.restaurando &&
+                vm.editor.value.texto.text == "texto do servidor"
+        }
+        vm.guardar()
+        esperar("guardar servidor") { !vm.editor.value.aberto }
+
+        assertEquals(listOf("texto do aparelho"), notas(ESPACO_APARELHO).map { it.conteudo })
+        assertEquals(listOf("texto do servidor"), notas("servidor:x").map { it.conteudo })
+        assertNull(rascunho(ESPACO_APARELHO))
+        assertNull(rascunho("servidor:x"))
+    }
+
+    @Test
+    fun trocarDuranteGuardarNaoFechaOEditorDoEspacoNovo() {
+        val entrou = CountDownLatch(1)
+        val liberado = CountDownLatch(1)
+        val bloquear = AtomicBoolean(false)
+        repo = RepositorioDeNotas(
+            banco.notas(),
+            relogio = {
+                if (bloquear.get()) {
+                    entrou.countDown()
+                    liberado.await(3, TimeUnit.SECONDS)
+                }
+                agora++
+            },
+            novoId = { "id${++proximoId}" },
+        )
+        runBlocking { repo.preservar("servidor:x", Rascunho("rascunho do servidor", null)) }
+        val vm = abrirVm()
+        vm.abrirEditor()
+        vm.digitar(TextFieldValue("texto do aparelho"))
+        bloquear.set(true)
+
+        vm.guardar()
+        assertTrue(entrou.await(1, TimeUnit.SECONDS))
+        espaco.value = "servidor:x"
+        Thread.sleep(50)
+        liberado.countDown()
+
+        esperar("editor do servidor aberto") {
+            vm.editor.value.espaco == "servidor:x" && !vm.editor.value.restaurando &&
+                vm.editor.value.aberto && vm.editor.value.texto.text == "rascunho do servidor"
+        }
+        assertEquals(listOf("texto do aparelho"), notas(ESPACO_APARELHO).map { it.conteudo })
+        assertEquals("rascunho do servidor", rascunho("servidor:x")?.texto)
+    }
+
+    @Test
+    fun moverNotasDoAparelhoNaoLevaORascunho() {
+        val nota = criar("a")
+        runBlocking { repo.preservar(ESPACO_APARELHO, Rascunho("a b", nota)) }
+        runBlocking { repo.moverDoAparelho("servidor:x") }
+
+        assertEquals(listOf("a"), notas("servidor:x").map { it.conteudo })
+        assertNull(rascunho("servidor:x"))
+        assertEquals("a b", rascunho(ESPACO_APARELHO)?.texto)
+
+        val vm = abrirVm()
+        assertTrue(vm.editor.value.aberto)
+        assertNull(vm.editor.value.editando)
+        assertEquals("a b", vm.editor.value.texto.text)
+        esperar("aviso de nota excluída") {
+            mensagens.contains("A nota original foi excluída; o texto voltou como nota nova.")
+        }
     }
 }

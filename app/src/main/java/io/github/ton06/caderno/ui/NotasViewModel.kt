@@ -71,7 +71,15 @@ class NotasViewModel(
     private var gravacao: Job? = null
 
     init {
-        viewModelScope.launch { restaurar(espacoAtivo.value) }
+        viewModelScope.launch {
+            var anterior: String? = null
+            espacoAtivo.collect { novo ->
+                val velho = anterior
+                if (novo == velho) return@collect
+                anterior = novo
+                if (velho == null) restaurar(novo) else trocarEspaco(velho, novo)
+            }
+        }
     }
 
     val estado: StateFlow<EstadoNotas> = combine(
@@ -101,6 +109,17 @@ class NotasViewModel(
             espaco = espaco,
         )
         if (r.originalExcluida) avisar("A nota original foi excluída; o texto voltou como nota nova.")
+    }
+
+    private suspend fun trocarEspaco(anterior: String, novo: String) {
+        gravacao?.cancel()
+        val atual = editor.value
+        if (atual.espaco == anterior && !atual.restaurando) {
+            if (gravarRascunho()) {
+                avisar("O texto não guardado ficou como rascunho no espaço anterior.")
+            }
+        }
+        restaurar(novo)
     }
 
     fun buscar(texto: String) { busca.value = texto }
@@ -169,18 +188,19 @@ class NotasViewModel(
     }
 
     /** Grava o rascunho do estado atual do editor; nulo apaga. */
-    suspend fun preservarAgora() = gravarRascunho()
+    suspend fun preservarAgora() { gravarRascunho() }
 
-    private suspend fun gravarRascunho() {
-        withContext(Dispatchers.IO) {
-            trava.withLock {
-                val atual = editor.value
-                if (atual.restaurando || atual.guardando) return@withLock
-                if (!atual.naoGuardado) {
-                    repo.preservar(atual.espaco, null)
-                } else {
-                    repo.preservar(atual.espaco, Rascunho(atual.texto.text, atual.editando))
-                }
+    /** Devolve `true` se havia texto não guardado e ele foi gravado como rascunho. */
+    private suspend fun gravarRascunho(): Boolean = withContext(Dispatchers.IO) {
+        trava.withLock {
+            val atual = editor.value
+            if (atual.restaurando || atual.guardando) return@withLock false
+            if (!atual.naoGuardado) {
+                repo.preservar(atual.espaco, null)
+                false
+            } else {
+                repo.preservar(atual.espaco, Rascunho(atual.texto.text, atual.editando))
+                true
             }
         }
     }
