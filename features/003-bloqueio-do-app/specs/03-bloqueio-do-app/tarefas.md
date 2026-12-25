@@ -60,3 +60,14 @@ De T02 a T05, escreva um caso, veja falhar e faça em T06 o mínimo para ele pas
 ## Fechamento
 
 - [x] T17 Rodar a suíte completa e os portões da constituição: `scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug`
+
+## Revisão 2026-12-25
+
+Revisão de `origin/main...HEAD` (4a26053), eixos spec e padrões. Veredito: **pronto com pendências externas** (aparelho real). Nada que bloqueie o merge.
+
+- [ ] T18 Confirmar com o usuário as decisões assumidas da sabatina da funcionalidade (P16 e P17, rodada 3) e da spec (P1 a P13), registradas na mesma branch sem resposta dele. Se discordar, rever C8, R17 e os textos.
+- [ ] T19 Verificar em aparelho real a proteção de recentes/captura também no menu suspenso de foto do Perfil (`TelaPerfil.kt:223`): o único diálogo coberto por teste é o de exclusão; menus do Compose herdam `FLAG_SECURE` da janela, mas o plano pediu todas as telas, diálogos **e menus** (R17, C8, A22).
+- [ ] T20 Cobrir a janela e a tela bloqueada com teste do atalho `/` (A12): `atalhoDeBusca` tem teste só fora do bloqueio (`BarraDeFormatacaoTest.kt:93`) e `TelaBloqueadaTest.atalhosDeTecladoNaoAgemBloqueado` cobre apenas Ctrl+N. Bloqueado, a raiz do diário não existe, então o atalho não age; falta o teste que prove.
+- [ ] T21 Levar à condução: a spec 03 foi marcada `pronta` no índice de `funcionalidade.md` com o PR #22 ainda aberto; o status não volta, porque o PR fecha o índice no merge, mas a condução decide se fecha antes.
+
+Testes no CI do commit 4a26053 (`testDebugUnitTest lintDebug assembleDebug`): 49 tarefas executadas, BUILD SUCCESSFUL, zero falhas — BloqueioNaActivityTest 9/9, BloqueioViewModelTest 26/26, TelaBloqueadaTest 6/6, AvisosDaSincronizacaoTest 2/2, TelaPerfilTest 6/6. Sem container de build no ambiente local (sem podman e sem daemon Docker); suíte rodada pelo CI do GitHub, não localmente.
