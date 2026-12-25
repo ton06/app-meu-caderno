@@ -39,8 +39,8 @@ Código em `app/src/main/java/io/github/ton06/caderno/`; testes em `app/src/test
 
 ## Falha ao gravar
 
-- [ ] T16 (R13, A18) Teste: com um gatilho SQL que recusa a gravação, o texto fica no editor e o aviso sai uma vez; sem o gatilho, a mudança seguinte é preservada — `ui/RascunhoTest.kt`
-- [ ] T17 (R13) Implementação: tratar `android.database.SQLException` na gravação do rascunho — `ui/NotasViewModel.kt`
+- [x] T16 (R13, A18) Teste: com um gatilho SQL que recusa a gravação, o texto fica no editor e o aviso sai uma vez; sem o gatilho, a mudança seguinte é preservada — `ui/RascunhoTest.kt`
+- [x] T17 (R13) Implementação: tratar `android.database.SQLException` na gravação do rascunho — `ui/NotasViewModel.kt`
 
 ## Saída de primeiro plano
 

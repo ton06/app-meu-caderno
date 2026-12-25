@@ -462,4 +462,33 @@ class RascunhoTest {
             mensagens.contains("A nota original foi excluída; o texto voltou como nota nova.")
         }
     }
+
+    @Test
+    fun falhaAoGravarRascunhoMantemTextoEAvisaUmaVezAteVoltarAGravar() {
+        val aviso = "Não foi possível preservar o rascunho neste aparelho."
+        val vm = abrirVm()
+        vm.abrirEditor()
+        banco.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER recusa_rascunho BEFORE INSERT ON rascunhos BEGIN SELECT RAISE(ABORT, 'recusa'); END",
+        )
+
+        vm.digitar(TextFieldValue("primeira"))
+        runBlocking { vm.preservarAgora() }
+        assertEquals("primeira", vm.editor.value.texto.text)
+        assertTrue(vm.editor.value.aberto)
+        esperar("aviso de falha") { mensagens.count { it == aviso } == 1 }
+        assertNull(rascunho())
+
+        vm.digitar(TextFieldValue("segunda"))
+        runBlocking { vm.preservarAgora() }
+        assertEquals(1, mensagens.count { it == aviso })
+        assertNull(rascunho())
+
+        banco.openHelper.writableDatabase.execSQL("DROP TRIGGER recusa_rascunho")
+        vm.digitar(TextFieldValue("terceira"))
+        runBlocking { vm.preservarAgora() }
+        assertEquals("terceira", rascunho()?.texto)
+        assertEquals("terceira", vm.editor.value.texto.text)
+        assertEquals(1, mensagens.count { it == aviso })
+    }
 }

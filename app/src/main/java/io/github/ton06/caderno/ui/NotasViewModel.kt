@@ -69,6 +69,7 @@ class NotasViewModel(
 
     private val trava = Mutex()
     private var gravacao: Job? = null
+    private var falhaAvisada = false
 
     init {
         viewModelScope.launch {
@@ -195,14 +196,27 @@ class NotasViewModel(
         trava.withLock {
             val atual = editor.value
             if (atual.restaurando || atual.guardando) return@withLock false
-            if (!atual.naoGuardado) {
-                repo.preservar(atual.espaco, null)
+            try {
+                if (!atual.naoGuardado) {
+                    repo.preservar(atual.espaco, null)
+                    falhaAvisada = false
+                    false
+                } else {
+                    repo.preservar(atual.espaco, Rascunho(atual.texto.text, atual.editando))
+                    falhaAvisada = false
+                    true
+                }
+            } catch (_: android.database.SQLException) {
+                avisarFalhaDoRascunho()
                 false
-            } else {
-                repo.preservar(atual.espaco, Rascunho(atual.texto.text, atual.editando))
-                true
             }
         }
+    }
+
+    private fun avisarFalhaDoRascunho() {
+        if (falhaAvisada) return
+        falhaAvisada = true
+        avisar("Não foi possível preservar o rascunho neste aparelho.")
     }
 
     fun fecharEditor() {
@@ -215,7 +229,14 @@ class NotasViewModel(
 
     private suspend fun apagarRascunho(espaco: String) {
         withContext(Dispatchers.IO) {
-            trava.withLock { repo.preservar(espaco, null) }
+            trava.withLock {
+                try {
+                    repo.preservar(espaco, null)
+                    falhaAvisada = false
+                } catch (_: android.database.SQLException) {
+                    avisarFalhaDoRascunho()
+                }
+            }
         }
     }
 
