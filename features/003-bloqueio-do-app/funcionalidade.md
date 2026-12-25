@@ -86,7 +86,7 @@ O bloqueio acrescenta privacidade ao app sem retirar nenhuma capacidade do Cader
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-icones-da-barra (H8) | app | pronta | | |
+| 01-icones-da-barra (H8) | app | pronta | | [#23](https://github.com/ton06/app-meu-caderno/pull/23) |
 | 02-rascunho-do-editor (H3) | app | pendente | | |
 | 03-bloqueio-do-app (H1, H2, H4, H5, H6, H7) | app | pendente | | |
 
