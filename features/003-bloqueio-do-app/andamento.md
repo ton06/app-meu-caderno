@@ -17,7 +17,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 4 | 02-rascunho-do-editor | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit c2f5774 | 0 |
 | 5 | 03-bloqueio-do-app | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
 | 6 | 01-icones-da-barra | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | em curso | 0 |
-| 7 | 02-rascunho-do-editor | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 7 | 02-rascunho-do-editor | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu antes de alterar arquivos; sem commit | 0 |
+| 8 | 02-rascunho-do-editor | implementação | implementar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | em curso | 0 |
 
 ## QA
 
