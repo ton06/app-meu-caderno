@@ -22,7 +22,12 @@ class ContrasteTest {
             "fixada" to c.secondaryContainer, "papel" to papel,
         )
         val textos = listOf("texto" to c.onSurface, "apoio" to c.onSurfaceVariant, "destaque" to c.primary)
-        return fundos.flatMap { (f, fundo) -> textos.map { (t, texto) -> Triple("$t/$f", texto, fundo) } } + listOf(
+        return fundos.flatMap { (f, fundo) ->
+            textos.map { (t, texto) ->
+                val nome = if (t == "apoio" && f == "menu") "barra não escolhida (apoio/menu)" else "$t/$f"
+                Triple(nome, texto, fundo)
+            }
+        } + listOf(
             Triple("excluir/cartão", c.error, c.surfaceContainerLow),
             Triple("excluir/fixada", c.error, c.secondaryContainer),
             Triple("excluir/diálogo", c.error, c.surfaceContainerHigh),
@@ -30,7 +35,7 @@ class ContrasteTest {
             Triple("botão", c.onPrimary, c.primary),
             Triple("botão +", c.onPrimaryContainer, c.primaryContainer),
             Triple("dia escolhido", c.onSurface, c.primaryContainer),
-            Triple("conta", c.onSecondaryContainer, c.secondaryContainer),
+            Triple("barra escolhida (conta)", c.onSecondaryContainer, c.secondaryContainer),
             Triple("aba escolhida", c.secondary, c.surfaceContainer),
             Triple("código", c.onSurfaceVariant, c.surfaceVariant),
             Triple("aviso", c.inverseOnSurface, c.inverseSurface),
