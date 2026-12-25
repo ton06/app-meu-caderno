@@ -7,6 +7,8 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -138,6 +140,20 @@ class TelaBloqueadaTest {
         esperarTexto("segredo da pessoa")
         regra.onNodeWithTag("raiz").performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.N) } }
         regra.runOnIdle { assertEquals(true, vm.editor.value.aberto) }
+    }
+
+    @Test
+    fun atalhoDeBuscaNaoAgeBloqueado() {
+        abrirPrincipal()
+        regra.onNodeWithText("Desbloquear").performClick()
+        regra.onNodeWithText("Desbloquear").performSemanticsAction(SemanticsActions.RequestFocus)
+        regra.onNodeWithText("Desbloquear").performKeyInput { pressKey(Key.Slash) }
+        regra.onNodeWithText("Buscar nas notas").assertDoesNotExist()
+        desbloquear()
+        esperarTexto("segredo da pessoa")
+        regra.onNodeWithText("Buscar nas notas").assertIsNotFocused()
+        regra.onNodeWithTag("raiz").performKeyInput { pressKey(Key.Slash) }
+        regra.onNodeWithText("Buscar nas notas").assertIsFocused()
     }
 
     @Test

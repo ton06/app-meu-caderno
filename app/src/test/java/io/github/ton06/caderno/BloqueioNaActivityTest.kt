@@ -38,6 +38,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowSystemClock
+import org.robolectric.shadows.ShadowWindowManagerImpl
 import java.io.ByteArrayOutputStream
 import java.time.Duration
 
@@ -178,6 +179,69 @@ class BloqueioNaActivityTest {
         regra.onNodeWithContentDescription("Bloqueio do app").performClick()
         responder(activity, esperarPedido(activity))
         regra.waitUntil(5_000) { janela.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE == 0 }
+    }
+
+    @Test
+    fun menuDaFotoRecebeFlagSecureComOBloqueioLigadoENaoSemEle() {
+        val activity = abrir()
+        regra.onNodeWithText("Perfil").performClick()
+        regra.waitUntil(5_000) {
+            regra.onAllNodes(hasContentDescription("Escolher foto de perfil")).fetchSemanticsNodes().isNotEmpty()
+        }
+        val png = ByteArrayOutputStream().also {
+            Bitmap.createBitmap(600, 600, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it)
+        }.toByteArray()
+        val uri = Uri.parse("content://fotos/1")
+        val conteudo = app.contentResolver
+        shadowOf(conteudo).registerInputStream(uri, png.inputStream())
+
+        regra.onNodeWithContentDescription("Bloqueio do app").performClick()
+        responder(activity, esperarPedido(activity))
+        regra.waitUntil(5_000) { activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 }
+        regra.onNodeWithContentDescription("Escolher foto de perfil").performClick()
+        responder(activity, esperarPedido(activity), Activity.RESULT_OK, Intent().setData(uri))
+        controller.resume()
+        regra.waitUntil(5_000) {
+            regra.onAllNodes(hasContentDescription("Foto de perfil: trocar ou remover")).fetchSemanticsNodes().isNotEmpty()
+        }
+        regra.onNodeWithContentDescription("Foto de perfil: trocar ou remover").performClick()
+        regra.onNodeWithText("Remover foto").assertIsDisplayed()
+        regra.waitForIdle()
+        assertTrue(janelaDoMenu(activity).flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
+    }
+
+    @Test
+    fun menuDaFotoNaoRecebeFlagSecureComOBloqueioDesligado() {
+        val activity = abrir()
+        regra.onNodeWithText("Perfil").performClick()
+        regra.waitUntil(5_000) {
+            regra.onAllNodes(hasContentDescription("Escolher foto de perfil")).fetchSemanticsNodes().isNotEmpty()
+        }
+        val png = ByteArrayOutputStream().also {
+            Bitmap.createBitmap(600, 600, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it)
+        }.toByteArray()
+        val uri = Uri.parse("content://fotos/1")
+        val conteudo = app.contentResolver
+        shadowOf(conteudo).registerInputStream(uri, png.inputStream())
+
+        regra.onNodeWithContentDescription("Escolher foto de perfil").performClick()
+        responder(activity, esperarPedido(activity), Activity.RESULT_OK, Intent().setData(uri))
+        controller.resume()
+        regra.waitUntil(5_000) {
+            regra.onAllNodes(hasContentDescription("Foto de perfil: trocar ou remover")).fetchSemanticsNodes().isNotEmpty()
+        }
+        regra.onNodeWithContentDescription("Foto de perfil: trocar ou remover").performClick()
+        regra.onNodeWithText("Remover foto").assertIsDisplayed()
+        regra.waitForIdle()
+        assertTrue(janelaDoMenu(activity).flags and WindowManager.LayoutParams.FLAG_SECURE == 0)
+    }
+
+    /** Os parâmetros da janela do menu suspenso, que o Compose não expõe pela interface pública. */
+    private fun janelaDoMenu(activity: MainActivity): WindowManager.LayoutParams {
+        val views = (shadowOf(activity.windowManager) as ShadowWindowManagerImpl).views
+        assertTrue("esperava a janela do menu além da raiz: $views", views.size > 1)
+        val popup = views.last()
+        return popup.javaClass.getMethod("getParams\$androidx_compose_ui_ui").invoke(popup) as WindowManager.LayoutParams
     }
 
     @Test
