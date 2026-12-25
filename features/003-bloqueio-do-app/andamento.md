@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: 03, implementação faz a T20 e a parte automatizada da T19; depois, revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge. T18 respondida pelo usuário: falta marcá-la em `tarefas.md`
+- Próximo passo: 03, implementação termina a T20 e a parte automatizada da T19; depois, implementação investiga a falha de CI do commit 016bec2 com `diagnosticar-bug` e corrige a causa; só então revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge. T18 respondida pelo usuário: falta marcá-la em `tarefas.md`
 
 ## Tarefas
 
@@ -58,6 +58,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: merge do PR #23 (ícones da barra) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
 - 2026-12-25: merge do PR #24 (rascunho do editor) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
 - 2026-12-25: T18 (03): "Confirmo todas", sobre as seis escolhas apresentadas: capturas impedidas com o bloqueio ligado, com o limite do Android (P16, P13 da spec); rosto aceito se o sistema o oferecer (P17, P1 da spec); bloqueio em toda abertura nova e após 30 segundos fora do app (P2 e P3 da spec); Voltar segue o sistema (P4 da spec); sem bloqueio de tela no aparelho, o bloqueio do app se desliga com aviso (P10 da spec); presença do dia conta com o app bloqueado (P12 da spec). As demais, P5 a P9 e P11 da spec, foram citadas como detalhes, com o link da sabatina. Não autoriza o merge do PR #22.
+- 2026-12-25: investigar a falha de CI do PR #22 antes do último merge, sem interromper a sessão em curso (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
 
 ## Assumidas
 
@@ -98,3 +99,4 @@ Recomendações do time adotadas sem resposta do usuário.
 - 03: a revisão não rodou a suíte; conferiu os resultados gravados no worktree e o CI da branch.
 - 01, T09: a revisão não conseguiu abrir as imagens da barra; só a implementação viu os três temas. Como conferir: olhar as imagens anexadas à conversa ou o app em um aparelho.
 - 02, T20: sair, encerrar pelos recentes, Voltar, reabrir e repetir com 20 mil caracteres; e o limite de 2 s ao sair do app. Como conferir: uma pessoa, em aparelho real.
+- 03, falha de CI no commit 016bec2: a [execução de push](https://github.com/ton06/app-meu-caderno/actions/runs/51853230338) falhou em 1 de 256 testes, `TelaPerfilTest.opcaoDeBloqueioMostraEstadoETextosEPedeMudanca`, linha 156; a [de pull_request](https://github.com/ton06/app-meu-caderno/actions/runs/51853233926), do mesmo commit, passou. Causa desconhecida. Como conferir: investigação com `diagnosticar-bug`.
