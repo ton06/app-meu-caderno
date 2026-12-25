@@ -66,7 +66,7 @@ De T02 a T05, escreva um caso, veja falhar e faça em T06 o mínimo para ele pas
 Revisão de `origin/main...HEAD` (4a26053), eixos spec e padrões. Veredito: **pronto com pendências externas** (aparelho real). Nada que bloqueie o merge.
 
 - [ ] T18 Confirmar com o usuário as decisões assumidas da sabatina da funcionalidade (P16 e P17, rodada 3) e da spec (P1 a P13), registradas na mesma branch sem resposta dele. Se discordar, rever C8, R17 e os textos.
-- [ ] T19 (R17, C8, A22) Verificar em aparelho real a proteção de recentes/captura também no menu suspenso de foto do Perfil (`TelaPerfil.kt:223`): parte em aparelho real — o plano pediu todas as telas, diálogos **e menus** (R17, C8, A22).
+- [ ] T19 (R17, C8, A22) Parte em aparelho real: verificar a proteção de recentes/captura também no menu suspenso de foto do Perfil (`TelaPerfil.kt:223`), porque o plano pediu todas as telas, diálogos e menus.
 - [x] T19 (R17, C8, A22) Parte automatizada: a janela do menu suspenso da foto, no Perfil, recebe `FLAG_SECURE` com o bloqueio ligado e não recebe com ele desligado; a janela é lida da lista do `WindowManager` e os parâmetros pela `getParams$androidx_compose_ui_ui` do `PopupLayout`, por reflexão — `BloqueioNaActivityTest.kt`
 - [x] T20 (R9, A12) Teste: o atalho `/` não age com o app bloqueado (a busca não existe), e o mesmo toque foca a busca com o app desbloqueado — `ui/TelaBloqueadaTest.kt`
 - [x] T21 Levar à condução: a spec 03 foi marcada `pronta` no índice de `funcionalidade.md` com o PR #22 ainda aberto; a condução decidiu manter `pronta`, porque o PR fecha o índice no merge.
