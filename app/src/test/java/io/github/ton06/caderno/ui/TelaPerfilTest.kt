@@ -1,6 +1,8 @@
 package io.github.ton06.caderno.ui
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -70,16 +72,21 @@ class TelaPerfilTest {
     }
 
     @Before
-    fun abrir() {
+    fun preparar() {
         banco = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), BancoCaderno::class.java)
             .allowMainThreadQueries().build()
         repo = RepositorioDeNotas(banco.notas())
         runBlocking { repeat(9) { repo.criar(ESPACO_APARELHO, "nota $it") } }
+    }
+
+    private fun abrir(bloqueio: Boolean? = null, aoMudarBloqueio: () -> Unit = {}) {
         val vm = NotasViewModel(repo, MutableStateFlow(ESPACO_APARELHO))
         val foto = FotoViewModel(FotoDePerfil(pasta.root))
         regra.setContent {
             CompositionLocalProvider(LocalActivityResultRegistryOwner provides galeria) {
-                TemaCaderno(Tema.CLARO) { TelaPrincipal(vm, presenca = armazem, foto = foto) }
+                TemaCaderno(Tema.CLARO) {
+                    TelaPrincipal(vm, presenca = armazem, foto = foto, bloqueio = bloqueio, aoMudarBloqueio = aoMudarBloqueio)
+                }
             }
         }
         regra.waitUntil(5_000) { !vm.editor.value.restaurando }
@@ -91,6 +98,7 @@ class TelaPerfilTest {
 
     @Test
     fun noveNotasMostramCadernoAbertoComoProxima() {
+        abrir()
         regra.onNodeWithText("Só no aparelho").assertIsDisplayed()
         regra.onNodeWithText("Nível 2 · Rabiscador").assertIsDisplayed()
         regra.onNodeWithText("Caderno aberto").assertIsDisplayed()
@@ -99,6 +107,7 @@ class TelaPerfilTest {
 
     @Test
     fun primeiraAberturaNaoMarcaNovaEDepoisMarcaUmaVez() {
+        abrir()
         regra.waitForIdle()
         regra.onNode(hasScrollAction()).performScrollToIndex(16)
         regra.onNodeWithText("Primeira página", useUnmergedTree = true).assertExists()
@@ -117,6 +126,7 @@ class TelaPerfilTest {
 
     @Test
     fun escolherERemoverAFoto() {
+        abrir()
         val png = ByteArrayOutputStream().also {
             Bitmap.createBitmap(600, 600, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it)
         }.toByteArray()
@@ -137,5 +147,33 @@ class TelaPerfilTest {
             regra.onAllNodes(hasContentDescription("Escolher foto de perfil")).fetchSemanticsNodes().isNotEmpty()
         }
         regra.onNodeWithText("S").assertExists()
+    }
+
+    @Test
+    fun opcaoDeBloqueioMostraEstadoETextosEPedeMudanca() {
+        var pedidos = 0
+        abrir(bloqueio = false) { pedidos++ }
+        regra.onNodeWithText("Bloqueio do app").assertIsDisplayed()
+        regra.onNodeWithText(
+            "Pede para confirmar sua identidade com os métodos do aparelho, como digital, desenho, PIN ou senha. Capturas de tela ficam impedidas.",
+        ).assertIsDisplayed()
+        val opcao = regra.onNodeWithContentDescription("Bloqueio do app")
+        opcao.assertIsOff()
+        opcao.performClick()
+        assertEquals(1, pedidos)
+        opcao.assertIsOff()
+    }
+
+    @Test
+    fun opcaoDeBloqueioLigadaApareceMarcada() {
+        abrir(bloqueio = true)
+        regra.onNodeWithContentDescription("Bloqueio do app").assertIsOn()
+    }
+
+    @Test
+    fun semParametroDeBloqueioAOpcaoNaoAparece() {
+        abrir()
+        regra.onNodeWithText("Bloqueio do app").assertDoesNotExist()
+        regra.onNodeWithContentDescription("Bloqueio do app").assertDoesNotExist()
     }
 }

@@ -20,6 +20,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,6 +79,8 @@ fun TelaPerfil(
     foto: FotoViewModel? = null,
     aoAbrirAparencia: (() -> Unit)? = null,
     zona: ZoneId = ZoneId.systemDefault(),
+    bloqueio: Boolean? = null,
+    aoMudarBloqueio: () -> Unit = {},
 ) {
     val carregadas by vm.todas.collectAsStateWithLifecycle()
     // Sem as notas ainda, a primeira abertura contaria tudo como "nova" depois.
@@ -122,6 +125,24 @@ fun TelaPerfil(
                     Text("Nível ${nivel.numero} · ${nivel.titulo}", style = MaterialTheme.typography.bodyMedium)
                 }
                 aoAbrirAparencia?.let { OutlinedButton(onClick = it) { Text("Aparência") } }
+            }
+        }
+        bloqueio?.let { ligado ->
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Bloqueio do app", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            "Pede para confirmar sua identidade com os métodos do aparelho, como digital, desenho, PIN ou senha. Capturas de tela ficam impedidas.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    Switch(
+                        checked = ligado,
+                        onCheckedChange = { aoMudarBloqueio() },
+                        modifier = Modifier.semantics { contentDescription = "Bloqueio do app" },
+                    )
+                }
             }
         }
         item {
