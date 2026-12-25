@@ -45,6 +45,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-24: merge do PR #21 (atualização do apm-base) autorizado e feito pela conversa do projeto apm-base, commit d237ba5; CI da main com sucesso (build e fumaca). Vale só para ele; apagar a branch não foi incluído, e os próximos merges dependem do usuário.
 - 2026-12-25: retomar a implementação da spec 02 depois da segunda queda de sessão.
 - 2026-12-25: interromper as sessões paradas, retomar a 01 em sessão nova e acionar a revisão da 02 (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
+- 2026-12-25: seguir depois da parada da condução entre 11:17 e 15:07, de causa desconhecida; as sessões 16 e 17 ficaram esperando permissão nesse intervalo e continuam em curso. Nenhum merge autorizado.
 
 ## Assumidas
 
