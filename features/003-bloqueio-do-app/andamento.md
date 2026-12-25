@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: 03, trazer a main para a branch do PR #22, fazer a T16 e voltar à revisão. Ordem de merge: 01, 02, 03
+- Próximo passo: 03, revisão da branch atualizada; depois, copiar este andamento para a branch do PR #22 e pedir a autorização do merge
 
 ## Tarefas
 
@@ -32,7 +32,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 19 | 01-icones-da-barra | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #23](https://github.com/ton06/app-meu-caderno/pull/23), commit 933b6c7 | 0 |
 | 20 | 02-rascunho-do-editor | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #24](https://github.com/ton06/app-meu-caderno/pull/24), commit 2e0288d | 0 |
 | 21 | 02-rascunho-do-editor | implementação | trazer a main para a branch | deepseek-v4.1-flash-1214 | commit 0f8f234; conflito só no índice de `funcionalidade.md` | 0 |
-| 22 | 03-bloqueio-do-app | implementação | trazer a main para a branch e fazer a parte automatizada da T16 | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 22 | 03-bloqueio-do-app | implementação | trazer a main para a branch e fazer a parte automatizada da T16 | deepseek-v4.1-flash-1214 | entregue, commit 4a26053; conflitos em `funcionalidade.md` e `sabatina.md`, e `onStop` unificado em `MainActivity.kt` | 0 |
+| 23 | 03-bloqueio-do-app | revisão | revisar a branch atualizada | glm-5.3 | em curso | 0 |
 
 ## QA
 
