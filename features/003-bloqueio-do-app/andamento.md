@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: esperando o usuário: autorização do merge do PR #23 (01)
-- Próximo passo: 01, merge do PR #23 quando o usuário autorizar; 02, abrir o PR; 03, PR #22 aberto, espera o merge da 01 e da 02 e a T16. Ordem de merge: 01, 02, 03
+- Próximo passo: 01, merge do PR #23 quando o usuário autorizar; 02, PR #24 aberto, atualizar com a main depois do merge da 01 e pedir a autorização; 03, PR #22 aberto, espera o merge da 01 e da 02 e a T16. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -30,7 +30,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 17 | 02-rascunho-do-editor | revisão | revisar a implementação | glm-5.3 | aprovada em 6ba973e, sem tarefas novas; T20 pendente | 0 |
 | 18 | 01-icones-da-barra | revisão | revisar a implementação | glm-5.3 | aprovada em 6fe23f7, sem tarefas novas | 0 |
 | 19 | 01-icones-da-barra | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #23](https://github.com/ton06/app-meu-caderno/pull/23), commit 933b6c7 | 0 |
-| 20 | 02-rascunho-do-editor | implementação | abrir o PR | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 20 | 02-rascunho-do-editor | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #24](https://github.com/ton06/app-meu-caderno/pull/24), commit 2e0288d | 0 |
 
 ## QA
 
