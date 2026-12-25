@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: 01 e 02, implementação e depois revisão; 03, arquitetura termina spec e plano e depois implementação. Um worktree por spec em `.worktrees/`. Ordem de merge: 01, 02, 03
+- Próximo passo: 01, 02 e 03, implementação e depois revisão. Antes da revisão da 03, produto ajusta C8 e o reconhecimento facial em `funcionalidade.md`, na branch da 03 (L1 e L5). Um worktree por spec em `.worktrees/`. Ordem de merge: 01, 02, 03
 
 ## Tarefas
 
@@ -15,10 +15,11 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 2 | — | arquitetura | dividir em specs | claude-opus-5-6 | três specs no índice de `funcionalidade.md`, commit 45f474c | 0 |
 | 3 | 01-icones-da-barra | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit d47de17 | 0 |
 | 4 | 02-rascunho-do-editor | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit c2f5774 | 0 |
-| 5 | 03-bloqueio-do-app | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
+| 5 | 03-bloqueio-do-app | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md`, `tarefas.md` e pesquisa em `docs/pesquisas/`, commit 04ca491 | 0 |
 | 6 | 01-icones-da-barra | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | em curso | 0 |
 | 7 | 02-rascunho-do-editor | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu antes de alterar arquivos; sem commit | 0 |
 | 8 | 02-rascunho-do-editor | implementação | implementar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | em curso | 0 |
+| 9 | 03-bloqueio-do-app | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | em curso | 0 |
 
 ## QA
 
@@ -62,6 +63,8 @@ Recomendações do time adotadas sem resposta do usuário.
 - L4 (02): um rascunho por espaço (servidor ou só no aparelho). Motivo: o texto não pode ir parar em outra conta.
 - Spec 01, P1 a P4 e D1 a D7: aba escolhida com ícone preenchido e as demais em contorno; desenhos `edit_square`, `keep`, `calendar_today` e `person` do Material Symbols (Apache 2.0), copiados para o projeto sem biblioteca nova; cores atuais mantidas; ícones de tamanho fixo. Motivos: `sabatina.md` e `plan.md` em `specs/01-icones-da-barra/`, na branch da spec.
 - Spec 02, P1 a P9 e D1 a D12: rascunho gravado durante a escrita e ao sair; "Cancelar" apaga sem perguntar, como hoje; nota original alterada vira cópia com `#cópia-em-conflito`; trocar de servidor fecha o editor, preserva o texto e avisa; rascunho em tabela nova do banco, com a primeira migração do app. Motivos: `sabatina.md` e `plan.md` em `specs/02-rascunho-do-editor/`, na branch da spec.
+- L5 (03): aceitar o limite do Android na proteção contra capturas e ajustar C8, que pede 100% das telas. Motivo: a pesquisa da 03 mostra que o Google declara falhas dela em alguns aparelhos.
+- Spec 03, P1 a P13 e D1 a D11: confirmação pela tela do próprio Android, sem biblioteca nova; o prazo conta desde que o app deixa de estar visível; no Android 11 ou anterior, sair com Voltar já bloqueia; a tela bloqueada mostra só nome, texto e botão; avisos da sincronização esperam o desbloqueio. Motivos: `sabatina.md` e `plan.md` em `specs/03-bloqueio-do-app/`, na branch da spec.
 
 ## Não verificado
 
