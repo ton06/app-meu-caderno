@@ -2,7 +2,7 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
-- Situação: esperando o usuário: retomar ou não a investigação da falha de CI da 03, interrompida; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
+- Situação: em andamento; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
 - Próximo passo: 03, implementação investiga a falha de CI do commit 016bec2 com `diagnosticar-bug`, corrige a causa e marca a T18; depois, revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge
 
 ## Tarefas
@@ -36,6 +36,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 23 | 03-bloqueio-do-app | revisão | revisar a branch atualizada | glm-5.3 | pronto com pendências externas; T18 a T21 acrescentadas, commit 016bec2 | 0 |
 | 24 | 03-bloqueio-do-app | implementação | T20 e parte automatizada da T19 | deepseek-v4.1-flash-1214 | entregue, commit e3e15ee | 1 |
 | 25 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2 | deepseek-v4.1-flash-1214 | sessão interrompida; sem commit nem arquivo alterado | 1 |
+| 26 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2, sessão nova | deepseek-v4.1-flash-1214 | em curso | 1 |
 
 ## QA
 
@@ -60,6 +61,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: merge do PR #24 (rascunho do editor) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
 - 2026-12-25: T18 (03): "Confirmo todas", sobre as seis escolhas apresentadas: capturas impedidas com o bloqueio ligado, com o limite do Android (P16, P13 da spec); rosto aceito se o sistema o oferecer (P17, P1 da spec); bloqueio em toda abertura nova e após 30 segundos fora do app (P2 e P3 da spec); Voltar segue o sistema (P4 da spec); sem bloqueio de tela no aparelho, o bloqueio do app se desliga com aviso (P10 da spec); presença do dia conta com o app bloqueado (P12 da spec). As demais, P5 a P9 e P11 da spec, foram citadas como detalhes, com o link da sabatina. Não autoriza o merge do PR #22.
 - 2026-12-25: investigar a falha de CI do PR #22 antes do último merge, sem interromper a sessão em curso (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
+- 2026-12-25: "Destrava com força": retomar a investigação da falha de CI da 03 em sessão nova (respondido na conversa do projeto apm-base). Nenhum merge autorizado.
 
 ## Assumidas
 
