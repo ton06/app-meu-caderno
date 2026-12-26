@@ -39,7 +39,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 26 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2, sessão nova | kimi-k2.7-code (reserva; o modelo configurado saiu da lista do Agentrove) | commits f665942 a c32c44e; sessão encerrou sem devolução, com três arquivos de teste alterados sem commit | 1 |
 | 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | entregue, commit 9cc589d | 1 |
 | 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | aprovada em 9cc589d, sem tarefas novas; duas sugestões, e T15, T16 e T19 em aparelho real pendentes | 1 |
-| 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | em curso | 1 |
+| 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | descrição atualizada, sem commit | 1 |
 
 ## QA
 
