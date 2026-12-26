@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: 03, revisão; depois, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge
+- Situação: esperando o usuário: autorização do merge do PR #22 (03); 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
+- Próximo passo: 03, merge do PR #22 quando o usuário autorizar; depois, teste em aparelho real antes de qualquer tag
 
 ## Tarefas
 
@@ -38,7 +38,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 25 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2 | deepseek-v4.1-flash-1214 | sessão interrompida; sem commit nem arquivo alterado | 1 |
 | 26 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2, sessão nova | kimi-k2.7-code (reserva; o modelo configurado saiu da lista do Agentrove) | commits f665942 a c32c44e; sessão encerrou sem devolução, com três arquivos de teste alterados sem commit | 1 |
 | 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | entregue, commit 9cc589d | 1 |
-| 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | em curso | 1 |
+| 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | aprovada em 9cc589d, sem tarefas novas; duas sugestões, e T15, T16 e T19 em aparelho real pendentes | 1 |
+| 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | em curso | 1 |
 
 ## QA
 
@@ -105,3 +106,4 @@ Recomendações do time adotadas sem resposta do usuário.
 - 01, T09: a revisão não conseguiu abrir as imagens da barra; só a implementação viu os três temas. Como conferir: olhar as imagens anexadas à conversa ou o app em um aparelho.
 - 02, T20: sair, encerrar pelos recentes, Voltar, reabrir e repetir com 20 mil caracteres; e o limite de 2 s ao sair do app. Como conferir: uma pessoa, em aparelho real.
 - 03, falha de CI no commit 016bec2: causa e correção na T22 de `tarefas.md` da spec, na branch da 03. O mecanismo reproduz a mensagem da falha, mas não dá para provar que foi ele naquela execução. Como conferir: acompanhar as próximas execuções do CI.
+- 03, defeito de borda conhecido (sugestão da revisão): se a pessoa pedir para desligar o bloqueio e o bloqueio de tela do aparelho for removido durante a confirmação, o aviso de bloqueio desativado some naquela sessão e volta na abertura seguinte. Correção de uma linha em `BloqueioViewModel.kt`, com teste; não aplicada.
