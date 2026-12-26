@@ -45,7 +45,7 @@ Em ordem de prioridade. O identificador `H1`, `H2`... é citado pelas specs.
 - **C5**: quem atualiza conserva 100% das notas e configurações e encontra o bloqueio desligado; ninguém precisa ativá-lo para acessar o diário.
 - **C6**: em aparelho sem digital, o desenho, PIN ou senha permite ativar e usar o bloqueio; sem bloqueio de tela, a ativação explica o pré-requisito e as notas continuam acessíveis.
 - **C7**: depois de remover a digital, o bloqueio de tela restante continua funcionando; depois de remover todo bloqueio de tela, o bloqueio do app é desativado com aviso e 100% das notas continuam acessíveis.
-- **C8**: com o bloqueio ligado, 100% das telas do app aparecem sem conteúdo na lista de recentes e não permitem captura nem gravação de tela, inclusive depois do desbloqueio.
+- **C8**: com o bloqueio ligado, o app aplica em 100% das suas telas, diálogos e menus a proteção do Android destinada a ocultar o conteúdo na lista de recentes e impedir capturas e gravações de tela, inclusive depois do desbloqueio. O app não garante que todo aparelho cumpra essa proteção.
 - **C9**: ligar e desligar exigem uma confirmação de identidade bem-sucedida na hora em 100% das tentativas; uma confirmação anterior não autoriza a mudança.
 - **C10**: a sincronização existente continua com o app bloqueado e não exibe conteúdo nem pede autenticação; nenhum rascunho é enviado por ela.
 - **C11**: os quatro ícones têm contraste mínimo de 3:1 em todos os temas, mantêm rótulos e descrições acessíveis e indicam a aba selecionada sem depender somente da cor.
@@ -54,13 +54,13 @@ Em ordem de prioridade. O identificador `H1`, `H2`... é citado pelas specs.
 ## Comportamentos decididos
 
 - **Ativação:** o bloqueio vem desligado e é opcional no Perfil. Atualizar o app não ativa a proteção nem altera notas ou outras configurações.
-- **Métodos:** aceita digital cadastrada ou o bloqueio de tela do aparelho: desenho, PIN ou senha. A pessoa pode alternar entre os métodos disponíveis; digital não é obrigatória.
+- **Métodos:** aceita digital cadastrada ou o bloqueio de tela do aparelho: desenho, PIN ou senha. A pessoa pode alternar entre os métodos disponíveis; digital não é obrigatória. O app não oferece nem promete reconhecimento facial, mas aceita o que o sistema oferecer na tela de confirmação, inclusive o rosto, porque não consegue restringir a biometria à digital.
 - **Pré-requisito:** sem bloqueio de tela, a opção não pode ser ativada e explica como configurar o aparelho. Isso nunca impede o acesso às notas.
 - **Momentos de bloqueio:** toda abertura nova exige autenticação. Ao retornar de segundo plano, exige somente quando se passaram 30 segundos ou mais fora de primeiro plano. O prazo é único, sem configuração.
 - **Ligar e desligar:** ambas as ações pedem confirmação de identidade naquele momento, mesmo que o app tenha acabado de ser desbloqueado.
 - **Falha ou cancelamento:** nenhum conteúdo é revelado. A pessoa pode tentar novamente, escolher outro método disponível ou sair do app. Não há limite próprio de tentativas.
 - **Mudanças no aparelho:** remover a digital mantém o acesso pelo bloqueio de tela. Remover todo bloqueio de tela desativa o bloqueio do app e mostra um aviso na próxima abertura, sem apagar nem reter notas.
-- **Privacidade visual:** enquanto o bloqueio estiver ligado, o conteúdo fica oculto na lista de apps recentes e capturas ou gravações de tela são impedidas em todas as telas, não apenas na bloqueada.
+- **Privacidade visual:** enquanto o bloqueio estiver ligado, o app aplica a proteção do Android em todas as telas, diálogos e menus, inclusive depois do desbloqueio, para ocultar o conteúdo na lista de apps recentes e impedir capturas ou gravações de tela. O Google declara falhas dessa proteção em alguns aparelhos; por isso o app não garante que ela seja cumprida em todos eles.
 - **Edição preservada:** ao sair de primeiro plano, texto novo ou alterações de uma nota existente viram rascunho local e voltam ao editor depois do desbloqueio. O rascunho sobrevive ao fechamento do app, não vira nota e não sincroniza sem a ação de guardar. Bloquear nunca descarta texto.
 - **Sincronização:** os gatilhos existentes continuam em segundo plano com o app bloqueado, sem autenticação e sem mostrar notas. Rascunhos ficam fora da sincronização.
 - **Entradas:** toda entrada existente no app segue a mesma regra de bloqueio. Atalhos de teclado só agem depois do desbloqueio; nenhum compartilhamento ou atalho de tela inicial é criado.
@@ -77,7 +77,7 @@ O bloqueio acrescenta privacidade ao app sem retirar nenhuma capacidade do Cader
 - **Senha, PIN ou desenho próprios do app:** a autenticação usa somente os métodos já configurados no aparelho.
 - **Bloqueio de notas individuais, pastas ou ações separadas:** a proteção vale para o app inteiro.
 - **Prazo de bloqueio configurável e bloqueio manual sob demanda:** vale somente a regra única de abertura e 30 segundos em segundo plano.
-- **Reconhecimento facial ou outros métodos biométricos além da digital:** o pedido se limita a digital e ao bloqueio de tela do aparelho.
+- **Reconhecimento facial ou outros métodos biométricos além da digital:** o app não oferece nem promete esses métodos, mas aceita o que o sistema oferecer na tela de confirmação; não é possível restringir a confirmação à digital.
 - **Novos atalhos, compartilhamento de texto para o app ou widgets:** não existem hoje e não serão criados nesta funcionalidade.
 - **Mudanças no alfinete do cartão, nos rótulos ou na ordem das abas:** a entrega visual se limita aos quatro símbolos da barra inferior.
 - **Mudanças em `home-lab`:** todo o trabalho fica no repositório `app`.
@@ -88,7 +88,7 @@ O bloqueio acrescenta privacidade ao app sem retirar nenhuma capacidade do Cader
 | --- | --- | --- | --- | --- |
 | 01-icones-da-barra (H8) | app | pronta | | [#23](https://github.com/ton06/app-meu-caderno/pull/23) |
 | 02-rascunho-do-editor (H3) | app | pronta | | [#24](https://github.com/ton06/app-meu-caderno/pull/24) |
-| 03-bloqueio-do-app (H1, H2, H4, H5, H6, H7) | app | pendente | | |
+| 03-bloqueio-do-app (H1, H2, H4, H5, H6, H7) | app | pronta | | [#22](https://github.com/ton06/app-meu-caderno/pull/22) |
 
 O que cada spec entrega:
 

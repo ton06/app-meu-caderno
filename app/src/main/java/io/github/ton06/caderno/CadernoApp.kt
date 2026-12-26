@@ -7,6 +7,7 @@ import io.github.ton06.caderno.dados.CofreKeystore
 import io.github.ton06.caderno.dados.CacheDeFundos
 import io.github.ton06.caderno.dados.Configuracao
 import io.github.ton06.caderno.dados.FotoDePerfil
+import io.github.ton06.caderno.dados.PreferenciaDeBloqueio
 import io.github.ton06.caderno.dados.PreferenciasDeAparencia
 import io.github.ton06.caderno.rede.ApiDeFundos
 import io.github.ton06.caderno.rede.ClienteFundos
@@ -41,6 +42,7 @@ class CadernoApp : Application() {
     val presenca: PresencaNoAparelho by lazy { PresencaNoAparelho(getSharedPreferences("presenca", Context.MODE_PRIVATE)) }
 
     val aparencia: PreferenciasDeAparencia by lazy { PreferenciasDeAparencia(getSharedPreferences("aparencia", Context.MODE_PRIVATE)) }
+    val bloqueio: PreferenciaDeBloqueio by lazy { PreferenciaDeBloqueio(getSharedPreferences("bloqueio", Context.MODE_PRIVATE)) }
     val fundos: CacheDeFundos by lazy { CacheDeFundos(File(filesDir, "fundos")) }
     val foto: FotoDePerfil by lazy { FotoDePerfil(File(filesDir, "perfil")) }
 

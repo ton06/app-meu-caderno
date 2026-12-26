@@ -37,6 +37,8 @@ Modo de parada: **só no fim**. Sem perguntas ao usuário durante o trabalho, ca
 - P13 (assumida): ordem, rótulos, ações e alfinete do cartão não mudam; os ícones precisam ser reconhecíveis e legíveis em todos os temas, sem depender só da cor para indicar seleção.
 - P14 (assumida): a proteção é contra acesso casual pela interface do app; não protege dados fora dela, o servidor, a web ou outros aparelhos, nem contra quem conhece o desbloqueio do aparelho ou controla um aparelho comprometido.
 - P15 (assumida): todo o trabalho fica no repositório `app`; `home-lab` não recebe mudanças.
+- P16 (assumida): com o bloqueio ligado, o app aplica a proteção do Android em todas as suas telas, diálogos e menus, inclusive depois do desbloqueio, sem garantir que todo aparelho a cumpra; substitui a promessa absoluta de P8.
+- P17 (assumida): o app não oferece nem promete reconhecimento facial, mas aceita o que o sistema oferecer na tela de confirmação; substitui a exclusão do rosto registrada em P14.
 
 ## Rodada 1
 
@@ -159,3 +161,21 @@ As respostas assumidas na rodada 1 fecham os métodos e os momentos de bloqueio.
 ➡ Recomendação: sim. As duas mudanças são de comportamento e apresentação do app Android; a paridade não exige que a web ganhe bloqueio ou os mesmos ícones.
 
 **Resposta:** assumida — somente `app`.
+
+## Rodada 3
+
+Esta rodada corrige duas promessas que ultrapassam o que o Android permite.
+
+❓ **P16** - **Limite da proteção contra capturas e gravações**: o critério deve exigir que o app aplique a proteção do Android em todas as suas telas, diálogos e menus, sem prometer que todo aparelho a cumpra?
+
+➡ Recomendação: sim. O Google declara falhas dessa proteção em alguns aparelhos, e o app só consegue aplicar o recurso oferecido pelo sistema. Esta decisão substitui a promessa absoluta de P8 e do C8.
+
+**Resposta:** assumida — aplicação da proteção do Android em todas as telas, diálogos e menus, inclusive depois do desbloqueio, sem garantia de cumprimento em todo aparelho.
+
+---
+
+❓ **P17** - **Reconhecimento facial oferecido pelo sistema**: o app deve deixar de excluir a confirmação pelo rosto quando for o sistema que a oferecer, sem oferecer nem prometer esse método?
+
+➡ Recomendação: sim. O app não consegue restringir a confirmação à digital; excluir o rosto oferecido pelo sistema criaria uma promessa impossível de cumprir. Esta decisão substitui a exclusão do reconhecimento facial registrada em P14.
+
+**Resposta:** assumida — o app não oferece nem promete o rosto, mas aceita o que o sistema oferecer na tela de confirmação.

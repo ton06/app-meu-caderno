@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento
-- Próximo passo: arquitetura escreve spec e plano das três specs, em paralelo, um worktree por spec em `.worktrees/`; depois, implementação de cada uma. Ordem de merge: 01, 02, 03
+- Situação: concluída com o merge do PR #22 (03); 01 com o merge do PR #23 e 02 com o merge do PR #24
+- Próximo passo: nenhum nesta funcionalidade; antes de qualquer tag, o usuário testa em aparelho real (T15, T16 e T19 da 03, T20 da 02)
 
 ## Tarefas
 
@@ -13,9 +13,33 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | — | produto | definir a funcionalidade | kimi-k3.1-pro | `funcionalidade.md` e `sabatina.md`, commit 7c7a58e | 0 |
 | 2 | — | arquitetura | dividir em specs | claude-opus-5-6 | três specs no índice de `funcionalidade.md`, commit 45f474c | 0 |
-| 3 | 01-icones-da-barra | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
-| 4 | 02-rascunho-do-editor | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
-| 5 | 03-bloqueio-do-app | arquitetura | spec e plano | claude-opus-5-6 | em curso | 0 |
+| 3 | 01-icones-da-barra | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit d47de17 | 0 |
+| 4 | 02-rascunho-do-editor | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md` e `tarefas.md`, commit c2f5774 | 0 |
+| 5 | 03-bloqueio-do-app | arquitetura | spec e plano | claude-opus-5-6 | `spec.md`, `plan.md`, `tarefas.md` e pesquisa em `docs/pesquisas/`, commit 04ca491 | 0 |
+| 6 | 01-icones-da-barra | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); commits 7f9a918 a 0621a16 | 0 |
+| 7 | 02-rascunho-do-editor | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu antes de alterar arquivos; sem commit | 0 |
+| 8 | 02-rascunho-do-editor | implementação | implementar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); arquivos alterados no worktree, sem commit | 0 |
+| 9 | 03-bloqueio-do-app | implementação | implementar as tarefas | deepseek-v4.1-flash-1214 | sessão caiu (servidor indisponível); sem commit | 0 |
+| 10 | 01-icones-da-barra | implementação | terminar as tarefas, retomada | deepseek-v4.1-flash-1214 | sessão parada, interrompida a pedido do usuário; sem commit novo | 0 |
+| 11 | 03-bloqueio-do-app | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | entregue, commit 17454a3 | 0 |
+| 12 | 03-bloqueio-do-app | produto | ajustar C8 e o reconhecimento facial na funcionalidade | kimi-k3.1-pro | `funcionalidade.md` e `sabatina.md`, commit c40319c | 0 |
+| 13 | 03-bloqueio-do-app | revisão | revisar a implementação | glm-5.3 | aprovada em c40319c, sem tarefas novas; T15 e T16 pendentes | 0 |
+| 14 | 02-rascunho-do-editor | implementação | implementar as tarefas, retomada | deepseek-v4.1-flash-1214 | entregue, commit 6ba973e | 0 |
+| 15 | 03-bloqueio-do-app | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #22](https://github.com/ton06/app-meu-caderno/pull/22), commit 4054585 | 0 |
+| 16 | 01-icones-da-barra | implementação | terminar as tarefas, sessão nova | deepseek-v4.1-flash-1214 | entregue, commit 6fe23f7 | 0 |
+| 17 | 02-rascunho-do-editor | revisão | revisar a implementação | glm-5.3 | aprovada em 6ba973e, sem tarefas novas; T20 pendente | 0 |
+| 18 | 01-icones-da-barra | revisão | revisar a implementação | glm-5.3 | aprovada em 6fe23f7, sem tarefas novas | 0 |
+| 19 | 01-icones-da-barra | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #23](https://github.com/ton06/app-meu-caderno/pull/23), commit 933b6c7 | 0 |
+| 20 | 02-rascunho-do-editor | implementação | abrir o PR | deepseek-v4.1-flash-1214 | [PR #24](https://github.com/ton06/app-meu-caderno/pull/24), commit 2e0288d | 0 |
+| 21 | 02-rascunho-do-editor | implementação | trazer a main para a branch | deepseek-v4.1-flash-1214 | commit 0f8f234; conflito só no índice de `funcionalidade.md` | 0 |
+| 22 | 03-bloqueio-do-app | implementação | trazer a main para a branch e fazer a parte automatizada da T16 | deepseek-v4.1-flash-1214 | entregue, commit 4a26053; conflitos em `funcionalidade.md` e `sabatina.md`, e `onStop` unificado em `MainActivity.kt` | 0 |
+| 23 | 03-bloqueio-do-app | revisão | revisar a branch atualizada | glm-5.3 | pronto com pendências externas; T18 a T21 acrescentadas, commit 016bec2 | 0 |
+| 24 | 03-bloqueio-do-app | implementação | T20 e parte automatizada da T19 | deepseek-v4.1-flash-1214 | entregue, commit e3e15ee | 1 |
+| 25 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2 | deepseek-v4.1-flash-1214 | sessão interrompida; sem commit nem arquivo alterado | 1 |
+| 26 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2, sessão nova | kimi-k2.7-code (reserva; o modelo configurado saiu da lista do Agentrove) | commits f665942 a c32c44e; sessão encerrou sem devolução, com três arquivos de teste alterados sem commit | 1 |
+| 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | entregue, commit 9cc589d | 1 |
+| 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | aprovada em 9cc589d, sem tarefas novas; duas sugestões, e T15, T16 e T19 em aparelho real pendentes | 1 |
+| 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | descrição atualizada, sem commit | 1 |
 
 ## QA
 
@@ -24,6 +48,9 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 | Spec | Deploy | Resultado | Bugs |
 | --- | --- | --- | --- |
 | — (PR #21) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
+| 01-icones-da-barra (PR #23) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
+| 02-rascunho-do-editor (PR #24) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
+| 03-bloqueio-do-app (PR #22) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
 
 ## Decisões do usuário
 
@@ -31,6 +58,15 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-24: parar só no fim; até 3 agentes ao mesmo tempo, com a condução de olho neles.
 - 2026-12-24: seguiu com a proposta de uma funcionalidade 003 para o bloqueio por digital/padrão e uma spec separada e pequena para os ícones, com os quatro símbolos da barra trocados por ícones vetoriais da mesma família.
 - 2026-12-24: merge do PR #21 (atualização do apm-base) autorizado e feito pela conversa do projeto apm-base, commit d237ba5; CI da main com sucesso (build e fumaca). Vale só para ele; apagar a branch não foi incluído, e os próximos merges dependem do usuário.
+- 2026-12-25: retomar a implementação da spec 02 depois da segunda queda de sessão.
+- 2026-12-25: interromper as sessões paradas, retomar a 01 em sessão nova e acionar a revisão da 02 (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
+- 2026-12-25: seguir depois da parada da condução entre 11:17 e 15:07, de causa desconhecida; as sessões 16 e 17 ficaram esperando permissão nesse intervalo e continuam em curso. Nenhum merge autorizado.
+- 2026-12-25: merge do PR #23 (ícones da barra) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
+- 2026-12-25: merge do PR #24 (rascunho do editor) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
+- 2026-12-26: merge do PR #22 (bloqueio do app) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
+- 2026-12-25: T18 (03): "Confirmo todas", sobre as seis escolhas apresentadas: capturas impedidas com o bloqueio ligado, com o limite do Android (P16, P13 da spec); rosto aceito se o sistema o oferecer (P17, P1 da spec); bloqueio em toda abertura nova e após 30 segundos fora do app (P2 e P3 da spec); Voltar segue o sistema (P4 da spec); sem bloqueio de tela no aparelho, o bloqueio do app se desliga com aviso (P10 da spec); presença do dia conta com o app bloqueado (P12 da spec). As demais, P5 a P9 e P11 da spec, foram citadas como detalhes, com o link da sabatina. Não autoriza o merge do PR #22.
+- 2026-12-25: investigar a falha de CI do PR #22 antes do último merge, sem interromper a sessão em curso (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
+- 2026-12-25: "Destrava com força": retomar a investigação da falha de CI da 03 em sessão nova (respondido na conversa do projeto apm-base). Nenhum merge autorizado.
 
 ## Assumidas
 
@@ -57,7 +93,19 @@ Recomendações do time adotadas sem resposta do usuário.
 - L2 (03): app encerrado pelo sistema conta como abertura nova e pede desbloqueio, mesmo antes de 30 segundos. Motivo: na dúvida, proteger.
 - L3 (02): o rascunho nunca é descartado se a nota original mudar ou sumir; nota excluída volta como nota nova, e guardar não apaga em silêncio a outra versão. Motivo: princípio 1 da constituição.
 - L4 (02): um rascunho por espaço (servidor ou só no aparelho). Motivo: o texto não pode ir parar em outra conta.
+- Spec 01, P1 a P4 e D1 a D7: aba escolhida com ícone preenchido e as demais em contorno; desenhos `edit_square`, `keep`, `calendar_today` e `person` do Material Symbols (Apache 2.0), copiados para o projeto sem biblioteca nova; cores atuais mantidas; ícones de tamanho fixo. Motivos: `sabatina.md` e `plan.md` em `specs/01-icones-da-barra/`, na branch da spec.
+- Spec 02, P1 a P9 e D1 a D12: rascunho gravado durante a escrita e ao sair; "Cancelar" apaga sem perguntar, como hoje; nota original alterada vira cópia com `#cópia-em-conflito`; trocar de servidor fecha o editor, preserva o texto e avisa; rascunho em tabela nova do banco, com a primeira migração do app. Motivos: `sabatina.md` e `plan.md` em `specs/02-rascunho-do-editor/`, na branch da spec.
+- L5 (03): aceitar o limite do Android na proteção contra capturas e ajustar C8, que pede 100% das telas. Motivo: a pesquisa da 03 mostra que o Google declara falhas dela em alguns aparelhos.
+- Spec 03, P1 a P13 e D1 a D11: confirmação pela tela do próprio Android, sem biblioteca nova; o prazo conta desde que o app deixa de estar visível; no Android 11 ou anterior, sair com Voltar já bloqueia; a tela bloqueada mostra só nome, texto e botão; avisos da sincronização esperam o desbloqueio. Motivos: `sabatina.md` e `plan.md` em `specs/03-bloqueio-do-app/`, na branch da spec.
+- P16 e P17: C8 e o reconhecimento facial ajustados ao que o Android permite (L1 e L5). Motivos: `sabatina.md` da funcionalidade, Rodada 3, na branch da 03.
+- T21 (03): a spec continua `pronta` no índice com o PR #22 aberto. Motivo: é o fechamento previsto na etapa de PR, e o índice só chega à main com o merge.
 
 ## Não verificado
 
-- Nada registrado ainda.
+- 03, T15: digital, desenho, PIN, senha, recentes, capturas e atualização por cima da versão publicada. Como conferir: uma pessoa, em aparelho real, com a lista da T15 em `tarefas.md` da spec.
+- 03, T16: rascunho e bloqueio juntos. Como conferir: depois do merge da 02, com teste e em aparelho.
+- 03: a revisão não rodou a suíte; conferiu os resultados gravados no worktree e o CI da branch.
+- 01, T09: a revisão não conseguiu abrir as imagens da barra; só a implementação viu os três temas. Como conferir: olhar as imagens anexadas à conversa ou o app em um aparelho.
+- 02, T20: sair, encerrar pelos recentes, Voltar, reabrir e repetir com 20 mil caracteres; e o limite de 2 s ao sair do app. Como conferir: uma pessoa, em aparelho real.
+- 03, falha de CI no commit 016bec2: causa e correção na T22 de `tarefas.md` da spec, na branch da 03. O mecanismo reproduz a mensagem da falha, mas não dá para provar que foi ele naquela execução. Como conferir: acompanhar as próximas execuções do CI.
+- 03, defeito de borda conhecido (sugestão da revisão): se a pessoa pedir para desligar o bloqueio e o bloqueio de tela do aparelho for removido durante a confirmação, o aviso de bloqueio desativado some naquela sessão e volta na abertura seguinte. Correção de uma linha em `BloqueioViewModel.kt`, com teste; não aplicada.
