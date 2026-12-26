@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento; 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: 03, implementação fecha a correção da falha de CI (esperas nos testes, T22, repetição com carga e CI); depois, revisão, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge
+- Próximo passo: 03, revisão; depois, cópia deste andamento para a branch do PR #22 e pedido de autorização do merge
 
 ## Tarefas
 
@@ -37,7 +37,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 24 | 03-bloqueio-do-app | implementação | T20 e parte automatizada da T19 | deepseek-v4.1-flash-1214 | entregue, commit e3e15ee | 1 |
 | 25 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2 | deepseek-v4.1-flash-1214 | sessão interrompida; sem commit nem arquivo alterado | 1 |
 | 26 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2, sessão nova | kimi-k2.7-code (reserva; o modelo configurado saiu da lista do Agentrove) | commits f665942 a c32c44e; sessão encerrou sem devolução, com três arquivos de teste alterados sem commit | 1 |
-| 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | em curso | 1 |
+| 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | entregue, commit 9cc589d | 1 |
+| 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | em curso | 1 |
 
 ## QA
 
@@ -103,4 +104,4 @@ Recomendações do time adotadas sem resposta do usuário.
 - 03: a revisão não rodou a suíte; conferiu os resultados gravados no worktree e o CI da branch.
 - 01, T09: a revisão não conseguiu abrir as imagens da barra; só a implementação viu os três temas. Como conferir: olhar as imagens anexadas à conversa ou o app em um aparelho.
 - 02, T20: sair, encerrar pelos recentes, Voltar, reabrir e repetir com 20 mil caracteres; e o limite de 2 s ao sair do app. Como conferir: uma pessoa, em aparelho real.
-- 03, falha de CI no commit 016bec2: a [execução de push](https://github.com/ton06/app-meu-caderno/actions/runs/51853230338) falhou em 1 de 256 testes, `TelaPerfilTest.opcaoDeBloqueioMostraEstadoETextosEPedeMudanca`, linha 156; a [de pull_request](https://github.com/ton06/app-meu-caderno/actions/runs/51853233926), do mesmo commit, passou. Causa desconhecida. Como conferir: investigação com `diagnosticar-bug`.
+- 03, falha de CI no commit 016bec2: causa e correção na T22 de `tarefas.md` da spec, na branch da 03. O mecanismo reproduz a mensagem da falha, mas não dá para provar que foi ele naquela execução. Como conferir: acompanhar as próximas execuções do CI.
