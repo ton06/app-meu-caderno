@@ -92,10 +92,10 @@ class TelaPerfilTest {
         }
         regra.waitUntil(5_000) { !vm.editor.value.restaurando }
         regra.onNodeWithText("Perfil").performClick()
-        if (bloqueio != null) {
-            regra.waitUntil(5_000) {
-                regra.onAllNodesWithText("Bloqueio do app").fetchSemanticsNodes().isNotEmpty()
-            }
+        // Espera o Perfil desenhar: a fila principal só anda no Robolectric quando
+        // consultamos a árvore de semântica.
+        regra.waitUntil(5_000) {
+            regra.onAllNodesWithText("Só no aparelho").fetchSemanticsNodes().isNotEmpty()
         }
     }
 
