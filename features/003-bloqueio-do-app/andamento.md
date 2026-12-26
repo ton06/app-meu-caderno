@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 3
-- Situação: esperando o usuário: autorização do merge do PR #22 (03); 01 concluída com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: 03, merge do PR #22 quando o usuário autorizar; depois, teste em aparelho real antes de qualquer tag
+- Situação: concluída com o merge do PR #22 (03); 01 com o merge do PR #23 e 02 com o merge do PR #24
+- Próximo passo: nenhum nesta funcionalidade; antes de qualquer tag, o usuário testa em aparelho real (T15, T16 e T19 da 03, T20 da 02)
 
 ## Tarefas
 
@@ -39,7 +39,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 26 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2, sessão nova | kimi-k2.7-code (reserva; o modelo configurado saiu da lista do Agentrove) | commits f665942 a c32c44e; sessão encerrou sem devolução, com três arquivos de teste alterados sem commit | 1 |
 | 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | entregue, commit 9cc589d | 1 |
 | 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | aprovada em 9cc589d, sem tarefas novas; duas sugestões, e T15, T16 e T19 em aparelho real pendentes | 1 |
-| 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | em curso | 1 |
+| 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | descrição atualizada, sem commit | 1 |
 
 ## QA
 
@@ -50,6 +50,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 | — (PR #21) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
 | 01-icones-da-barra (PR #23) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
 | 02-rascunho-do-editor (PR #24) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
+| 03-bloqueio-do-app (PR #22) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
 
 ## Decisões do usuário
 
@@ -62,6 +63,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: seguir depois da parada da condução entre 11:17 e 15:07, de causa desconhecida; as sessões 16 e 17 ficaram esperando permissão nesse intervalo e continuam em curso. Nenhum merge autorizado.
 - 2026-12-25: merge do PR #23 (ícones da barra) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
 - 2026-12-25: merge do PR #24 (rascunho do editor) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
+- 2026-12-26: merge do PR #22 (bloqueio do app) autorizado na conversa do projeto apm-base. Vale só para ele; apagar a branch não foi incluído.
 - 2026-12-25: T18 (03): "Confirmo todas", sobre as seis escolhas apresentadas: capturas impedidas com o bloqueio ligado, com o limite do Android (P16, P13 da spec); rosto aceito se o sistema o oferecer (P17, P1 da spec); bloqueio em toda abertura nova e após 30 segundos fora do app (P2 e P3 da spec); Voltar segue o sistema (P4 da spec); sem bloqueio de tela no aparelho, o bloqueio do app se desliga com aviso (P10 da spec); presença do dia conta com o app bloqueado (P12 da spec). As demais, P5 a P9 e P11 da spec, foram citadas como detalhes, com o link da sabatina. Não autoriza o merge do PR #22.
 - 2026-12-25: investigar a falha de CI do PR #22 antes do último merge, sem interromper a sessão em curso (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
 - 2026-12-25: "Destrava com força": retomar a investigação da falha de CI da 03 em sessão nova (respondido na conversa do projeto apm-base). Nenhum merge autorizado.
