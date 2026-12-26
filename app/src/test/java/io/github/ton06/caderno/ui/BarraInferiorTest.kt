@@ -19,6 +19,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -111,6 +112,9 @@ class BarraInferiorTest {
         val dz = pb - (ab + t * vz)
         return sqrt(dx * dx + dy * dy + dz * dz)
     }
+
+    private fun esperarTexto(texto: String) =
+        regra.waitUntil(5_000) { regra.onAllNodesWithText(texto).fetchSemanticsNodes().isNotEmpty() }
 
     private fun capturar(): Bitmap {
         regra.waitForIdle()
@@ -317,6 +321,8 @@ class BarraInferiorTest {
         regra.onNodeWithText("Calendário").assertIsSelected()
 
         regra.onNodeWithText("Perfil").performClick()
+        // TelaPerfil não desenha enquanto vm.todas não carrega; espera renderizar.
+        esperarTexto("Só no aparelho")
         regra.onNodeWithText("Só no aparelho").assertIsDisplayed()
         regra.onNodeWithText("Perfil").assertIsSelected()
 

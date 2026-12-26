@@ -96,7 +96,7 @@ class TelaPerfilTest {
         // Perfil renderizar; consultar a semântica faz a fila principal andar
         // no Robolectric.
         regra.waitUntil(5_000) {
-            regra.onAllNodesWithText("Nível 2 · Rabiscador").fetchSemanticsNodes().isNotEmpty()
+            regra.onAllNodesWithText("Só no aparelho").fetchSemanticsNodes().isNotEmpty()
         }
     }
 

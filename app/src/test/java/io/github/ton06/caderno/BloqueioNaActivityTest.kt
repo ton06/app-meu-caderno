@@ -73,6 +73,9 @@ class BloqueioNaActivityTest {
     private fun esperarSumir(texto: String) =
         regra.waitUntil(5_000) { regra.onAllNodes(hasText(texto)).fetchSemanticsNodes().isEmpty() }
 
+    private fun esperarPerfilRenderizar() =
+        regra.waitUntil(5_000) { regra.onAllNodes(hasText("Só no aparelho")).fetchSemanticsNodes().isNotEmpty() }
+
     /** Espera a Activity pedir uma confirmação e devolve o Intent que a abriu. */
     private fun esperarPedido(activity: MainActivity): Intent {
         regra.waitUntil(5_000) { shadowOf(activity).peekNextStartedActivityForResult() != null }
@@ -162,6 +165,8 @@ class BloqueioNaActivityTest {
         assertEquals(0, janela.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE)
 
         regra.onNodeWithText("Perfil").performClick()
+        // TelaPerfil não desenha enquanto vm.todas não carrega; espera o Perfil renderizar.
+        esperarPerfilRenderizar()
         regra.onNodeWithContentDescription("Bloqueio do app").performClick()
         responder(activity, esperarPedido(activity))
         regra.waitUntil(5_000) { janela.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 }
@@ -176,6 +181,7 @@ class BloqueioNaActivityTest {
         regra.onNodeWithText("Cancelar").performClick()
 
         regra.onNodeWithText("Perfil").performClick()
+        esperarPerfilRenderizar()
         regra.onNodeWithContentDescription("Bloqueio do app").performClick()
         responder(activity, esperarPedido(activity))
         regra.waitUntil(5_000) { janela.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE == 0 }
