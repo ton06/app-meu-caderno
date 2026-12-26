@@ -36,7 +36,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 23 | 03-bloqueio-do-app | revisão | revisar a branch atualizada | glm-5.3 | pronto com pendências externas; T18 a T21 acrescentadas, commit 016bec2 | 0 |
 | 24 | 03-bloqueio-do-app | implementação | T20 e parte automatizada da T19 | deepseek-v4.1-flash-1214 | entregue, commit e3e15ee | 1 |
 | 25 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2 | deepseek-v4.1-flash-1214 | sessão interrompida; sem commit nem arquivo alterado | 1 |
-| 26 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2, sessão nova | deepseek-v4.1-flash-1214 | em curso | 1 |
+| 26 | 03-bloqueio-do-app | implementação | investigar e corrigir a falha de CI do commit 016bec2, sessão nova | kimi-k2.7-code (reserva; o modelo configurado saiu da lista do Agentrove) | em curso | 1 |
 
 ## QA
 
