@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.room.Room
@@ -91,6 +92,11 @@ class TelaPerfilTest {
         }
         regra.waitUntil(5_000) { !vm.editor.value.restaurando }
         regra.onNodeWithText("Perfil").performClick()
+        if (bloqueio != null) {
+            regra.waitUntil(5_000) {
+                regra.onAllNodesWithText("Bloqueio do app").fetchSemanticsNodes().isNotEmpty()
+            }
+        }
     }
 
     @After
