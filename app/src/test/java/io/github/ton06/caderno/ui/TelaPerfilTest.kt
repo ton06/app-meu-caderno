@@ -92,10 +92,11 @@ class TelaPerfilTest {
         }
         regra.waitUntil(5_000) { !vm.editor.value.restaurando }
         regra.onNodeWithText("Perfil").performClick()
-        // Espera o Perfil desenhar: a fila principal só anda no Robolectric quando
-        // consultamos a árvore de semântica.
+        // TelaPerfil não desenha nada enquanto vm.todas não carrega. Espera o
+        // Perfil renderizar; consultar a semântica faz a fila principal andar
+        // no Robolectric.
         regra.waitUntil(5_000) {
-            regra.onAllNodesWithText("Só no aparelho").fetchSemanticsNodes().isNotEmpty()
+            regra.onAllNodesWithText("Nível 2 · Rabiscador").fetchSemanticsNodes().isNotEmpty()
         }
     }
 
