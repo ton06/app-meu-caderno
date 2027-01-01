@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 1
 - Situação: funcionalidade 003 publicada na 0.3.0 e em fechamento na branch `003-bloqueio-do-app/fechamento`
-- Próximo passo: fechamento da documentação; depois revisão e PR para a main. Merge, tag, release e exclusão de branch não autorizados.
+- Próximo passo: revisão do fechamento; depois PR para a main. Merge, tag, release e exclusão de branch não autorizados.
 
 ## Tarefas
 
@@ -44,7 +44,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 31 | — | revisão | revisar a correção sem spec | vag/zai/glm-5.3 (trabalhador do Orca; tela mostra OmniRoute) | aprovada em 0e9a0d9, sem tarefas novas; suíte não rodada localmente, evidência no CI; workflow de publicar conferido por ensaio, não executado; aparelho real segue pendente | 0 |
 | 32 | — | implementação | abrir o PR | vag/zai/glm-5.3 (trabalhador do Orca) | trabalhador preso na cota do `glm-5.3`; encerrado pela condução sem abrir o PR nem commit novo | 0 |
 | 33 | — | implementação | abrir o PR, trabalhador novo | omniroute/opencode-go/deepseek-v4.1-flash (trabalhador do Orca; tela mostra `Build · opencode-go/deepseek-v4.1-flash OmniRoute`) | [PR #26](https://github.com/ton06/app-meu-caderno/pull/26), sem commit novo | 0 |
-| 34 | — | implementação | fechar a documentação das specs 02 e 03 e o status da funcionalidade | omniroute/vag/zai/glm-5.3 (trabalhador do Orca) | em curso | 0 |
+| 34 | — | implementação | fechar a documentação das specs 02 e 03 e o status da funcionalidade | omniroute/vag/zai/glm-5.3 (trabalhador do Orca; tela mostra `Build · vag/zai/glm-5.3 OmniRoute`) | entregue, commit 896637f | 0 |
+| 35 | — | revisão | revisar o fechamento | omniroute/vag/zai/glm-5.3 (trabalhador do Orca) | em curso | 0 |
 
 ## Modelos: Orca
 
