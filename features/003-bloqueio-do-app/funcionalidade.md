@@ -1,7 +1,7 @@
 # Funcionalidade 003: Bloqueio do app e barra visualmente coerente
 
 - Repositório canônico: app
-- Status: em andamento
+- Status: pronta
 - Criada em: 2026-12-24
 
 Decisões de origem: [sabatina](sabatina.md). Constituição: [docs/constituicao.md](../../docs/constituicao.md).
