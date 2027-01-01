@@ -3,7 +3,7 @@
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 1
 - Situação: funcionalidade 003 publicada na 0.3.0 e em fechamento na branch `003-bloqueio-do-app/fechamento`
-- Próximo passo: revisão do fechamento; depois PR para a main. Merge, tag, release e exclusão de branch não autorizados.
+- Próximo passo: implementação abre o PR do fechamento; depois relatório. Merge, tag, release e exclusão de branch não autorizados.
 
 ## Tarefas
 
@@ -45,7 +45,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 32 | — | implementação | abrir o PR | vag/zai/glm-5.3 (trabalhador do Orca) | trabalhador preso na cota do `glm-5.3`; encerrado pela condução sem abrir o PR nem commit novo | 0 |
 | 33 | — | implementação | abrir o PR, trabalhador novo | omniroute/opencode-go/deepseek-v4.1-flash (trabalhador do Orca; tela mostra `Build · opencode-go/deepseek-v4.1-flash OmniRoute`) | [PR #26](https://github.com/ton06/app-meu-caderno/pull/26), sem commit novo | 0 |
 | 34 | — | implementação | fechar a documentação das specs 02 e 03 e o status da funcionalidade | omniroute/vag/zai/glm-5.3 (trabalhador do Orca; tela mostra `Build · vag/zai/glm-5.3 OmniRoute`) | entregue, commit 896637f | 0 |
-| 35 | — | revisão | revisar o fechamento | omniroute/vag/zai/glm-5.3 (trabalhador do Orca) | em curso | 0 |
+| 35 | — | revisão | revisar o fechamento | omniroute/vag/zai/glm-5.3 (trabalhador do Orca; tela mostra `Build · vag/zai/glm-5.3 OmniRoute`) | aprovada em c58a5b3, pronto com pendências externas, sem tarefas novas; sugestões: enumerar as telas da captura (mantida como está) e atualizar esta linha antes do PR (feita); não verificou o estado da Release v0.3.0 (`gh release view` proibido no container), o CI do c58a5b3 (em andamento) e a suíte local (sem podman nem docker) | 0 |
+| 36 | — | implementação | abrir o PR do fechamento | omniroute/vag/zai/glm-5.3 (trabalhador do Orca) | em curso | 0 |
 
 ## Modelos: Orca
 
@@ -126,6 +127,7 @@ Recomendações do time adotadas sem resposta do usuário.
 - Correção do aviso (2027-01-01): cenário do teste com a remoção detectada em `aoEntrar` e a resposta da confirmação chegando depois, no padrão D6 dos testes existentes. Onde mudar: `desligarComBloqueioDeTelaRemovidoNaConfirmacaoMantemOAviso` em `BloqueioViewModelTest.kt`.
 - Correção do aviso (2027-01-01): três commits em vez de dois, correção e rascunho separados, para o CI mostrar o verde da correção isolado. Onde mudar: juntar 7dba90d e 0e9a0d9 com rebase.
 - Rascunho (2027-01-01): comentário no topo de `publicar.yml` ajustado além do pedido estrito, e o README diz que tag e rascunho antigos, se o teste falhar, ficam a cargo de quem publica. Onde mudar: `.github/workflows/publicar.yml` e a seção "Publicar uma versão" do `README.md`.
+- Fechamento 003 (2027-01-01): manter o subitem da T15 sobre recentes e captura sem enumerar as telas, porque o teste não as enumerou; se o usuário informar quais telas abriu, anotar. Onde mudar: subitem da T15 em `features/003-bloqueio-do-app/specs/03-bloqueio-do-app/tarefas.md`.
 
 ## Não verificado
 
