@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 1
-- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho); revisão aprovada, PR em curso
-- Próximo passo: implementação abre o PR; depois, relatório e autorização de merge com o usuário. Merge, tag e release não autorizados.
+- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho); revisão aprovada, PR em curso; Bia acionada em trabalhador novo com o modelo reserva após a cota do `glm-5.3` acabar
+- Próximo passo: Bia abre o PR; depois, registro do PR, relatório e autorização de merge com o usuário. Merge, tag e release não autorizados.
 
 ## Tarefas
 
@@ -42,7 +42,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | descrição atualizada, sem commit | 1 |
 | 30 | — | implementação | corrigir o defeito de borda do aviso (teste primeiro) e publicar a release como rascunho | vag/zai/glm-5.3 | entregue, commits 3c75c7b (só o teste; CI falhou nele, run 53209035528), 7dba90d (correção) e 0e9a0d9 (rascunho e README), CI verde nos dois últimos | 0 |
 | 31 | — | revisão | revisar a correção sem spec | vag/zai/glm-5.3 (trabalhador do Orca; tela mostra OmniRoute) | aprovada em 0e9a0d9, sem tarefas novas; suíte não rodada localmente, evidência no CI; workflow de publicar conferido por ensaio, não executado; aparelho real segue pendente | 0 |
-| 32 | — | implementação | abrir o PR | vag/zai/glm-5.3 (trabalhador do Orca) | em curso | 0 |
+| 32 | — | implementação | abrir o PR | vag/zai/glm-5.3 (trabalhador do Orca) | trabalhador preso na cota do `glm-5.3`; encerrado pela condução sem abrir o PR nem commit novo | 0 |
+| 33 | — | implementação | abrir o PR, trabalhador novo | omniroute/opencode-go/deepseek-v4.1-flash (trabalhador do Orca) | em curso | 0 |
 
 ## Modelos: Orca
 
@@ -80,6 +81,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: investigar a falha de CI do PR #22 antes do último merge, sem interromper a sessão em curso (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
 - 2026-12-25: "Destrava com força": retomar a investigação da falha de CI da 03 em sessão nova (respondido na conversa do projeto apm-base). Nenhum merge autorizado.
 - 2027-01-01: troca do modelo reserva de todos os papéis: `omniroute/opencode-go/deepseek-v4.1-flash` no lugar do `omniroute/cinf/deepseek-v4.1-flash-1214`, se a cota do `omniroute/vag/zai/glm-5.3` acabar. Trocar exige trabalhador novo; avisar o usuário quando acontecer. A revisão em curso continua no modelo antigo.
+- 2027-01-01: cota do `omniroute/vag/zai/glm-5.3` acabou; a condução anterior e a implementação rodavam nele. Usuário autorizou encerrar só o trabalhador da Bia preso na cota, acioná-la em trabalhador novo com `omniroute/opencode-go/deepseek-v4.1-flash` (o reserva escolhido) e registrar a troca e o PR no andamento com commit e push. Autorizado abrir o PR; não autorizado merge, tag, release nem exclusão de branch.
 - 2027-01-01: correção sem spec para a 0.3.0, na branch `003-bloqueio-do-app/aviso-e-rascunho`, partida da main: (1) corrigir o defeito de borda do aviso que some, em `BloqueioViewModel.kt`, com teste que falhe antes; (2) `.github/workflows/publicar.yml` publica a Release como rascunho com APK assinado e SHA-256, e o README ganha como publicar o rascunho e o que fazer se o teste falhar. Modelo de todos os papéis: `omniroute/vag/zai/glm-5.3`, reserva `omniroute/cinf/deepseek-v4.1-flash-1214`. Um agente por vez; parada só no fim. Autorizado: branch, commits, push e PR depois da revisão aprovar. Não autorizado: merge, tag, release e exclusão. O CI roda no push só em branches `NNN-nome/...`; o primeiro commit da correção leva só o teste, para mostrar a falha. Conferências em aparelho real (T15, T16 e T19 da 03, T20 da 02) seguem com o usuário.
 
 ## Assumidas
