@@ -1,9 +1,9 @@
 # Andamento: 003-bloqueio-do-app
 
 - Paradas: só no fim
-- Agentes ao mesmo tempo: 3
-- Situação: concluída com o merge do PR #22 (03); 01 com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: nenhum nesta funcionalidade; antes de qualquer tag, o usuário testa em aparelho real (T15, T16 e T19 da 03, T20 da 02)
+- Agentes ao mesmo tempo: 1
+- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho); revisão aprovada, [PR #26](https://github.com/ton06/app-meu-caderno/pull/26) aberto
+- Próximo passo: relatório ao usuário; merge, tag, release e exclusão de branch não autorizados.
 
 ## Tarefas
 
@@ -40,6 +40,19 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | entregue, commit 9cc589d | 1 |
 | 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | aprovada em 9cc589d, sem tarefas novas; duas sugestões, e T15, T16 e T19 em aparelho real pendentes | 1 |
 | 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | descrição atualizada, sem commit | 1 |
+| 30 | — | implementação | corrigir o defeito de borda do aviso (teste primeiro) e publicar a release como rascunho | vag/zai/glm-5.3 | entregue, commits 3c75c7b (só o teste; CI falhou nele, run 53209035528), 7dba90d (correção) e 0e9a0d9 (rascunho e README), CI verde nos dois últimos | 0 |
+| 31 | — | revisão | revisar a correção sem spec | vag/zai/glm-5.3 (trabalhador do Orca; tela mostra OmniRoute) | aprovada em 0e9a0d9, sem tarefas novas; suíte não rodada localmente, evidência no CI; workflow de publicar conferido por ensaio, não executado; aparelho real segue pendente | 0 |
+| 32 | — | implementação | abrir o PR | vag/zai/glm-5.3 (trabalhador do Orca) | trabalhador preso na cota do `glm-5.3`; encerrado pela condução sem abrir o PR nem commit novo | 0 |
+| 33 | — | implementação | abrir o PR, trabalhador novo | omniroute/opencode-go/deepseek-v4.1-flash (trabalhador do Orca; tela mostra `Build · opencode-go/deepseek-v4.1-flash OmniRoute`) | [PR #26](https://github.com/ton06/app-meu-caderno/pull/26), sem commit novo | 0 |
+
+## Modelos: Orca
+
+- Todos os papéis: `opencode omniroute/vag/zai/glm-5.3`; reserva, se a cota acabar: `opencode omniroute/opencode-go/deepseek-v4.1-flash` (desde 2027-01-01; antes, `opencode omniroute/cinf/deepseek-v4.1-flash-1214`). Trocar o modelo exige trabalhador novo; o usuário quer ser avisado quando acontecer.
+
+## Avisos já dados
+
+- Orca: por padrão roda os agentes sem pedir permissão; muda em Settings → Agents → Permissions (dito em 2027-01-01, primeira vez com trabalhadores do Orca neste projeto).
+- Orca/OpenCode: o interrupt de sessão do subagente da implementação não pegou (`interrupted:false`); a implementação desta correção rodou no subagente do OpenCode, a partir da revisão os papéis vão em trabalhadores do Orca.
 
 ## QA
 
@@ -67,6 +80,9 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: T18 (03): "Confirmo todas", sobre as seis escolhas apresentadas: capturas impedidas com o bloqueio ligado, com o limite do Android (P16, P13 da spec); rosto aceito se o sistema o oferecer (P17, P1 da spec); bloqueio em toda abertura nova e após 30 segundos fora do app (P2 e P3 da spec); Voltar segue o sistema (P4 da spec); sem bloqueio de tela no aparelho, o bloqueio do app se desliga com aviso (P10 da spec); presença do dia conta com o app bloqueado (P12 da spec). As demais, P5 a P9 e P11 da spec, foram citadas como detalhes, com o link da sabatina. Não autoriza o merge do PR #22.
 - 2026-12-25: investigar a falha de CI do PR #22 antes do último merge, sem interromper a sessão em curso (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
 - 2026-12-25: "Destrava com força": retomar a investigação da falha de CI da 03 em sessão nova (respondido na conversa do projeto apm-base). Nenhum merge autorizado.
+- 2027-01-01: troca do modelo reserva de todos os papéis: `omniroute/opencode-go/deepseek-v4.1-flash` no lugar do `omniroute/cinf/deepseek-v4.1-flash-1214`, se a cota do `omniroute/vag/zai/glm-5.3` acabar. Trocar exige trabalhador novo; avisar o usuário quando acontecer. A revisão em curso continua no modelo antigo.
+- 2027-01-01: cota do `omniroute/vag/zai/glm-5.3` acabou; a condução anterior e a implementação rodavam nele. Usuário autorizou encerrar só o trabalhador da Bia preso na cota, acioná-la em trabalhador novo com `omniroute/opencode-go/deepseek-v4.1-flash` (o reserva escolhido) e registrar a troca e o PR no andamento com commit e push. Autorizado abrir o PR; não autorizado merge, tag, release nem exclusão de branch.
+- 2027-01-01: correção sem spec para a 0.3.0, na branch `003-bloqueio-do-app/aviso-e-rascunho`, partida da main: (1) corrigir o defeito de borda do aviso que some, em `BloqueioViewModel.kt`, com teste que falhe antes; (2) `.github/workflows/publicar.yml` publica a Release como rascunho com APK assinado e SHA-256, e o README ganha como publicar o rascunho e o que fazer se o teste falhar. Modelo de todos os papéis: `omniroute/vag/zai/glm-5.3`, reserva `omniroute/cinf/deepseek-v4.1-flash-1214`. Um agente por vez; parada só no fim. Autorizado: branch, commits, push e PR depois da revisão aprovar. Não autorizado: merge, tag, release e exclusão. O CI roda no push só em branches `NNN-nome/...`; o primeiro commit da correção leva só o teste, para mostrar a falha. Conferências em aparelho real (T15, T16 e T19 da 03, T20 da 02) seguem com o usuário.
 
 ## Assumidas
 
@@ -99,6 +115,10 @@ Recomendações do time adotadas sem resposta do usuário.
 - Spec 03, P1 a P13 e D1 a D11: confirmação pela tela do próprio Android, sem biblioteca nova; o prazo conta desde que o app deixa de estar visível; no Android 11 ou anterior, sair com Voltar já bloqueia; a tela bloqueada mostra só nome, texto e botão; avisos da sincronização esperam o desbloqueio. Motivos: `sabatina.md` e `plan.md` em `specs/03-bloqueio-do-app/`, na branch da spec.
 - P16 e P17: C8 e o reconhecimento facial ajustados ao que o Android permite (L1 e L5). Motivos: `sabatina.md` da funcionalidade, Rodada 3, na branch da 03.
 - T21 (03): a spec continua `pronta` no índice com o PR #22 aberto. Motivo: é o fechamento previsto na etapa de PR, e o índice só chega à main com o merge.
+- Correção do aviso (2027-01-01): manter o aviso pendente via `avisoPendente()` no `Pedido.DESLIGAR` de `responder`, em vez de reconsultar `temBloqueioDeTela()` na resposta. Onde mudar: `BloqueioViewModel.kt`, ramo `Pedido.DESLIGAR`.
+- Correção do aviso (2027-01-01): cenário do teste com a remoção detectada em `aoEntrar` e a resposta da confirmação chegando depois, no padrão D6 dos testes existentes. Onde mudar: `desligarComBloqueioDeTelaRemovidoNaConfirmacaoMantemOAviso` em `BloqueioViewModelTest.kt`.
+- Correção do aviso (2027-01-01): três commits em vez de dois, correção e rascunho separados, para o CI mostrar o verde da correção isolado. Onde mudar: juntar 7dba90d e 0e9a0d9 com rebase.
+- Rascunho (2027-01-01): comentário no topo de `publicar.yml` ajustado além do pedido estrito, e o README diz que tag e rascunho antigos, se o teste falhar, ficam a cargo de quem publica. Onde mudar: `.github/workflows/publicar.yml` e a seção "Publicar uma versão" do `README.md`.
 
 ## Não verificado
 
@@ -108,4 +128,4 @@ Recomendações do time adotadas sem resposta do usuário.
 - 01, T09: a revisão não conseguiu abrir as imagens da barra; só a implementação viu os três temas. Como conferir: olhar as imagens anexadas à conversa ou o app em um aparelho.
 - 02, T20: sair, encerrar pelos recentes, Voltar, reabrir e repetir com 20 mil caracteres; e o limite de 2 s ao sair do app. Como conferir: uma pessoa, em aparelho real.
 - 03, falha de CI no commit 016bec2: causa e correção na T22 de `tarefas.md` da spec, na branch da 03. O mecanismo reproduz a mensagem da falha, mas não dá para provar que foi ele naquela execução. Como conferir: acompanhar as próximas execuções do CI.
-- 03, defeito de borda conhecido (sugestão da revisão): se a pessoa pedir para desligar o bloqueio e o bloqueio de tela do aparelho for removido durante a confirmação, o aviso de bloqueio desativado some naquela sessão e volta na abertura seguinte. Correção de uma linha em `BloqueioViewModel.kt`, com teste; não aplicada.
+- 03, defeito de borda conhecido (sugestão da revisão): corrigido nesta branch, teste em 3c75c7b e correção em 7dba90d, com o CI verde; aguarda revisão. Como conferir: aparelho real, junto com a T15.

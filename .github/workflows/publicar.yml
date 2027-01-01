@@ -1,6 +1,7 @@
 name: publicar
 
-# APK assinado nas Releases ao empurrar uma tag vX.Y.Z da main (spec 09).
+# APK assinado numa Release em rascunho ao empurrar uma tag vX.Y.Z da main (spec 09):
+# a pessoa testa no telefone e publica à mão.
 # A chave vem dos segredos do repositório: rode scripts/assistente-assinatura.sh.
 on:
   push:
@@ -98,4 +99,5 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$destino"
           sha256sum "$destino" > "$destino.sha256"
           gh release create "$GITHUB_REF_NAME" "$destino" "$destino.sha256" \
+            --draft \
             --title "Meu diário de pensamentos $VERSAO" --generate-notes --verify-tag

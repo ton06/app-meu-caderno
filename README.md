@@ -68,7 +68,14 @@ O workflow `.github/workflows/publicar.yml`:
 1. roda os testes;
 2. gera o APK assinado, com `versionName` = `X.Y.Z` e `versionCode` = `X*10000 + Y*100 + Z` (veja `scripts/versao.sh`);
 3. confere a assinatura;
-4. cria a Release com o APK e o SHA-256.
+4. cria a Release **em rascunho**, com o APK assinado e o SHA-256.
+
+A Release nasce em rascunho, visível só para quem tem acesso ao repositório. Baixe o APK do rascunho, instale no telefone e teste antes de mostrar para todo mundo. Para publicar:
+
+- na web: abra a Release nas [Releases](https://github.com/ton06/app-meu-caderno/releases) e use "Publish release"; ou
+- no terminal: `gh release edit vX.Y.Z --draft=false`.
+
+Se o teste no telefone falhar, corrija o problema num commit da `main` e publique uma nova tag de patch (`vX.Y.1`, `vX.Y.2`, …). O que fazer com a tag antiga e o rascunho dela é escolha sua: apagar os dois ou deixar.
 
 Sem os segredos, a publicação falha e pede o assistente.
 
