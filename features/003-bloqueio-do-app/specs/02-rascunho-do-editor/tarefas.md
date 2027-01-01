@@ -49,5 +49,6 @@ Código em `app/src/main/java/io/github/ton06/caderno/`; testes em `app/src/test
 
 ## Fechamento
 
-- [ ] T20 (R1, R2, R3, A1, A2, A3) Conferir num aparelho ou emulador: escrever, sair, encerrar e reabrir, tirando o app dos recentes e pela tecla Voltar; repetir com 20 mil caracteres. Se não houver aparelho, registrar como não verificado — não verificado: sem aparelho ou emulador nesta máquina
+- [x] T20 (R1, R2, R3, A1, A2, A3) Parte em aparelho real: escrever sem guardar, encerrar tirando o app dos recentes, reabrir e encontrar o texto — teste do usuário na 0.3.0, com o bloqueio ligado: reabriu bloqueado e achou o texto depois de desbloquear; modelo e versão do Android não informados
+- [ ] T20 (R1, R2, R3, A1, A2, A3) Parte pendente: sair sem encerrar, encerrar pela tecla Voltar e repetir com 20 mil caracteres — não testado; conferência opcional que não impediu a publicação
 - [x] T21 Rodar `scripts/gradle.sh testDebugUnitTest lintDebug assembleDebug` e conferir os portões de qualidade da constituição

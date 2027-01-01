@@ -43,19 +43,24 @@ De T02 a T05, escreva um caso, veja falhar e faça em T06 o mínimo para ele pas
 
 ## Conferência em aparelho e com a spec 02
 
-- [ ] T15 **Pessoa, em aparelho real.** Anotar modelo e versão do Android. O ideal é um com Android 8 ou 9, um com 10 e um com 12 ou mais novo, sendo um deles de fabricante que altere o sistema:
-  - [ ] atualizar por cima da versão publicada: notas, tema e servidor iguais, bloqueio desligado (A1)
-  - [ ] ligar, desbloquear e desligar com digital e, separadamente, com desenho, PIN e senha (A2, A3, A16)
-  - [ ] cancelar e errar várias vezes, até o limite do próprio aparelho, e ainda conseguir entrar (A4, A14)
-  - [ ] voltar em menos e em mais de 30 segundos, com a tela apagada e com o relógio atrasado em uma hora (A8, A9, A10)
-  - [ ] ao voltar bloqueado, nenhum clarão do conteúdo; filmar com outro aparelho (A6, A9)
-  - [ ] recentes, captura e gravação sem conteúdo em lista, editor, Perfil, diálogo e menu, também durante o gesto de abrir os recentes (A22, A23)
-  - [ ] remover a digital; depois remover todo bloqueio de tela, com o app fechado e com ele já bloqueado (A19, A20, A21)
-  - [ ] escolher uma foto demorando mais de 30 segundos (A18)
-  - [ ] TalkBack na tela bloqueada não lê nada do diário (R9)
-  - [ ] se houver rosto cadastrado, anotar se o sistema o oferece (P1)
+- [ ] T15 **Pessoa, em aparelho real.** Anotar modelo e versão do Android — teste do usuário na 0.3.0 em um aparelho real; modelo e versão do Android não informados. O ideal é um com Android 8 ou 9, um com 10 e um com 12 ou mais novo, sendo um deles de fabricante que altere o sistema:
+  - [x] atualizar por cima da versão publicada: notas, tema e servidor iguais, bloqueio desligado (A1) — da 0.2.1 para a 0.3.0
+  - [x] parte: ligar e desbloquear com a digital, e desbloquear uma vez com PIN, desenho ou senha (A2, A3, A16) — o método não foi identificado entre PIN, desenho e senha
+  - [ ] parte: desligar o bloqueio e desbloquear com cada método separadamente (A2, A3, A16) — não testado; conferência opcional que não impediu a publicação
+  - [x] parte: cancelar uma vez e continuar bloqueado (A4, A14)
+  - [ ] parte: errar várias vezes, até o limite do próprio aparelho, e ainda conseguir entrar (A4, A14) — não testado; conferência opcional que não impediu a publicação
+  - [x] parte: voltar em menos e em mais de 30 segundos (A8, A9, A10)
+  - [ ] parte: voltar com a tela apagada e com o relógio atrasado em uma hora (A8, A9, A10) — não testado; conferência opcional que não impediu a publicação
+  - [x] parte: ao voltar bloqueado, nenhum clarão do conteúdo (A6, A9) — ao voltar em menos e em mais de 30 segundos
+  - [ ] parte: filmar com outro aparelho (A6, A9) — não testado; conferência opcional que não impediu a publicação
+  - [x] parte: recentes e captura sem conteúdo, inclusive com o menu da foto do Perfil aberto (A22, A23)
+  - [ ] parte: gravação sem conteúdo, nas telas lista, editor, Perfil e diálogo, e durante o gesto de abrir os recentes (A22, A23) — não testado; conferência opcional que não impediu a publicação
+  - [ ] remover a digital; depois remover todo bloqueio de tela, com o app fechado e com ele já bloqueado (A19, A20, A21) — passo opcional do roteiro do teste; o usuário não confirmou se o fez. Conferência opcional que não impediu a publicação
+  - [x] escolher uma foto demorando mais de 30 segundos (A18)
+  - [ ] TalkBack na tela bloqueada não lê nada do diário (R9) — não testado; conferência opcional que não impediu a publicação
+  - [ ] se houver rosto cadastrado, anotar se o sistema o oferece (P1) — não testado; conferência opcional que não impediu a publicação
 - [x] T16 (R9, R13, A26) Com a spec 02 na `main`, parte automatizada: com o bloqueio ligado e texto no editor, encerrar a Activity, reabrir com ViewModels novos sobre o mesmo banco, confirmar que nem o rascunho nem o aviso de nota original excluída aparecem, desbloquear e encontrar o texto no editor e o aviso — `BloqueioNaActivityTest.kt`
-- [ ] T16 (R9, R13, A26) Parte em aparelho real: escrever, encerrar o app, reabrir, desbloquear e encontrar o rascunho, que não aparece antes
+- [x] T16 (R9, R13, A26) Parte em aparelho real: escrever, encerrar o app, reabrir, desbloquear e encontrar o rascunho, que não aparece antes — teste do usuário na 0.3.0: escreveu sem guardar, encerrou pelos recentes, reabriu bloqueado, desbloqueou e encontrou o texto
 
 ## Fechamento
 
@@ -66,7 +71,7 @@ De T02 a T05, escreva um caso, veja falhar e faça em T06 o mínimo para ele pas
 Revisão de `origin/main...HEAD` (4a26053), eixos spec e padrões. Veredito: **pronto com pendências externas** (aparelho real). Nada que bloqueie o merge.
 
 - [x] T18 Confirmar com o usuário as decisões assumidas da sabatina da funcionalidade (P16 e P17, rodada 3) e da spec (P1 a P13), registradas na mesma branch sem resposta dele. Se discordar, rever C8, R17 e os textos. — confirmada pelo usuário em 2026-12-25; veja Decisões do usuário em andamento.md
-- [ ] T19 (R17, C8, A22) Parte em aparelho real: verificar a proteção de recentes/captura também no menu suspenso de foto do Perfil (`TelaPerfil.kt:223`), porque o plano pediu todas as telas, diálogos e menus.
+- [x] T19 (R17, C8, A22) Parte em aparelho real: verificar a proteção de recentes/captura também no menu suspenso de foto do Perfil (`TelaPerfil.kt:223`), porque o plano pediu todas as telas, diálogos e menus — teste do usuário na 0.3.0: recentes e captura sem conteúdo com o menu da foto do Perfil aberto
 - [x] T19 (R17, C8, A22) Parte automatizada: a janela do menu suspenso da foto, no Perfil, recebe `FLAG_SECURE` com o bloqueio ligado e não recebe com ele desligado; a janela é lida da lista do `WindowManager` e os parâmetros pela `getParams$androidx_compose_ui_ui` do `PopupLayout`, por reflexão — `BloqueioNaActivityTest.kt`
 - [x] T20 (R9, A12) Teste: o atalho `/` não age com o app bloqueado (a busca não existe), e o mesmo toque foca a busca com o app desbloqueado — `ui/TelaBloqueadaTest.kt`
 - [x] T21 Levar à condução: a spec 03 foi marcada `pronta` no índice de `funcionalidade.md` com o PR #22 ainda aberto; a condução decidiu manter `pronta`, porque o PR fecha o índice no merge.
