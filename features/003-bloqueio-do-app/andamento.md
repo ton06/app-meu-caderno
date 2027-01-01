@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 1
-- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho); revisão aprovada, [PR #26](https://github.com/ton06/app-meu-caderno/pull/26) aberto
-- Próximo passo: relatório ao usuário; merge, tag, release e exclusão de branch não autorizados.
+- Situação: funcionalidade 003 publicada na 0.3.0 e em fechamento na branch `003-bloqueio-do-app/fechamento`
+- Próximo passo: fechamento da documentação; depois revisão e PR para a main. Merge, tag, release e exclusão de branch não autorizados.
 
 ## Tarefas
 
@@ -44,6 +44,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 31 | — | revisão | revisar a correção sem spec | vag/zai/glm-5.3 (trabalhador do Orca; tela mostra OmniRoute) | aprovada em 0e9a0d9, sem tarefas novas; suíte não rodada localmente, evidência no CI; workflow de publicar conferido por ensaio, não executado; aparelho real segue pendente | 0 |
 | 32 | — | implementação | abrir o PR | vag/zai/glm-5.3 (trabalhador do Orca) | trabalhador preso na cota do `glm-5.3`; encerrado pela condução sem abrir o PR nem commit novo | 0 |
 | 33 | — | implementação | abrir o PR, trabalhador novo | omniroute/opencode-go/deepseek-v4.1-flash (trabalhador do Orca; tela mostra `Build · opencode-go/deepseek-v4.1-flash OmniRoute`) | [PR #26](https://github.com/ton06/app-meu-caderno/pull/26), sem commit novo | 0 |
+| 34 | — | implementação | fechar a documentação das specs 02 e 03 e o status da funcionalidade | omniroute/vag/zai/glm-5.3 (trabalhador do Orca) | em curso | 0 |
 
 ## Modelos: Orca
 
@@ -62,8 +63,10 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 | --- | --- | --- | --- |
 | — (PR #21) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
 | 01-icones-da-barra (PR #23) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
-| 02-rascunho-do-editor (PR #24) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
-| 03-bloqueio-do-app (PR #22) | não há: o APK só sai por tag `v*` | pulado: o merge não publica nada | nenhum |
+| 02-rascunho-do-editor (PR #24) | publicado na 0.3.0 (tag `v0.3.0`; saiu como rascunho antes de publicar) | teste do usuário em um aparelho real: tudo passou nos itens cobertos do roteiro; não exercidos: tecla Voltar, texto de 20 mil caracteres e limite de 2 s ao sair do app | nenhum |
+| 03-bloqueio-do-app (PR #22 e #26) | publicado na 0.3.0 (tag `v0.3.0`; saiu como rascunho antes de publicar) | teste do usuário em um aparelho real: tudo passou nos itens cobertos do roteiro; não exercidos: TalkBack, gravação de tela, relógio atrasado, tela apagada, erros repetidos até o limite do aparelho, remoção só da digital, rosto e outros aparelhos ou versões do Android; remoção do bloqueio de tela não confirmada | nenhum |
+
+Teste da 0.3.0: um aparelho real, modelo e versão do Android não informados.
 
 ## Decisões do usuário
 
@@ -82,6 +85,9 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: "Destrava com força": retomar a investigação da falha de CI da 03 em sessão nova (respondido na conversa do projeto apm-base). Nenhum merge autorizado.
 - 2027-01-01: troca do modelo reserva de todos os papéis: `omniroute/opencode-go/deepseek-v4.1-flash` no lugar do `omniroute/cinf/deepseek-v4.1-flash-1214`, se a cota do `omniroute/vag/zai/glm-5.3` acabar. Trocar exige trabalhador novo; avisar o usuário quando acontecer. A revisão em curso continua no modelo antigo.
 - 2027-01-01: cota do `omniroute/vag/zai/glm-5.3` acabou; a condução anterior e a implementação rodavam nele. Usuário autorizou encerrar só o trabalhador da Bia preso na cota, acioná-la em trabalhador novo com `omniroute/opencode-go/deepseek-v4.1-flash` (o reserva escolhido) e registrar a troca e o PR no andamento com commit e push. Autorizado abrir o PR; não autorizado merge, tag, release nem exclusão de branch.
+- 2027-01-01: usuário informa que os PRs #25 e #26 tiveram merge com a sua autorização; a tag `v0.3.0` gerou a Release em rascunho, o usuário testou o APK no telefone e a versão 0.3.0 foi publicada em 2027-01-01.
+- 2027-01-01: teste do usuário em um aparelho real (modelo e versão do Android não informados) na 0.3.0: "Tudo passou" no roteiro — instalar por cima da 0.2.1 com notas, tema e servidor iguais e bloqueio desligado; ligar o bloqueio; desbloquear com a digital e com PIN, desenho ou senha (não sabe qual deles); cancelar uma vez e continuar bloqueado; voltar em menos e em mais de 30 segundos sem clarão das notas; recentes e captura de tela sem conteúdo, inclusive com o menu da foto do Perfil aberto; escrever sem guardar, encerrar pelos recentes, reabrir, desbloquear e achar o texto; escolher a foto demorando mais de 30 segundos. Remover o bloqueio de tela era passo opcional e o usuário não confirmou se o fez. Não testados: TalkBack, gravação de tela, relógio atrasado, tela apagada, texto de 20 mil caracteres, erros repetidos até o limite do aparelho, remoção só da digital, rosto, tecla Voltar e outros aparelhos ou versões do Android.
+- 2027-01-01: fechamento da funcionalidade 003 em um PR só de documentação, na branch `003-bloqueio-do-app/fechamento` partida da main atualizada: marcar em `tarefas.md` das specs 02 e 03 só o que o teste cobriu, dividindo o item quando cobrir em parte, e manter abertos os itens sem teste como conferência opcional que não impediu a publicação; status da funcionalidade `pronta` em `funcionalidade.md`; registrar merges, publicação, teste e encerramento no andamento e tirar o que ficou desatualizado. Modelos: `omniroute/vag/zai/glm-5.3` (voltou), reserva `omniroute/opencode-go/deepseek-v4.1-flash`; trabalhadores do Orca, um por vez. Não rodar `apm install`. Autorizados: branch, commits, push e PR depois da revisão. Não autorizados: merge, tag, release e exclusão.
 - 2027-01-01: correção sem spec para a 0.3.0, na branch `003-bloqueio-do-app/aviso-e-rascunho`, partida da main: (1) corrigir o defeito de borda do aviso que some, em `BloqueioViewModel.kt`, com teste que falhe antes; (2) `.github/workflows/publicar.yml` publica a Release como rascunho com APK assinado e SHA-256, e o README ganha como publicar o rascunho e o que fazer se o teste falhar. Modelo de todos os papéis: `omniroute/vag/zai/glm-5.3`, reserva `omniroute/cinf/deepseek-v4.1-flash-1214`. Um agente por vez; parada só no fim. Autorizado: branch, commits, push e PR depois da revisão aprovar. Não autorizado: merge, tag, release e exclusão. O CI roda no push só em branches `NNN-nome/...`; o primeiro commit da correção leva só o teste, para mostrar a falha. Conferências em aparelho real (T15, T16 e T19 da 03, T20 da 02) seguem com o usuário.
 
 ## Assumidas
@@ -122,10 +128,8 @@ Recomendações do time adotadas sem resposta do usuário.
 
 ## Não verificado
 
-- 03, T15: digital, desenho, PIN, senha, recentes, capturas e atualização por cima da versão publicada. Como conferir: uma pessoa, em aparelho real, com a lista da T15 em `tarefas.md` da spec.
-- 03, T16: rascunho e bloqueio juntos. Como conferir: depois do merge da 02, com teste e em aparelho.
-- 03: a revisão não rodou a suíte; conferiu os resultados gravados no worktree e o CI da branch.
+Conferências opcionais que não impediram a publicação da 0.3.0.
+
+- 02, T20: sair do app sem guardar, encerrar pela tecla Voltar e repetir com 20 mil caracteres; e o limite de 2 s ao sair do app. Como conferir: uma pessoa, em aparelho real, com os itens abertos em `tarefas.md` da spec 02.
+- 03, T15: modelo e versão do Android do aparelho testado não foram informados; conferir em outros aparelhos e versões do Android. Não exercidos: tela apagada, relógio atrasado em uma hora, gravação de tela, TalkBack na tela bloqueada, rosto (se o sistema o oferecer), erros repetidos até o limite do aparelho, remoção só da digital, desligar o bloqueio e os métodos de desbloqueio não identificados entre PIN, desenho e senha. Remover o bloqueio de tela era passo opcional e o usuário não confirmou se o fez. Como conferir: itens abertos em `tarefas.md` da spec 03.
 - 01, T09: a revisão não conseguiu abrir as imagens da barra; só a implementação viu os três temas. Como conferir: olhar as imagens anexadas à conversa ou o app em um aparelho.
-- 02, T20: sair, encerrar pelos recentes, Voltar, reabrir e repetir com 20 mil caracteres; e o limite de 2 s ao sair do app. Como conferir: uma pessoa, em aparelho real.
-- 03, falha de CI no commit 016bec2: causa e correção na T22 de `tarefas.md` da spec, na branch da 03. O mecanismo reproduz a mensagem da falha, mas não dá para provar que foi ele naquela execução. Como conferir: acompanhar as próximas execuções do CI.
-- 03, defeito de borda conhecido (sugestão da revisão): corrigido nesta branch, teste em 3c75c7b e correção em 7dba90d, com o CI verde; aguarda revisão. Como conferir: aparelho real, junto com a T15.
