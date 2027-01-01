@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 1
-- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho); implementação entregue, aguarda revisão
-- Próximo passo: revisão em trabalhador do Orca; depois PR pela implementação. Merge, tag e release não autorizados.
+- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho); revisão aprovada, PR em curso
+- Próximo passo: implementação abre o PR; depois, relatório e autorização de merge com o usuário. Merge, tag e release não autorizados.
 
 ## Tarefas
 
@@ -41,7 +41,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | aprovada em 9cc589d, sem tarefas novas; duas sugestões, e T15, T16 e T19 em aparelho real pendentes | 1 |
 | 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | descrição atualizada, sem commit | 1 |
 | 30 | — | implementação | corrigir o defeito de borda do aviso (teste primeiro) e publicar a release como rascunho | vag/zai/glm-5.3 | entregue, commits 3c75c7b (só o teste; CI falhou nele, run 53209035528), 7dba90d (correção) e 0e9a0d9 (rascunho e README), CI verde nos dois últimos | 0 |
-| 31 | — | revisão | revisar a correção sem spec | vag/zai/glm-5.3 (trabalhador do Orca; tela mostra OmniRoute) | em curso | 0 |
+| 31 | — | revisão | revisar a correção sem spec | vag/zai/glm-5.3 (trabalhador do Orca; tela mostra OmniRoute) | aprovada em 0e9a0d9, sem tarefas novas; suíte não rodada localmente, evidência no CI; workflow de publicar conferido por ensaio, não executado; aparelho real segue pendente | 0 |
+| 32 | — | implementação | abrir o PR | vag/zai/glm-5.3 (trabalhador do Orca) | em curso | 0 |
 
 ## Modelos: Orca
 
