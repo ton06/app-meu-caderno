@@ -335,6 +335,23 @@ class BloqueioViewModelTest {
     }
 
     @Test
+    fun desligarComBloqueioDeTelaRemovidoNaConfirmacaoMantemOAviso() {
+        prefs.ligado = true
+        val vm = novo()
+        assertTrue(vm.pedir(Pedido.DESLIGAR))
+        vm.aoSair()
+        temTela = false // removido durante a confirmação
+        relogio += 60_000
+        vm.aoEntrar() // a volta detecta a remoção e mostra o aviso
+        assertEquals(AvisoDoBloqueio.DESATIVADO, vm.estado.value.aviso)
+        // A resposta da confirmação chega depois e não fecha o aviso no lugar da pessoa.
+        vm.responder(true)
+        assertEquals(EstadoDoBloqueio(ligado = false, bloqueado = false, aviso = AvisoDoBloqueio.DESATIVADO), vm.estado.value)
+        vm.fecharAviso()
+        assertNull(vm.estado.value.aviso)
+    }
+
+    @Test
     fun avisoDeDesativacaoReapareceAteSerFechado() {
         prefs.ligado = true
         temTela = false
