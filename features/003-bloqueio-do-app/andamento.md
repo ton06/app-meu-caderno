@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 1
-- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho)
-- Próximo passo: implementação das duas mudanças; depois revisão e PR. Merge, tag e release não autorizados.
+- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho); implementação entregue, aguarda revisão
+- Próximo passo: revisão em trabalhador do Orca; depois PR pela implementação. Merge, tag e release não autorizados.
 
 ## Tarefas
 
@@ -40,7 +40,12 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | entregue, commit 9cc589d | 1 |
 | 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | aprovada em 9cc589d, sem tarefas novas; duas sugestões, e T15, T16 e T19 em aparelho real pendentes | 1 |
 | 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | descrição atualizada, sem commit | 1 |
-| 30 | — | implementação | corrigir o defeito de borda do aviso (teste primeiro) e publicar a release como rascunho | vag/zai/glm-5.3 | em curso | 0 |
+| 30 | — | implementação | corrigir o defeito de borda do aviso (teste primeiro) e publicar a release como rascunho | vag/zai/glm-5.3 | entregue, commits 3c75c7b (só o teste; CI falhou nele, run 53209035528), 7dba90d (correção) e 0e9a0d9 (rascunho e README), CI verde nos dois últimos | 0 |
+
+## Avisos já dados
+
+- Orca: por padrão roda os agentes sem pedir permissão; muda em Settings → Agents → Permissions (dito em 2027-01-01, primeira vez com trabalhadores do Orca neste projeto).
+- Orca/OpenCode: o interrupt de sessão do subagente da implementação não pegou (`interrupted:false`); a implementação desta correção rodou no subagente do OpenCode, a partir da revisão os papéis vão em trabalhadores do Orca.
 
 ## QA
 
@@ -101,6 +106,10 @@ Recomendações do time adotadas sem resposta do usuário.
 - Spec 03, P1 a P13 e D1 a D11: confirmação pela tela do próprio Android, sem biblioteca nova; o prazo conta desde que o app deixa de estar visível; no Android 11 ou anterior, sair com Voltar já bloqueia; a tela bloqueada mostra só nome, texto e botão; avisos da sincronização esperam o desbloqueio. Motivos: `sabatina.md` e `plan.md` em `specs/03-bloqueio-do-app/`, na branch da spec.
 - P16 e P17: C8 e o reconhecimento facial ajustados ao que o Android permite (L1 e L5). Motivos: `sabatina.md` da funcionalidade, Rodada 3, na branch da 03.
 - T21 (03): a spec continua `pronta` no índice com o PR #22 aberto. Motivo: é o fechamento previsto na etapa de PR, e o índice só chega à main com o merge.
+- Correção do aviso (2027-01-01): manter o aviso pendente via `avisoPendente()` no `Pedido.DESLIGAR` de `responder`, em vez de reconsultar `temBloqueioDeTela()` na resposta. Onde mudar: `BloqueioViewModel.kt`, ramo `Pedido.DESLIGAR`.
+- Correção do aviso (2027-01-01): cenário do teste com a remoção detectada em `aoEntrar` e a resposta da confirmação chegando depois, no padrão D6 dos testes existentes. Onde mudar: `desligarComBloqueioDeTelaRemovidoNaConfirmacaoMantemOAviso` em `BloqueioViewModelTest.kt`.
+- Correção do aviso (2027-01-01): três commits em vez de dois, correção e rascunho separados, para o CI mostrar o verde da correção isolado. Onde mudar: juntar 7dba90d e 0e9a0d9 com rebase.
+- Rascunho (2027-01-01): comentário no topo de `publicar.yml` ajustado além do pedido estrito, e o README diz que tag e rascunho antigos, se o teste falhar, ficam a cargo de quem publica. Onde mudar: `.github/workflows/publicar.yml` e a seção "Publicar uma versão" do `README.md`.
 
 ## Não verificado
 
@@ -110,4 +119,4 @@ Recomendações do time adotadas sem resposta do usuário.
 - 01, T09: a revisão não conseguiu abrir as imagens da barra; só a implementação viu os três temas. Como conferir: olhar as imagens anexadas à conversa ou o app em um aparelho.
 - 02, T20: sair, encerrar pelos recentes, Voltar, reabrir e repetir com 20 mil caracteres; e o limite de 2 s ao sair do app. Como conferir: uma pessoa, em aparelho real.
 - 03, falha de CI no commit 016bec2: causa e correção na T22 de `tarefas.md` da spec, na branch da 03. O mecanismo reproduz a mensagem da falha, mas não dá para provar que foi ele naquela execução. Como conferir: acompanhar as próximas execuções do CI.
-- 03, defeito de borda conhecido (sugestão da revisão): se a pessoa pedir para desligar o bloqueio e o bloqueio de tela do aparelho for removido durante a confirmação, o aviso de bloqueio desativado some naquela sessão e volta na abertura seguinte. Correção de uma linha em `BloqueioViewModel.kt`, com teste; não aplicada.
+- 03, defeito de borda conhecido (sugestão da revisão): corrigido nesta branch, teste em 3c75c7b e correção em 7dba90d, com o CI verde; aguarda revisão. Como conferir: aparelho real, junto com a T15.
