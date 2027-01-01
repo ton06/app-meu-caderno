@@ -94,7 +94,8 @@ class BloqueioViewModel(
             Pedido.DESLIGAR -> {
                 prefs.ligado = false
                 bloqueadoAnteriormente = false
-                _estado.value = _estado.value.copy(ligado = false, bloqueado = false, aviso = null)
+                // O aviso de desativação pendente segue até a pessoa fechá-lo; só quem fecha é fecharAviso.
+                _estado.value = _estado.value.copy(ligado = false, bloqueado = false, aviso = avisoPendente())
             }
         }
     }
