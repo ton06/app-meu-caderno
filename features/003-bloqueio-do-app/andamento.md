@@ -2,8 +2,8 @@
 
 - Paradas: só no fim
 - Agentes ao mesmo tempo: 1
-- Situação: funcionalidade 003 publicada na 0.3.0 e em fechamento na branch `003-bloqueio-do-app/fechamento`
-- Próximo passo: implementação abre o PR do fechamento; depois relatório. Merge, tag, release e exclusão de branch não autorizados.
+- Situação: funcionalidade 003 publicada na 0.3.0 e fechamento em [PR #27](https://github.com/ton06/app-meu-caderno/pull/27) aberto
+- Próximo passo: relatório ao usuário; CI verde e decisão do usuário sobre o merge. Merge, tag, release e exclusão de branch não autorizados.
 
 ## Tarefas
 
@@ -46,7 +46,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 33 | — | implementação | abrir o PR, trabalhador novo | omniroute/opencode-go/deepseek-v4.1-flash (trabalhador do Orca; tela mostra `Build · opencode-go/deepseek-v4.1-flash OmniRoute`) | [PR #26](https://github.com/ton06/app-meu-caderno/pull/26), sem commit novo | 0 |
 | 34 | — | implementação | fechar a documentação das specs 02 e 03 e o status da funcionalidade | omniroute/vag/zai/glm-5.3 (trabalhador do Orca; tela mostra `Build · vag/zai/glm-5.3 OmniRoute`) | entregue, commit 896637f | 0 |
 | 35 | — | revisão | revisar o fechamento | omniroute/vag/zai/glm-5.3 (trabalhador do Orca; tela mostra `Build · vag/zai/glm-5.3 OmniRoute`) | aprovada em c58a5b3, pronto com pendências externas, sem tarefas novas; sugestões: enumerar as telas da captura (mantida como está) e atualizar esta linha antes do PR (feita); não verificou o estado da Release v0.3.0 (`gh release view` proibido no container), o CI do c58a5b3 (em andamento) e a suíte local (sem podman nem docker) | 0 |
-| 36 | — | implementação | abrir o PR do fechamento | omniroute/vag/zai/glm-5.3 (trabalhador do Orca) | em curso | 0 |
+| 36 | — | implementação | abrir o PR do fechamento | omniroute/vag/zai/glm-5.3 (trabalhador do Orca; tela mostra `Build · vag/zai/glm-5.3 OmniRoute`) | [PR #27](https://github.com/ton06/app-meu-caderno/pull/27), sem commit novo; CI do head em andamento | 0 |
 
 ## Modelos: Orca
 
