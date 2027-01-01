@@ -1,9 +1,9 @@
 # Andamento: 003-bloqueio-do-app
 
 - Paradas: só no fim
-- Agentes ao mesmo tempo: 3
-- Situação: concluída com o merge do PR #22 (03); 01 com o merge do PR #23 e 02 com o merge do PR #24
-- Próximo passo: nenhum nesta funcionalidade; antes de qualquer tag, o usuário testa em aparelho real (T15, T16 e T19 da 03, T20 da 02)
+- Agentes ao mesmo tempo: 1
+- Situação: correção sem spec em curso na branch `003-bloqueio-do-app/aviso-e-rascunho` (aviso que some + release como rascunho)
+- Próximo passo: implementação das duas mudanças; depois revisão e PR. Merge, tag e release não autorizados.
 
 ## Tarefas
 
@@ -40,6 +40,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 27 | 03-bloqueio-do-app | implementação | fechar a correção da falha de CI | kimi-k2.7-code (reserva) | entregue, commit 9cc589d | 1 |
 | 28 | 03-bloqueio-do-app | revisão | revisar a branch com os testes novos | glm-5.3 | aprovada em 9cc589d, sem tarefas novas; duas sugestões, e T15, T16 e T19 em aparelho real pendentes | 1 |
 | 29 | 03-bloqueio-do-app | implementação | atualizar a descrição do PR #22 | kimi-k2.7-code (reserva) | descrição atualizada, sem commit | 1 |
+| 30 | — | implementação | corrigir o defeito de borda do aviso (teste primeiro) e publicar a release como rascunho | vag/zai/glm-5.3 | em curso | 0 |
 
 ## QA
 
@@ -67,6 +68,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: T18 (03): "Confirmo todas", sobre as seis escolhas apresentadas: capturas impedidas com o bloqueio ligado, com o limite do Android (P16, P13 da spec); rosto aceito se o sistema o oferecer (P17, P1 da spec); bloqueio em toda abertura nova e após 30 segundos fora do app (P2 e P3 da spec); Voltar segue o sistema (P4 da spec); sem bloqueio de tela no aparelho, o bloqueio do app se desliga com aviso (P10 da spec); presença do dia conta com o app bloqueado (P12 da spec). As demais, P5 a P9 e P11 da spec, foram citadas como detalhes, com o link da sabatina. Não autoriza o merge do PR #22.
 - 2026-12-25: investigar a falha de CI do PR #22 antes do último merge, sem interromper a sessão em curso (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
 - 2026-12-25: "Destrava com força": retomar a investigação da falha de CI da 03 em sessão nova (respondido na conversa do projeto apm-base). Nenhum merge autorizado.
+- 2027-01-01: correção sem spec para a 0.3.0, na branch `003-bloqueio-do-app/aviso-e-rascunho`, partida da main: (1) corrigir o defeito de borda do aviso que some, em `BloqueioViewModel.kt`, com teste que falhe antes; (2) `.github/workflows/publicar.yml` publica a Release como rascunho com APK assinado e SHA-256, e o README ganha como publicar o rascunho e o que fazer se o teste falhar. Modelo de todos os papéis: `omniroute/vag/zai/glm-5.3`, reserva `omniroute/cinf/deepseek-v4.1-flash-1214`. Um agente por vez; parada só no fim. Autorizado: branch, commits, push e PR depois da revisão aprovar. Não autorizado: merge, tag, release e exclusão. O CI roda no push só em branches `NNN-nome/...`; o primeiro commit da correção leva só o teste, para mostrar a falha. Conferências em aparelho real (T15, T16 e T19 da 03, T20 da 02) seguem com o usuário.
 
 ## Assumidas
 
