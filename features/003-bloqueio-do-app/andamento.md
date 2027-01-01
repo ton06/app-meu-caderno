@@ -43,6 +43,10 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 30 | — | implementação | corrigir o defeito de borda do aviso (teste primeiro) e publicar a release como rascunho | vag/zai/glm-5.3 | entregue, commits 3c75c7b (só o teste; CI falhou nele, run 53209035528), 7dba90d (correção) e 0e9a0d9 (rascunho e README), CI verde nos dois últimos | 0 |
 | 31 | — | revisão | revisar a correção sem spec | vag/zai/glm-5.3 (trabalhador do Orca; tela mostra OmniRoute) | em curso | 0 |
 
+## Modelos: Orca
+
+- Todos os papéis: `opencode omniroute/vag/zai/glm-5.3`; reserva, se a cota acabar: `opencode omniroute/opencode-go/deepseek-v4.1-flash` (desde 2027-01-01; antes, `opencode omniroute/cinf/deepseek-v4.1-flash-1214`). Trocar o modelo exige trabalhador novo; o usuário quer ser avisado quando acontecer.
+
 ## Avisos já dados
 
 - Orca: por padrão roda os agentes sem pedir permissão; muda em Settings → Agents → Permissions (dito em 2027-01-01, primeira vez com trabalhadores do Orca neste projeto).
@@ -74,6 +78,7 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 - 2026-12-25: T18 (03): "Confirmo todas", sobre as seis escolhas apresentadas: capturas impedidas com o bloqueio ligado, com o limite do Android (P16, P13 da spec); rosto aceito se o sistema o oferecer (P17, P1 da spec); bloqueio em toda abertura nova e após 30 segundos fora do app (P2 e P3 da spec); Voltar segue o sistema (P4 da spec); sem bloqueio de tela no aparelho, o bloqueio do app se desliga com aviso (P10 da spec); presença do dia conta com o app bloqueado (P12 da spec). As demais, P5 a P9 e P11 da spec, foram citadas como detalhes, com o link da sabatina. Não autoriza o merge do PR #22.
 - 2026-12-25: investigar a falha de CI do PR #22 antes do último merge, sem interromper a sessão em curso (autorizado na conversa do projeto apm-base). Nenhum merge autorizado.
 - 2026-12-25: "Destrava com força": retomar a investigação da falha de CI da 03 em sessão nova (respondido na conversa do projeto apm-base). Nenhum merge autorizado.
+- 2027-01-01: troca do modelo reserva de todos os papéis: `omniroute/opencode-go/deepseek-v4.1-flash` no lugar do `omniroute/cinf/deepseek-v4.1-flash-1214`, se a cota do `omniroute/vag/zai/glm-5.3` acabar. Trocar exige trabalhador novo; avisar o usuário quando acontecer. A revisão em curso continua no modelo antigo.
 - 2027-01-01: correção sem spec para a 0.3.0, na branch `003-bloqueio-do-app/aviso-e-rascunho`, partida da main: (1) corrigir o defeito de borda do aviso que some, em `BloqueioViewModel.kt`, com teste que falhe antes; (2) `.github/workflows/publicar.yml` publica a Release como rascunho com APK assinado e SHA-256, e o README ganha como publicar o rascunho e o que fazer se o teste falhar. Modelo de todos os papéis: `omniroute/vag/zai/glm-5.3`, reserva `omniroute/cinf/deepseek-v4.1-flash-1214`. Um agente por vez; parada só no fim. Autorizado: branch, commits, push e PR depois da revisão aprovar. Não autorizado: merge, tag, release e exclusão. O CI roda no push só em branches `NNN-nome/...`; o primeiro commit da correção leva só o teste, para mostrar a falha. Conferências em aparelho real (T15, T16 e T19 da 03, T20 da 02) seguem com o usuário.
 
 ## Assumidas
