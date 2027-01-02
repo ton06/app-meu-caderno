@@ -12,7 +12,7 @@ targets:
   - opencode
 dependencies:
   apm:
-    - ton06/apm-base#1b5ab60
+    - ton06/apm-base#v0.6.0
   mcp: []
 includes: auto
 scripts: {}

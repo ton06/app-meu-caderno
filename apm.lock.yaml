@@ -8,9 +8,9 @@ dependencies:
 - repo_url: ton06/apm-base
   name: apm-base
   host: github.com
-  resolved_commit: 1b5ab60b2a609f194c1ceb372076a0417409c552
-  resolved_ref: 1b5ab60
-  version: 0.5.0
+  resolved_commit: 77a3807a51c3df8b43b24dedc2f3d83976ba0a88
+  resolved_ref: v0.6.0
+  version: 0.6.0
   package_type: apm_package
   deployed_files:
   - .agents/skills/analisar-consistencia
@@ -277,9 +277,9 @@ dependencies:
     .agents/skills/conduzir-time/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/conduzir-time/SKILL.md: sha256:514eccd5583d706f36b3b0c44ebb6beced674d8f325aedca4a1e5ac8d6297e5e
     .agents/skills/conduzir-time/equipe.md: sha256:34917bb0003b94b6b259a00d05334a6c3ac102eed1b8913801a52e63db100e56
-    .agents/skills/conduzir-time/ferramenta.md: sha256:8a75d991aa510b44b341df7fc3ff01300b077c07e8a5c33c61200d93c3cf01f6
+    .agents/skills/conduzir-time/ferramenta.md: sha256:1342170273bc01517d39f6718acd9bf603c2e1625521136325b24cd04a211df9
     .agents/skills/conduzir-time/ferramentas/agentrove.md: sha256:5df28c74e6a923450354ddf713bace61b924bb98460af199fec8a6abf0ae4a40
-    .agents/skills/conduzir-time/ferramentas/orca.md: sha256:66a06185a52c5c3050677b30578369d96215c7ec19c70c98f50995aefcce4d73
+    .agents/skills/conduzir-time/ferramentas/orca.md: sha256:5e9e2ff15eec5e512d474b4eeec92f662357d214a6e06b9cf8595662753cb676
     .agents/skills/conduzir-time/modelos/andamento.md: sha256:84414c460195d7f5225b6fbea383ee1dacf32070a0be6d8fb1f024f487a4d8fd
     .agents/skills/configurar-repositorio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/configurar-repositorio/SKILL.md: sha256:2e3228b4a4701d794ca7dd218b385e688c3c2e85e1a0104f356ea495773b21ef
@@ -345,7 +345,7 @@ dependencies:
     .agents/skills/testar-pela-tela/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/testar-pela-tela/SKILL.md: sha256:01193dbdfd099758a1441abb03ce7ee708e945c8d094707584c98d9b1fb3f040
     .agents/skills/trabalhar-em-time/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .agents/skills/trabalhar-em-time/SKILL.md: sha256:1b0fa591d1d1adad0f659bf4ed040fae61d746ff07964aff810020cec2466cc7
+    .agents/skills/trabalhar-em-time/SKILL.md: sha256:bfde1638a49ebeb7e2f4de1fcba50a53acee230622d18bbd421f83d022c7dc3b
     .agents/skills/triar-issues/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .agents/skills/triar-issues/SKILL.md: sha256:3f6145717736d395d005f58badb9c2a958200e2ec4ac69504e819db643cadd01
     .agents/skills/verificar-requisitos/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
@@ -362,7 +362,7 @@ dependencies:
     .claude/agents/planejar-spec.md: sha256:32bc577ca1972f005f63fd4a89fccc56f1403fcd1be4ee8c743954467934abdd
     .claude/agents/revisar-implementacao.md: sha256:25c24d3f0a152b40d161433b1a233ee46a85070720a2ca1c3ff11b0a145c83c7
     .claude/agents/time-arquitetura.md: sha256:25ae289cd9930d3711b7025b311d5409fb208c453e7084d5e1cef80c524b766e
-    .claude/agents/time-conducao.md: sha256:f91e415611803f244c6b9aa2caf284b08e63338b3a173b96ee1584126a465e8a
+    .claude/agents/time-conducao.md: sha256:da62abb3109e5bc07b58692b27764cb9b473a522020aab586879d621f2120255
     .claude/agents/time-formacao.md: sha256:a195cbd60a46f76d66329f3a7795510446fa290704f6ee471aa2b133c45ae4e8
     .claude/agents/time-implementacao.md: sha256:0115d3faadae570b40ab5830ecba38c6474e76d8765974293d00b66fddcda574
     .claude/agents/time-produto.md: sha256:9005c6e7a10db7a8a86841d21d5eba422f36d3947ad017b858936f6cec6d6ddb
@@ -376,9 +376,9 @@ dependencies:
     .claude/skills/conduzir-time/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/conduzir-time/SKILL.md: sha256:514eccd5583d706f36b3b0c44ebb6beced674d8f325aedca4a1e5ac8d6297e5e
     .claude/skills/conduzir-time/equipe.md: sha256:34917bb0003b94b6b259a00d05334a6c3ac102eed1b8913801a52e63db100e56
-    .claude/skills/conduzir-time/ferramenta.md: sha256:8a75d991aa510b44b341df7fc3ff01300b077c07e8a5c33c61200d93c3cf01f6
+    .claude/skills/conduzir-time/ferramenta.md: sha256:1342170273bc01517d39f6718acd9bf603c2e1625521136325b24cd04a211df9
     .claude/skills/conduzir-time/ferramentas/agentrove.md: sha256:5df28c74e6a923450354ddf713bace61b924bb98460af199fec8a6abf0ae4a40
-    .claude/skills/conduzir-time/ferramentas/orca.md: sha256:66a06185a52c5c3050677b30578369d96215c7ec19c70c98f50995aefcce4d73
+    .claude/skills/conduzir-time/ferramentas/orca.md: sha256:5e9e2ff15eec5e512d474b4eeec92f662357d214a6e06b9cf8595662753cb676
     .claude/skills/conduzir-time/modelos/andamento.md: sha256:84414c460195d7f5225b6fbea383ee1dacf32070a0be6d8fb1f024f487a4d8fd
     .claude/skills/configurar-repositorio/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/configurar-repositorio/SKILL.md: sha256:2e3228b4a4701d794ca7dd218b385e688c3c2e85e1a0104f356ea495773b21ef
@@ -444,7 +444,7 @@ dependencies:
     .claude/skills/testar-pela-tela/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/testar-pela-tela/SKILL.md: sha256:01193dbdfd099758a1441abb03ce7ee708e945c8d094707584c98d9b1fb3f040
     .claude/skills/trabalhar-em-time/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
-    .claude/skills/trabalhar-em-time/SKILL.md: sha256:1b0fa591d1d1adad0f659bf4ed040fae61d746ff07964aff810020cec2466cc7
+    .claude/skills/trabalhar-em-time/SKILL.md: sha256:bfde1638a49ebeb7e2f4de1fcba50a53acee230622d18bbd421f83d022c7dc3b
     .claude/skills/triar-issues/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
     .claude/skills/triar-issues/SKILL.md: sha256:3f6145717736d395d005f58badb9c2a958200e2ec4ac69504e819db643cadd01
     .claude/skills/verificar-requisitos/LICENSE: sha256:1e9cb7fab39ac5366987cfe0f3131d5335e4a0fe2deea9532a7cfdf505974ea8
@@ -461,7 +461,7 @@ dependencies:
     .opencode/agents/planejar-spec.md: sha256:0f2d7bb992669ffd6e0e87f824609ee8b62001dfc281efd644d772143c8e517d
     .opencode/agents/revisar-implementacao.md: sha256:74770e303c90e9143eb4521fbb7e45f76e7e7bf181c380a8cdd9e0f3fb0d05a2
     .opencode/agents/time-arquitetura.md: sha256:1b7c67ebc71e5c4c69f58548bbc1a9f8eddee506b63d10ee8f5e8a5b40729ca6
-    .opencode/agents/time-conducao.md: sha256:3563344e730c979e8cb03e2106be18d28555a8f305b84c9347795370b150291e
+    .opencode/agents/time-conducao.md: sha256:2a11e2be68f6c2e0c8dec41c12f1bacd11fe230bf01df395f0635c0f0ccbd492
     .opencode/agents/time-formacao.md: sha256:cbe312f60b0139516637415a7ff5332134533ea04f9aedcc63cbadbd27a0af9e
     .opencode/agents/time-implementacao.md: sha256:d6298bdce633a292739dd661503d993de2818ddfd3ec878b31cb5ba1077e8629
     .opencode/agents/time-produto.md: sha256:2784e17389f6a87d5138c0b71bf34779748ab3bf4e265739f7a8c3cd37f5f507
@@ -470,7 +470,7 @@ dependencies:
     .opencode/agents/triar-issues.md: sha256:57e3a8f4fef29e0972c58e2da1033ba2aca684355980fd9e668e10dcf710082a
     .opencode/agents/verificar-requisitos.md: sha256:1a087054ef988c3e76ec9880a7ac8701f6e5ff5f120ffe0418eb654e33d2d5e8
     .opencode/commands/notas-de-release.md: sha256:98d5caf3e0fc33aa73f00a6554ca1fc660e8d7a989b9e717dced0785707fa5e0
-  content_hash: sha256:e5bb77a82cea8434abf8ea26844ad9b0ede9e0aa504f4f0cabc755e33a9e89c7
+  content_hash: sha256:64348b426ffe5ccedf92b16c910eedff7e3b9ed8ab469480f13491ecba130411
   package_targets:
   - claude
   - opencode
@@ -683,7 +683,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:f91e415611803f244c6b9aa2caf284b08e63338b3a173b96ee1584126a465e8a
+  content_hash: sha256:da62abb3109e5bc07b58692b27764cb9b473a522020aab586879d621f2120255
 - kind: project-relative
   target: claude
   value: .claude/agents/time-formacao.md
@@ -827,7 +827,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:8a75d991aa510b44b341df7fc3ff01300b077c07e8a5c33c61200d93c3cf01f6
+  content_hash: sha256:1342170273bc01517d39f6718acd9bf603c2e1625521136325b24cd04a211df9
 - kind: project-relative
   target: claude
   value: .claude/skills/conduzir-time/ferramentas/agentrove.md
@@ -845,7 +845,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:66a06185a52c5c3050677b30578369d96215c7ec19c70c98f50995aefcce4d73
+  content_hash: sha256:5e9e2ff15eec5e512d474b4eeec92f662357d214a6e06b9cf8595662753cb676
 - kind: project-relative
   target: claude
   value: .claude/skills/conduzir-time/modelos/andamento.md
@@ -1673,7 +1673,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:1b0fa591d1d1adad0f659bf4ed040fae61d746ff07964aff810020cec2466cc7
+  content_hash: sha256:bfde1638a49ebeb7e2f4de1fcba50a53acee230622d18bbd421f83d022c7dc3b
 - kind: project-relative
   target: claude
   value: .claude/skills/triar-issues
@@ -1799,7 +1799,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:8a75d991aa510b44b341df7fc3ff01300b077c07e8a5c33c61200d93c3cf01f6
+  content_hash: sha256:1342170273bc01517d39f6718acd9bf603c2e1625521136325b24cd04a211df9
 - kind: project-relative
   target: copilot
   value: .agents/skills/conduzir-time/ferramentas/agentrove.md
@@ -1817,7 +1817,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:66a06185a52c5c3050677b30578369d96215c7ec19c70c98f50995aefcce4d73
+  content_hash: sha256:5e9e2ff15eec5e512d474b4eeec92f662357d214a6e06b9cf8595662753cb676
 - kind: project-relative
   target: copilot
   value: .agents/skills/conduzir-time/modelos/andamento.md
@@ -2645,7 +2645,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:1b0fa591d1d1adad0f659bf4ed040fae61d746ff07964aff810020cec2466cc7
+  content_hash: sha256:bfde1638a49ebeb7e2f4de1fcba50a53acee230622d18bbd421f83d022c7dc3b
 - kind: project-relative
   target: copilot
   value: .agents/skills/triar-issues
@@ -2825,7 +2825,7 @@ deployments:
   owners:
   - ton06/apm-base
   active_owner: ton06/apm-base
-  content_hash: sha256:3563344e730c979e8cb03e2106be18d28555a8f305b84c9347795370b150291e
+  content_hash: sha256:2a11e2be68f6c2e0c8dec41c12f1bacd11fe230bf01df395f0635c0f0ccbd492
 - kind: project-relative
   target: opencode
   value: .opencode/agents/time-formacao.md
